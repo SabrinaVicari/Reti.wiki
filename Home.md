@@ -18,3 +18,37 @@ Dipende da:
 # STRUTTURA FISICA DELLA RETE
 La rete ha nodi terminali dove risiede l’applicazione e di transito di servizio interni alla rete.
 Due nodi adiacenti comunicano direttamente mediante canale fisico link che li interconnette. Quelli terminali comunicano mediante un canale virtuale, quelli di transito commutano i dati tra un canale fisico e il successivo.
+
+# MODELLI DI COMMUTAZIONE DELLE RETI
+
+Commutazione di circuito (reti telefoniche):
+* viene creato il canale individuando il percorso tra due terminali.
+* A causa del tempo necessario per instaurare il circuito esiste un ritardo iniziale.
+* I terminali scambiano i dati
+* Il canale viene chiuso al termine della comunicazione
+
+# Commutazione di Pacchetto (reti dati) 
+* i dati della comunicazione sono frazionati in “pacchetti” con una lunghezza massima stabilita, i pacchetti della stessa comunicazione potrebbero seguire percorsi diversi
+* I nodi di transito (router, switch, ..) hanno il compito di instradare ogni pacchetto
+* Il destinatario riassembla i pacchetti e ricostruisce il messaggio
+
+# TIPI DI CANALI
+* Punto-punto
+* Multi-accesso (broadcast)
+
+Un collegamento broadcast consiste in un unico canale a cui sono collegate diverse stazioni; tutte le stazioni possono accedere al canale che viene definito canale multiaccesso o ad accesso casuale.
+
+# TIPI DI COMUNICAZIONI SUI CANALI
+* Simplex (monodirezionali, tv)
+* Half-duplex (entrambe le direzioni, non contemporaneamente)
+* Full-duplex (entrambe le direzioni, contemporaneamente)
+
+
+#LOCAL AREA NETWORK (LAN)
+
+Basata su multi-accesso
+Supportano diversi modelli di comunicazione:     
+* Unicast (Uno a uno, come le reti punto-punto)     
+* Broadcast (Uno a tutti)     
+* Multicast (Uno a N, sottoinsieme)
+Per realizzare una LAN occorre un canale multi-accesso e un protocollo per la gestione dei messaggi.
