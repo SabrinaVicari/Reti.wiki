@@ -14,3 +14,7 @@ Dipende da:
 * **Jitter**: variazione di una o più caratteristiche di un segnale
 * **Affidabilità**: percentuale di bit persi (intolleranza agli errori di trasmissione)
 * **Sicurezza**: capacità di opporsi ad accesso non autorizzato
+
+# STRUTTURA FISICA DELLA RETE
+La rete ha nodi terminali dove risiede l’applicazione e di transito di servizio interni alla rete.
+Due nodi adiacenti comunicano direttamente mediante canale fisico link che li interconnette. Quelli terminali comunicano mediante un canale virtuale, quelli di transito commutano i dati tra un canale fisico e il successivo.
