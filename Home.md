@@ -6,6 +6,7 @@ La **COMUNICAZIONE** ha 5 componenti: **Messaggio,Mittente, Destinatario,Mezzo d
 * **User to Resource**: Modello client-server, servizi che consentono all'utente di accedere a risorse remote.
 * **User to User**: Modello peer to peer, servizi collaborativi per due o più utenti remoti.
 * **Resource to Resource**: Modello multi tier, applicazione distribuita su diversi host che cooperano via rete.
+
 # Qualità comunicazione
 Dipende da: 
 * **Ampiezza di banda**: velocità di trasmissione dell’info (bit/sec)
@@ -15,11 +16,11 @@ Dipende da:
 * **Affidabilità**: percentuale di bit persi (intolleranza agli errori di trasmissione)
 * **Sicurezza**: capacità di opporsi ad accesso non autorizzato
 
-# STRUTTURA FISICA DELLA RETE
+# Struttura fisica della rete
 La rete ha nodi terminali dove risiede l’applicazione e di transito di servizio interni alla rete.
 Due nodi adiacenti comunicano direttamente mediante canale fisico link che li interconnette. Quelli terminali comunicano mediante un canale virtuale, quelli di transito commutano i dati tra un canale fisico e il successivo.
 
-# MODELLI DI COMMUTAZIONE DELLE RETI
+# Modelli di commutazione delle reti
 
 Commutazione di circuito (reti telefoniche):
 * viene creato il canale individuando il percorso tra due terminali.
@@ -32,19 +33,18 @@ Commutazione di circuito (reti telefoniche):
 * I nodi di transito (router, switch, ..) hanno il compito di instradare ogni pacchetto
 * Il destinatario riassembla i pacchetti e ricostruisce il messaggio
 
-# TIPI DI CANALI
+# Tipi di canali
 * Punto-punto
 * Multi-accesso (broadcast)
 
 Un collegamento broadcast consiste in un unico canale a cui sono collegate diverse stazioni; tutte le stazioni possono accedere al canale che viene definito canale multiaccesso o ad accesso casuale.
 
-# TIPI DI COMUNICAZIONI SUI CANALI
+# Tipi di comunicazione sui canali
 * Simplex (monodirezionali, tv)
 * Half-duplex (entrambe le direzioni, non contemporaneamente)
 * Full-duplex (entrambe le direzioni, contemporaneamente)
 
-
-#LOCAL AREA NETWORK (LAN)
+# Local Area Network (LAN)
 
 Basata su multi-accesso
 Supportano diversi modelli di comunicazione:     
