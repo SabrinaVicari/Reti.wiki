@@ -79,7 +79,7 @@ Ha grandi vantaggi:
 	rende i vari livelli indipendenti, comunicanti mediante una interfaccia standard 
 	strati diversi possono essere sviluppati da enti diversi
 
-ISO-OSI scompone la comunicazione i  7 stati (o livelli), lo scopo di ciascun strato è quello di fornire servizi agli strati superiori, mascherando come questi servizi sono implementati. I nodi terminali devono avere tutti i livelli implementati, mentre i nodi di transito utilizzano  solo i livelli più bassi.
+**ISO-OSI** scompone la comunicazione i  7 stati (o livelli), lo scopo di ciascun strato è quello di fornire servizi agli strati superiori, mascherando come questi servizi sono implementati. I nodi terminali devono avere tutti i livelli implementati, mentre i nodi di transito utilizzano  solo i livelli più bassi.
 
 Il modello OSI non ha dominato la scena per 4 motivi:
 * Poca tempestività
@@ -87,34 +87,34 @@ Il modello OSI non ha dominato la scena per 4 motivi:
 * Implementazioni carenti
 * Incapacità politica
 
-# Strato1: fisico
-I nodi terminali devono avere tutti i livelli implementati, mentre i nodi di transito utilizzano solo i livelli più bassi. Deve attivare, mantenere e disattivare la connessione fisica per conto dello strato 2.
+## Strato1: fisico
+Trasmette bit “grezzi” sul canale di comunicazione. Deve attivare, mantenere e disattivare la connessione fisica per conto dello strato 2.
 
-Strato 2: collegamento (Link)
+## Strato 2: collegamento (Link)
 Lo strato di linea deve  
 - attivare, mantenere e disattivare la connessione fisica su una linea (link) per conto dello strato 3 
 - rendere affidabile il collegamento diretto di un canale fisico
 
 Le funzioni tipicamente svolte dallo strato 2 sono le seguenti: 
-- strutturazione del flusso di dati in unità di dialogo, denominati trame o frames 
+- strutturazione del flusso di dati in unità di dialogo, chiamati frames.
 - controllo e gestione degli errori di trasmissione 
 - controllo di flusso (congestione) 
 - controllo di sequenza (ordine)
 
-Strato 3: Rete (Network)
-Scopo dello strato di rete è di far giungere le unità di informazione, dette pacchetti (packets), al destinatario determinando il percorso (path) attraverso la rete. Nelle reti di calcolatori si usa la commutazione di pacchetto e la funzione svolta dallo strato 3 viene detta routing. Per individuare i destinatari: è necessario uno schema di indirizzi.
+## Strato 3: Rete (Network)
+Scopo dello strato di rete è di far giungere le unità di informazione, dette pacchetti (packets), al destinatario determinando il percorso (path) attraverso la rete. Nelle reti di calcolatori si usa la commutazione di pacchetto e **la funzione svolta dallo strato 3 viene detta routing**. Per individuare i destinatari: è necessario uno schema di indirizzi.
 
-Strato 4: Trasporto
-Scopo dello strato di trasporto è fornire un canale sicuro end-to-end (tra un processo mittente e un processo destinatario), svincolando gli strati superiori (applicativo) da tutti i problemi di rete. Le sue funzioni sono: frammentare i dati forniti dagli strati superiori (fragmenting/reassembling) e fornire una libreria di API per la programmazione
+## Strato 4: Trasporto
+Scopo dello strato di trasporto è **fornire un canale sicuro end-to-end (tra un processo mittente e un processo destinatario)**, svincolando gli strati superiori (applicativo) da tutti i problemi di rete. Le sue funzioni sono: frammentare i dati forniti dagli strati superiori **(fragmenting/reassembling) e fornire una libreria di API per la programmazione**.
 
-Strato 5: Sessione
+## Strato 5: Sessione
 Suddivide il dialogo fra le applicazioni in unità logiche (dette sessioni). Una sessione deve essere individuata, eventualmente interrotta e ripresa per fare fronte a vari eventi catastrofici: perdita di dati, caduta della linea, momentaneo crash di uno dei due interlocutori.
 
-Strato 6: Presentazione
-Adatta il formato dei dati usato dai due interlocutori preservandone il significato. La descrizione del tipo di dati usati per una applicazione e del loro formato si dice una sintassi. Ogni interlocutore ha una sua Sintassi locale per la rappresentazione dei dati e durante il dialogo bisogna concordare una Sintassi di trasferimento.
+## Strato 6: Presentazione
+Adatta il formato dei dati usato dai due interlocutori preservandone il significato. La descrizione del tipo di dati usati per una applicazione e del loro formato si dice una sintassi. Ogni interlocutore ha una sua Sintassi locale per la rappresentazione dei dati e durante il dialogo bisogna **concordare una Sintassi di trasferimento**.
 
 Strato 7: Applicazione
-Lo strato di Applicazione è l’utente della rete di calcolatori e pertanto non deve offrire servizi a nessuno. Rappresenta il programma applicativo (Applicazione) che per svolgere i suoi compiti ha bisogno di comunicare con altre applicazioni remote.
+Lo strato di Applicazione è l’utente della rete di calcolatori e pertanto non deve offrire servizi a nessuno. Rappresenta il **programma applicativo (Applicazione) che per svolgere i suoi compiti ha bisogno di comunicare con altre applicazioni remote**.
 
 ISO/OSI e TCP/IP
 ..
