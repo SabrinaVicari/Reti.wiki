@@ -107,7 +107,7 @@ Le funzioni tipicamente svolte dallo strato 2 sono le seguenti:
 Scopo dello strato di rete è di far giungere le unità di informazione, dette pacchetti (packets), al destinatario determinando il percorso (path) attraverso la rete. Nelle reti di calcolatori si usa la commutazione di pacchetto e **la funzione svolta dallo strato 3 viene detta routing**. Per individuare i destinatari: è necessario uno schema di indirizzi. Il protocollo IP (v. 4) assegna ad ogni interfaccia di rete un indirizzo a 32 bit (4 byte) chiamato indirizzo logico.
 
 ## Strato 4: Trasporto
-Scopo dello strato di trasporto è **fornire un canale sicuro end-to-end (tra un processo mittente e un processo destinatario)**, svincolando gli strati superiori (applicativo) da tutti i problemi di rete. Le sue funzioni sono: frammentare i dati forniti dagli strati superiori **(fragmenting/reassembling) e fornire una libreria di API per la programmazione**.
+Scopo dello strato di trasporto è **fornire un canale sicuro end-to-end (tra un processo mittente e un processo destinatario)**, svincolando gli strati superiori (applicativo) da tutti i problemi di rete. 
 
 Servizi offerti:
 * **Pacchettizzazione **(fragmenting/reassembling): il flusso di dati da spedire viene
@@ -115,6 +115,16 @@ frazionato in Segmenti che diventano il Payload (carico utile) del pacchetti di 
 * **Multiplexing/demultiplexing**: Ad ogni applicazione verrà associato un numero di porta
 univoco sul nodo, in modo da distinguere i pacchetti provenienti dallo stato inferiore e
 dirottarli sull'applicazione corretta.
+
+Diversi tipi di servizio, in base alle necessita':
+* **Connection-Less**, fornito dal protocollo UDP. Senza garanzia di ricevimento, senza
+riscontro, utilizzato da applicazioni che devono scambiarsi rapidamente brevi messaggi.
+* **Connection-Oriented**, fornita dal protocollo TCP in cui viene attivato un canale
+virtuale tra le due parti. Il TCP fornisce la garanzia di consegna senza errori e il controllo
+del flusso.
+
+**API**: Le applicazioni del nodo potranno essere implementate per mezzo di una
+opportuna libreria di API, scegliendo il tipo di servizio piu' adatto alle proprie esigenze.
 
 ## Strato 5: Sessione
 Suddivide il dialogo fra le applicazioni in unità logiche (dette sessioni). Una sessione deve essere individuata, eventualmente interrotta e ripresa per fare fronte a vari eventi catastrofici: perdita di dati, caduta della linea, momentaneo crash di uno dei due interlocutori.
@@ -125,11 +135,24 @@ Adatta il formato dei dati usato dai due interlocutori preservandone il signific
 ## Strato 7: Applicazione
 Lo strato di Applicazione è l’utente della rete di calcolatori e pertanto non deve offrire servizi a nessuno. Rappresenta il **programma applicativo (Applicazione) che per svolgere i suoi compiti ha bisogno di comunicare con altre applicazioni remote**.
 
-# Scopo del livello fisico e collegamento
-Il trasferimento fisico dei bit sul canale di comunicazione interconnette 2 o più nodi adiacenti.
-Il trasferimento avviene utilizzando un mezzo trasmissivo su cui i bit vengono codificati trasformandoli in una forma di energia.
-
-
+# Standardizzazione delle reti
+I principali sono:
+* **ITU** (International Telecommunication Union) ha il compito di standardizzare le
+telecomunicazioni, principalmente telefoniche. ITU-T è un settore di ITU che si occupa di
+telefonia e scambio dati.
+* **ISO** (International Standard Organization) definisce standard per una vasta gamma di
+argomenti. Sono stati emanati più di 17000 standard, incluso lo standard OSI (Open
+System Interconnect).
+IEEE (Institute of Electrical and Electronics Engineers) è il principale ente
+professionale del mondo. Pubblica periodici, organizza conferenze e emana standard nel
+campo dell'ingegneria elettrica e dei computers. Il comitato IEEE 802 ha standardizzato
+molti tipi di LAN.
+ISoc (Intenet Society) è nata nel 1992 su iniziativa di Vint Cerf and Bob Kahn per
+governare la crescita di internet. Gli standard sono emanati da IETF (Intenet Engineer
+Task Force) attraverso gli RFC (Request For Comment).
+W3C (World Wide Web Consortium) è un consorzio industriale guidato da Tim
+BernesLee (creatore del Web) che sviluppa protocolli e linee guida per la crescita a
+lungo termine del Web (HTTP, HTML, privacy, ecc. )
 Calcolo attenuazione: 
 10 〖log〗_10  ricevente/trasmittente
 
