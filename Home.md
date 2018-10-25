@@ -87,6 +87,8 @@ Il modello OSI non ha dominato la scena per 4 motivi:
 * Implementazioni carenti
 * Incapacità politica
 
+**IL MODELLO ISO OSI RIMANE OGGI UNA TECNICA DI RIFERIMENTO**
+
 ## Strato1: fisico
 Trasmette bit “grezzi” sul canale di comunicazione. Deve attivare, mantenere e disattivare la connessione fisica per conto dello strato 2.
 
@@ -102,10 +104,17 @@ Le funzioni tipicamente svolte dallo strato 2 sono le seguenti:
 - controllo di sequenza (ordine)
 
 ## Strato 3: Rete (Network)
-Scopo dello strato di rete è di far giungere le unità di informazione, dette pacchetti (packets), al destinatario determinando il percorso (path) attraverso la rete. Nelle reti di calcolatori si usa la commutazione di pacchetto e **la funzione svolta dallo strato 3 viene detta routing**. Per individuare i destinatari: è necessario uno schema di indirizzi.
+Scopo dello strato di rete è di far giungere le unità di informazione, dette pacchetti (packets), al destinatario determinando il percorso (path) attraverso la rete. Nelle reti di calcolatori si usa la commutazione di pacchetto e **la funzione svolta dallo strato 3 viene detta routing**. Per individuare i destinatari: è necessario uno schema di indirizzi. Il protocollo IP (v. 4) assegna ad ogni interfaccia di rete un indirizzo a 32 bit (4 byte) chiamato indirizzo logico.
 
 ## Strato 4: Trasporto
 Scopo dello strato di trasporto è **fornire un canale sicuro end-to-end (tra un processo mittente e un processo destinatario)**, svincolando gli strati superiori (applicativo) da tutti i problemi di rete. Le sue funzioni sono: frammentare i dati forniti dagli strati superiori **(fragmenting/reassembling) e fornire una libreria di API per la programmazione**.
+
+Servizi offerti:
+* **Pacchettizzazione **(fragmenting/reassembling): il flusso di dati da spedire viene
+frazionato in Segmenti che diventano il Payload (carico utile) del pacchetti di livello rete.
+* **Multiplexing/demultiplexing**: Ad ogni applicazione verrà associato un numero di porta
+univoco sul nodo, in modo da distinguere i pacchetti provenienti dallo stato inferiore e
+dirottarli sull'applicazione corretta.
 
 ## Strato 5: Sessione
 Suddivide il dialogo fra le applicazioni in unità logiche (dette sessioni). Una sessione deve essere individuata, eventualmente interrotta e ripresa per fare fronte a vari eventi catastrofici: perdita di dati, caduta della linea, momentaneo crash di uno dei due interlocutori.
@@ -113,14 +122,13 @@ Suddivide il dialogo fra le applicazioni in unità logiche (dette sessioni). Una
 ## Strato 6: Presentazione
 Adatta il formato dei dati usato dai due interlocutori preservandone il significato. La descrizione del tipo di dati usati per una applicazione e del loro formato si dice una sintassi. Ogni interlocutore ha una sua Sintassi locale per la rappresentazione dei dati e durante il dialogo bisogna **concordare una Sintassi di trasferimento**.
 
-Strato 7: Applicazione
+## Strato 7: Applicazione
 Lo strato di Applicazione è l’utente della rete di calcolatori e pertanto non deve offrire servizi a nessuno. Rappresenta il **programma applicativo (Applicazione) che per svolgere i suoi compiti ha bisogno di comunicare con altre applicazioni remote**.
 
-ISO/OSI e TCP/IP
-..
-Scopo del livello fisico
-trasferimento fisico dei bit sul canale di comunicazione che interconnette 2 o più nodi adiacenti.
+# Scopo del livello fisico e collegamento
+Il trasferimento fisico dei bit sul canale di comunicazione interconnette 2 o più nodi adiacenti.
 Il trasferimento avviene utilizzando un mezzo trasmissivo su cui i bit vengono codificati trasformandoli in una forma di energia.
+
 
 Calcolo attenuazione: 
 10 〖log〗_10  ricevente/trasmittente
