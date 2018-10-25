@@ -90,7 +90,9 @@ Il modello OSI non ha dominato la scena per 4 motivi:
 **IL MODELLO ISO OSI RIMANE OGGI UNA TECNICA DI RIFERIMENTO**
 
 ## Strato1: fisico
-Trasmette bit “grezzi” sul canale di comunicazione. Deve attivare, mantenere e disattivare la connessione fisica per conto dello strato 2.
+Trasmette bit “grezzi” sul canale di comunicazione. Deve attivare, mantenere e disattivare la connessione fisica per conto dello strato 2. 
+
+Interconnette due o più nodi adiacenti
 
 ## Strato 2: collegamento (Link)
 Lo strato di linea deve  
@@ -143,16 +145,20 @@ telefonia e scambio dati.
 * **ISO** (International Standard Organization) definisce standard per una vasta gamma di
 argomenti. Sono stati emanati più di 17000 standard, incluso lo standard OSI (Open
 System Interconnect).
-IEEE (Institute of Electrical and Electronics Engineers) è il principale ente
+* **IEEE** (Institute of Electrical and Electronics Engineers) è il principale ente
 professionale del mondo. Pubblica periodici, organizza conferenze e emana standard nel
 campo dell'ingegneria elettrica e dei computers. Il comitato IEEE 802 ha standardizzato
 molti tipi di LAN.
-ISoc (Intenet Society) è nata nel 1992 su iniziativa di Vint Cerf and Bob Kahn per
+* **ISoc** (Intenet Society) è nata nel 1992 su iniziativa di Vint Cerf and Bob Kahn per
 governare la crescita di internet. Gli standard sono emanati da IETF (Intenet Engineer
 Task Force) attraverso gli RFC (Request For Comment).
-W3C (World Wide Web Consortium) è un consorzio industriale guidato da Tim
+* **W3C** (World Wide Web Consortium) è un consorzio industriale guidato da Tim
 BernesLee (creatore del Web) che sviluppa protocolli e linee guida per la crescita a
 lungo termine del Web (HTTP, HTML, privacy, ecc. )
+
+#Livello fisico
+
+
 Calcolo attenuazione: 
 10 〖log〗_10  ricevente/trasmittente
 
