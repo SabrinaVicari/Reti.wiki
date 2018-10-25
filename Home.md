@@ -24,6 +24,10 @@ Due nodi adiacenti comunicano direttamente mediante canale fisico link che li in
 * **Link**: canale di comunicazione tra due nodi ha ampiezza di banda e latenza.
 * **Hops**: numero di link da attraversare 
 * **Path per link**: per ogni coppia di nodi  esistono uno o più path possibili.
+* **Diametro**: è la distanza (hops) tra due nodi più lontani.
+* **Grado**: numero massimo di link connessi ad un nodo
+* **Scalabilità**: capacità della tipologia di sostenere un numero crescente di nodi
+
 # Modelli di commutazione delle reti
 
 Commutazione di circuito (reti telefoniche):
