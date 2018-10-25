@@ -72,20 +72,22 @@ WAN realizzata punto-punto come ADSL tra casa e centrale telefonica
 
 Rete ATM dei providers di telefonia connessione tra 2 sedi remote di un’azienda
 
-IL MODELLO ISO-OSI
+# Il modello Iso-Osi
 E' basato sul concetto centrale di una architettura a strati.
 Ha grandi vantaggi:
 	scompone il problema in sotto-problemi posti a diversi livelli, più semplici da trattare
 	rende i vari livelli indipendenti, comunicanti mediante una interfaccia standard 
 	strati diversi possono essere sviluppati da enti diversi
+
 ISO-OSI scompone la comunicazione i  7 stati (o livelli), lo scopo di ciascun strato è quello di fornire servizi agli strati superiori, mascherando come questi servizi sono implementati. I nodi terminali devono avere tutti i livelli implementati, mentre i nodi di transito utilizzano  solo i livelli più bassi.
 
 Il modello OSI non ha dominato la scena per 4 motivi:
-	Poca tempestività
-	Tecnologia scadente
-	Implementazioni carenti
-	Incapacità politica
-Strato1: fisico
+* Poca tempestività
+* Tecnologia scadente
+* Implementazioni carenti
+* Incapacità politica
+
+# Strato1: fisico
 I nodi terminali devono avere tutti i livelli implementati, mentre i nodi di transito utilizzano solo i livelli più bassi. Deve attivare, mantenere e disattivare la connessione fisica per conto dello strato 2.
 
 Strato 2: collegamento (Link)
