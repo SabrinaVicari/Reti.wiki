@@ -20,6 +20,10 @@ Dipende da:
 La rete ha nodi terminali dove risiede l’applicazione e di transito di servizio interni alla rete.
 Due nodi adiacenti comunicano direttamente mediante canale fisico link che li interconnette. Quelli terminali comunicano mediante un canale virtuale, quelli di transito commutano i dati tra un canale fisico e il successivo.
 
+# Tipologia di rete
+* **Link**: canale di comunicazione tra due nodi ha ampiezza di banda e latenza.
+* **Hops**: numero di link da attraversare 
+* **Path per link**: per ogni coppia di nodi  esistono uno o più path possibili.
 # Modelli di commutazione delle reti
 
 Commutazione di circuito (reti telefoniche):
@@ -28,7 +32,7 @@ Commutazione di circuito (reti telefoniche):
 * I terminali scambiano i dati
 * Il canale viene chiuso al termine della comunicazione
 
-# Commutazione di Pacchetto (reti dati) 
+# Commutazione di Pacchetto (reti dati) 
 * i dati della comunicazione sono frazionati in “pacchetti” con una lunghezza massima stabilita, i pacchetti della stessa comunicazione potrebbero seguire percorsi diversi
 * I nodi di transito (router, switch, ..) hanno il compito di instradare ogni pacchetto
 * Il destinatario riassembla i pacchetti e ricostruisce il messaggio
@@ -52,3 +56,5 @@ Supportano diversi modelli di comunicazione:
 * Broadcast (Uno a tutti)     
 * Multicast (Uno a N, sottoinsieme)
 Per realizzare una LAN occorre un canale multi-accesso e un protocollo per la gestione dei messaggi.
+
+
