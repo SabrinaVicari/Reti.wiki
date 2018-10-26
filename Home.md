@@ -98,15 +98,20 @@ Ci sono due tipologie di canali ad accesso diretto:
 * **Punto-Punto**--> un trasmettitore a un ricevitore
 * **Multi-accesso**--> un trasmettitore a n ricevitori
 
-Le comunicazioni sui canali possono essere:
+Le **comunicazioni sui canali** possono essere:
 * Simplex (un solo calale monodirezionale, esempio TV )
 * Half-Duplex (un solo canale per entrambe le direzioni, non contemporaneamente)
 * Full-Duplex (Entrambe le direzioni contemporaneamente su un solo canale, oppure
 su una coppia di canali simplex)
 
-Inoltre, solo nei canali Multi-Accesso:
+Inoltre, solo nei canali **Multi-Accesso**:
 * Broadcast (Uno a Tutti)
 * Multicast (Uno a N, sottoinsieme)
+
+Ci sono tre categorie di mezzi fisici per la realizzazione di un canale:
+* **Elettrico**: cavi coassiali di rame (Multi-accesso), doppini telefonici (punto-punto).
+* **Ottico**: fibre ottiche (punto-punto).
+* **Wireless**: onde radio omnidirezionali (multi-accesso), ponti radio (punto-punto), satelliti (punto-punto o multi-accesso).
 
 ## Strato 2: collegamento (Link)
 Lo strato di linea deve  
