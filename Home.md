@@ -116,8 +116,8 @@ Ci sono tre categorie di mezzi fisici per la realizzazione di un canale:
 La scelta del mezzo dipende dalle caratteristiche del canale quali:
 * **l'attenuazione**: (diminuzione del segnale sulla lunghezza del mezzo, ovvero perdita di energia nel tempo) **determina la massima lunghezza utilizzabile**. Se le frequenze che compongono il segnale subiscono attenuazioni diverse si ha una **distorsione **del segnale.
 * la **sensibilità ai disturbi esterni** (quali rumore e disturbo): 
-  *1. **rumore**, al segnale di potenza S si sovrappone Rumore termico di potenza N, sempre presente dovuto al movimento delle molecole del mezzo
-  *2. **disturbo**, proveniente da elementi esterni, quando il disturbo proviene da canali adiacenti si parla di **diafonia**. 
+  1. **rumore**, al segnale di potenza S si sovrappone Rumore termico di potenza N, sempre presente dovuto al movimento delle molecole del mezzo
+  2. **disturbo**, proveniente da elementi esterni, quando il disturbo proviene da canali adiacenti si parla di **diafonia**. 
 * la velocità di trasmissione
 * il ritardo di propagazione (latenza)
 * il costo e la maneggevolezza nell'impiego.
