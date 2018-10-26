@@ -113,6 +113,13 @@ Ci sono tre categorie di mezzi fisici per la realizzazione di un canale:
 * **Ottico**: fibre ottiche (punto-punto).
 * **Wireless**: onde radio omnidirezionali (multi-accesso), ponti radio (punto-punto), satelliti (punto-punto o multi-accesso).
 
+La scelta del mezzo dipende dalle caratteristiche del canale quali:
+* l'attenuazione (riduzione di intensità di un flusso di qualunque genere, ovvero perdita di energia nel tempo)
+* la sensibilità ai disturbi esterni
+* la velocità di trasmissione
+* il ritardo di propagazione (latenza)
+* il costo e la maneggevolezza nell'impiego.
+
 ## Strato 2: collegamento (Link)
 Lo strato di linea deve  
 - attivare, mantenere e disattivare la connessione fisica su una linea (link) per conto dello strato 3 
