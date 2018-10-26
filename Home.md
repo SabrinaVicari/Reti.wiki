@@ -114,11 +114,12 @@ Ci sono tre categorie di mezzi fisici per la realizzazione di un canale:
 * **Wireless**: onde radio omnidirezionali (multi-accesso), ponti radio (punto-punto), satelliti (punto-punto o multi-accesso).
 
 La scelta del mezzo dipende dalle caratteristiche del canale quali:
-* l'attenuazione (riduzione di intensità di un flusso di qualunque genere, ovvero perdita di energia nel tempo)
+* **l'attenuazione** (diminuzione del segnale sulla lunghezza del mezzo, ovvero perdita di energia nel tempo) **determina la massima lunghezza utilizzabile**. Se le frequenze che compongono il segnale subiscono attenuazioni diverse si ha una **distorsione **del segnale.
 * la sensibilità ai disturbi esterni
 * la velocità di trasmissione
 * il ritardo di propagazione (latenza)
 * il costo e la maneggevolezza nell'impiego.
+
 
 ## Strato 2: collegamento (Link)
 Lo strato di linea deve  
