@@ -120,7 +120,17 @@ La scelta del mezzo dipende dalle caratteristiche del canale quali:
   2. **disturbo**, proveniente da elementi esterni, quando il disturbo proviene da canali adiacenti si parla di **diafonia**. 
 * **la velocità di trasmissione**: la **banda passante** è il range di frequenze trasportate dal mezzo trasmissivo. E' determinata dalle caratteristiche fisiche del mezzo, ma può essere limitata in modo
 artificioso mediante opportuni “filtri passa banda”. Questo parametro incide sulla velocità massima con cui possiamo spedire bit sul canale (ampiezza di banda, espressa in bit/sec).
-* il ritardo di propagazione (latenza)
+* **il ritardo di propagazione** (latenza): Il ritardo (o latenza) con cui un messaggio arriva a destinazione è determinato da:
+   1. **Tempo di propagazione**: tempo che impiega un bit a percorrere il mezzo
+   2. **Tempo di trasmissione**: tempo che impiega una sequenza di bit ad uscire
+dall'interfaccia di rete. Dipende dalla velocità di trasmissione e dal numero di bit.
+   3. **Tempo di elaborazione telab **(o inoltro): è introdotto dal nodo di transito ed è dovuto al
+processamento software e/o hardware dei dati. Dipende dalle caratteristiche del nodo.
+   4. **Tempo di attesa**: è relativo all'attesa nelle code di trasmissione, tipicamente nei nodi di
+transito (router). Dipende dal carico della rete ed è trascurabile se la rete è scarica.
+   5. **Tempo di riempimento del pacchetto**: se abbiamo un flusso continuo di dati (esempio
+applicazioni multimediali real-time) i primi bit inseriti in un pacchetto devono attendere il
+completamento del pacchetto prima di essere inviati.
 * il costo e la maneggevolezza nell'impiego.
 
 
