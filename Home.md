@@ -118,7 +118,8 @@ La scelta del mezzo dipende dalle caratteristiche del canale quali:
 * la **sensibilità ai disturbi esterni** (quali rumore e disturbo): 
   1. **rumore**, al segnale di potenza S si sovrappone Rumore termico di potenza N, sempre presente dovuto al movimento delle molecole del mezzo
   2. **disturbo**, proveniente da elementi esterni, quando il disturbo proviene da canali adiacenti si parla di **diafonia**. 
-* la velocità di trasmissione
+* **la velocità di trasmissione**: la **banda passante** è il range di frequenze trasportate dal mezzo trasmissivo. E' determinata dalle caratteristiche fisiche del mezzo, ma può essere limitata in modo
+artificioso mediante opportuni “filtri passa banda”. Questo parametro incide sulla velocità massima con cui possiamo spedire bit sul canale (ampiezza di banda, espressa in bit/sec).
 * il ritardo di propagazione (latenza)
 * il costo e la maneggevolezza nell'impiego.
 
