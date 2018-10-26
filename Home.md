@@ -89,10 +89,15 @@ Il modello OSI non ha dominato la scena per 4 motivi:
 
 **IL MODELLO ISO OSI RIMANE OGGI UNA TECNICA DI RIFERIMENTO**
 
-## Strato1: fisico
+## Strato 1: fisico
 Trasmette bit “grezzi” sul canale di comunicazione. Deve attivare, mantenere e disattivare la connessione fisica per conto dello strato 2. 
 
-Interconnette due o più nodi adiacenti
+Interconnette due o più nodi adiacenti, il trasferimento avviene con l'utilizzo di un mezzo trasmissivo, su cui i bit vengono codificati trasformandoli in una forma di energia. L'adattatore si occupa di codificare e decodificare i bit.
+
+Ci sono due tipologie di canali ad accesso diretto:
+* Punto-Punto--> un trasmettitore a un ricevitore
+* Multi-accesso--> un trasmettitore a n ricevitori
+
 
 ## Strato 2: collegamento (Link)
 Lo strato di linea deve  
