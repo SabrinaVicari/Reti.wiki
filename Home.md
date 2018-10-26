@@ -110,8 +110,8 @@ Inoltre, solo nei canali **Multi-Accesso**:
 
 Ci sono tre categorie di mezzi fisici per la realizzazione di un canale:
 * **Elettrico**: cavi coassiali di rame (Multi-accesso), doppini telefonici (punto-punto).
-* **Ottico**: fibre ottiche (punto-punto).
-* **Wireless**: onde radio omnidirezionali (multi-accesso), ponti radio (punto-punto), satelliti (punto-punto o multi-accesso).
+* **Ottico**: fibre ottiche (multimodali e monomodali)(punto-punto).
+* **Wireless**: onde radio omnidirezionali (multi-accesso), ponti radio(terrestri, satellitari) (punto-punto), satelliti (punto-punto o multi-accesso).
 
 La scelta del mezzo dipende dalle caratteristiche del canale quali:
 * **l'attenuazione**: (diminuzione del segnale sulla lunghezza del mezzo, ovvero perdita di energia nel tempo) **determina la massima lunghezza utilizzabile**. Se le frequenze che compongono il segnale subiscono attenuazioni diverse si ha una **distorsione **del segnale.
@@ -124,7 +124,7 @@ artificioso mediante opportuni “filtri passa banda”. Questo parametro incide
    1. **Tempo di propagazione**: tempo che impiega un bit a percorrere il mezzo
    2. **Tempo di trasmissione**: tempo che impiega una sequenza di bit ad uscire
 dall'interfaccia di rete. Dipende dalla velocità di trasmissione e dal numero di bit.
-   3. **Tempo di elaborazione telab **(o inoltro): è introdotto dal nodo di transito ed è dovuto al
+   3. **Tempo di elaborazione telab** (o inoltro): è introdotto dal nodo di transito ed è dovuto al
 processamento software e/o hardware dei dati. Dipende dalle caratteristiche del nodo.
    4. **Tempo di attesa**: è relativo all'attesa nelle code di trasmissione, tipicamente nei nodi di
 transito (router). Dipende dal carico della rete ed è trascurabile se la rete è scarica.
@@ -132,6 +132,8 @@ transito (router). Dipende dal carico della rete ed è trascurabile se la rete �
 applicazioni multimediali real-time) i primi bit inseriti in un pacchetto devono attendere il
 completamento del pacchetto prima di essere inviati.
 * il costo e la maneggevolezza nell'impiego.
+
+### Codifiche dei bit
 
 
 ## Strato 2: collegamento (Link)
