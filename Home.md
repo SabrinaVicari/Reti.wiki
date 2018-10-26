@@ -95,9 +95,18 @@ Trasmette bit “grezzi” sul canale di comunicazione. Deve attivare, mantenere
 Interconnette due o più nodi adiacenti, il trasferimento avviene con l'utilizzo di un mezzo trasmissivo, su cui i bit vengono codificati trasformandoli in una forma di energia. L'adattatore si occupa di codificare e decodificare i bit.
 
 Ci sono due tipologie di canali ad accesso diretto:
-* Punto-Punto--> un trasmettitore a un ricevitore
-* Multi-accesso--> un trasmettitore a n ricevitori
+* **Punto-Punto**--> un trasmettitore a un ricevitore
+* **Multi-accesso**--> un trasmettitore a n ricevitori
 
+Le comunicazioni sui canali possono essere:
+* Simplex (un solo calale monodirezionale, esempio TV )
+* Half-Duplex (un solo canale per entrambe le direzioni, non contemporaneamente)
+* Full-Duplex (Entrambe le direzioni contemporaneamente su un solo canale, oppure
+su una coppia di canali simplex)
+
+Inoltre, solo nei canali Multi-Accesso:
+* Broadcast (Uno a Tutti)
+* Multicast (Uno a N, sottoinsieme)
 
 ## Strato 2: collegamento (Link)
 Lo strato di linea deve  
