@@ -160,6 +160,11 @@ sincronismo. Generalmente questo e' possibile solo per connessioni a breve dista
 
 **RZ E NRZ SONO UTILIZZATE NELLA PCM-->TRASMISSIONE TELEFONICA DIGITALE**
 
+* **NRZ-I**: cambia il simbolo di codifica in corrispondenza del bit 1
+* **Manchester**: codifica i bit con le transizioni, ideale per la gestione del sincronismo (nel protocollo Ethernet 10baseT)
+* **Manchester differenziale**: combina la codifica Manchester con NRZ-I (1 cambia il simbolo di codifica, 0 lo mantiene invariato).
+#### Codifiche a blocchi
+Trasforma una parola sorgente di m bit in una parola codice di n bit. 
 ## Strato 2: collegamento (Link)
 Lo strato di linea deve  
 - attivare, mantenere e disattivare la connessione fisica su una linea (link) per conto dello strato 3 
