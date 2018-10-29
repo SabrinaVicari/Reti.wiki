@@ -243,4 +243,4 @@ PSTN è una rete specializzata per la trasmissione di uno specifico tipo di dato
 Il sistema telefonico è basato su canali con ampiezza di 4kHz, il collegamento tra la casa e la centralina Telecom è detto **ultimo miglio**. Le interconnessioni tra le centrali di commutazione avvengono grazie a multiplexing di più canali con tecniche FDM e TDM.
 
 ## PCM
-
+Per la conversione digitale si utilizza la tecnica di campionamento PCM. Ogni campionamento avviene su 8 bit di dati. PCM definisce la codifica per la trasmissione che può essere Return-to-Zero RZ o Non-RZ NRZ.
