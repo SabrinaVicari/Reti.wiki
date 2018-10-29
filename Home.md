@@ -235,9 +235,8 @@ Task Force) attraverso gli RFC (Request For Comment).
 BernesLee (creatore del Web) che sviluppa protocolli e linee guida per la crescita a
 lungo termine del Web (HTTP, HTML, privacy, ecc. )
 
-#Livello fisico
-
-
 Calcolo attenuazione: 
 10 〖log〗_10  ricevente/trasmittente
 
+#Il sistema telefonico
+PSTN è una rete specializzata per la trasmissione di uno specifico tipo di dato: **la voce analogica**.
