@@ -138,9 +138,14 @@ Il trasferimento dei bit avviene codificando sul canale due o più simboli. Il n
 
 Tecniche di codifica:
 * Codifica di linea-->trasmissione in banda base
+
+  Processo di conversione dei dati digitali in segnali digitali
 * Trasmissione in banda passante-->modulazione di una frequenza portante, diffusione di spettro
 
 Le codifiche in linea sono adatte prevalentemente per Reti Locali, poichè le onde quadre si deformano rapidamente al crescere della distanza, per le lunghe distanze si utilizza la modulazione di un'onda sinusoidale detta portante.
+
+####Trasmissione dei dati
+comunicazione seriale-->si utilizza un solo canale
 ## Strato 2: collegamento (Link)
 Lo strato di linea deve  
 - attivare, mantenere e disattivare la connessione fisica su una linea (link) per conto dello strato 3 
