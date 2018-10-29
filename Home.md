@@ -157,7 +157,8 @@ su ogni coppia.
 Trasforma una parola sorgente di m bit in una parola codice di n bit.
 Processo di conversione dei dati digitali in segnali digitali
 #### 2. Trasmissione in banda passante-->
-modulazione di una frequenza portante, diffusione di spettro
+* **modulazione di una frequenza portante**: la codifica delle onde elettromagnetiche avviene modulando l'ampiezza,la frequenza, la fase di un'onda portante. La più efficiente usata è la fase di QAM, ogni simbolo è determinato da una coppia fase-ampiezza e rappresentato da un punto nel diagramma delle fasi. L'insieme dei punti formano una costellazione (**diagrammi a costellazione**).
+* **diffusione di spettro**: Lo spettro delle frequenze assegnate viene suddiviso in più portanti per evitare interferenze **FHSS** o **CDMA**.
 
 Le codifiche in linea sono adatte prevalentemente per Reti Locali, poichè le onde quadre si deformano rapidamente al crescere della distanza, per le lunghe distanze si utilizza la modulazione di un'onda sinusoidale detta portante.
 
