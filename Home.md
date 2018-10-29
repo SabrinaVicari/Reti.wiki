@@ -156,6 +156,10 @@ sincronismo. Generalmente questo e' possibile solo per connessioni a breve dista
 
 #### Schemi di codifica di linea
 * **NRZ**: dati passati direttamente in uscita, robusto a errori, ma lunghe file di 0 o 1 potrebbero causare perdita di sincronismo.
+* **RZ**: più soggetto ad errori, non perde il sincronismo perchè lo stato cambia ad ogni bit.
+
+**RZ E NRZ SONO UTILIZZATE NELLA PCM-->TRASMISSIONE TELEFONICA DIGITALE**
+
 ## Strato 2: collegamento (Link)
 Lo strato di linea deve  
 - attivare, mantenere e disattivare la connessione fisica su una linea (link) per conto dello strato 3 
