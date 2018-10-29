@@ -267,5 +267,18 @@ L'ultimo miglio in rame limita le prestazioni ADSL, sta venendo sostituito con l
 I segnali vocali analogici (3kHz) vengono modulati in frequenza e inseriti in canali di 30 kHz gestiti con il metodo FDMA. Ogni area geografica è divisa in celle di 10/20 Km di diametro, le celle sono organizzate in nuclei di 7 con frequenze diverse. Due celle con le stesse frequenze sono distanziate da 2 celle diverse.
 
 ### 2G
+**D-AMPS**
+
 utilizza gli stessi canali del 1G più nuove frequenze a 1.9 GHz. Ogni coppia di frequenze da 30KHz viene
 condivisa da 3 utenti contemporaneamente in divisione di tempo (TDM). Sulla coppia di frequenze vengono inviati 25 frame al secondo (40ms) e ogni frame è diviso in 6 slot temporali in cui vengono alternati in TDM i 3 flussi digitali che vengono modulati con QPSK (modulazione di fase). D-AMPS utilizza quindi multiplexing TDM entro un multiplexing FDM.
+
+**GSM**
+utilizza FDM e TDM
+
+### 2.5G
+* **GPRS**: velocità 171Kbps, è una sovrastruttura sopra D-AMPS e GSM per trasportare pacchetti IP raggruppando più slot.
+* **EDGE** fino a 473,6 Kbps teorici
+### 3G
+UMTS e HSDPA-->successore di terza generazione del GSM di cui utilizza l'infrastruttura, la sua tecnologia di trasmissione è W-CDMA.
+
+CDMA-->è una tecnica a diffusione dello spettro che permette di raggiungere velocità di trasmissione per utente, superiori rispetto alla tecnica di accesso mista TDMA/FDMA
