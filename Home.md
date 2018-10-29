@@ -137,8 +137,8 @@ completamento del pacchetto prima di essere inviati.
 Il trasferimento dei bit avviene codificando sul canale due o più simboli. Il numero di simboli trasmessi in un secondo e’ detto **Baud-rate**. 
 
 Tecniche di codifica:
-1. Codifica di linea-->trasmissione in banda base
-#### Schemi di codifica di linea
+#### 1. Codifica di linea-->trasmissione in banda base
+ **Schemi di codifica di linea**
 * **NRZ**: dati passati direttamente in uscita, robusto a errori, ma lunghe file di 0 o 1 potrebbero causare perdita di sincronismo.
 * **RZ**: più soggetto ad errori, non perde il sincronismo perchè lo stato cambia ad ogni bit.
 
@@ -153,11 +153,11 @@ Se il canale ha un buon rapporto SNR(rapporto segnale/rumore) è possibile aumen
 * **8B6T**: sequenze di 8 bit sono codificate con sequenze di 6 simboli a 3 stati
 * **PAM5**: utilizza 5 livelli di tensione (0V serve per rilevare errori) GigaBit Ethernet 1000baseT utilizza le 4 coppie del cavo UTP cat.5 e invia 125Mbaud (250Mbps)
 su ogni coppia.
-#### Codifiche a blocchi
-Trasforma una parola sorgente di m bit in una parola codice di n bit. 
-
-  Processo di conversione dei dati digitali in segnali digitali
-2. Trasmissione in banda passante-->modulazione di una frequenza portante, diffusione di spettro
+**Codifiche a blocchi**
+Trasforma una parola sorgente di m bit in una parola codice di n bit.
+Processo di conversione dei dati digitali in segnali digitali
+#### 2. Trasmissione in banda passante-->
+modulazione di una frequenza portante, diffusione di spettro
 
 Le codifiche in linea sono adatte prevalentemente per Reti Locali, poichè le onde quadre si deformano rapidamente al crescere della distanza, per le lunghe distanze si utilizza la modulazione di un'onda sinusoidale detta portante.
 
