@@ -244,3 +244,13 @@ Il sistema telefonico è basato su canali con ampiezza di 4kHz, il collegamento 
 
 ## PCM
 Per la conversione digitale si utilizza la tecnica di campionamento PCM. Ogni campionamento avviene su 8 bit di dati. PCM definisce la codifica per la trasmissione che può essere Return-to-Zero RZ o Non-RZ NRZ.
+
+## Modem, ISDN, xDSL
+La rete telefonica con canali tradizionali da 4 KHz è stata utilizzata a lungo come canale per trasmissione a distanza di dati fino a 56 Kbit/s mediante i **Modem**:
+i bit venivano codificati con segnali assimilabili alla voce umana. Una rete telefonica a TDM gestisce canali digitali da 64Kbit/s che con ISDN vengono portati fino in casa dell’utente.
+
+Per poter fornire una maggiore ampiezza di canale senza modificare il cablaggio delle
+case è stato introdotta la tecnologia **xDSL**. Sfrutta la banda dei cavi in categoria 3.
+Il segnale domestico non viene filtrato a 4 KHz, ma a 1.1MHz.
+
+La banda da 1.1 MHz è utilizzata con tecnica OFDM.
