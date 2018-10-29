@@ -281,4 +281,12 @@ utilizza FDM e TDM
 ### 3G
 UMTS e HSDPA-->successore di terza generazione del GSM di cui utilizza l'infrastruttura, la sua tecnologia di trasmissione è W-CDMA.
 
-CDMA-->è una tecnica a diffusione dello spettro che permette di raggiungere velocità di trasmissione per utente, superiori rispetto alla tecnica di accesso mista TDMA/FDMA
+**CDMA**-->è una tecnica a diffusione dello spettro che permette di raggiungere velocità di trasmissione per utente, superiori rispetto alla tecnica di accesso mista TDMA/FDMA
+
+### 4G
+**LTE ** (Long Term Evolution) è la nuova generazione per i sistemi di accesso mobile a
+banda larga.
+Nel 2010 ITU ha autorizzato l'utilizzo della denominazione 4G per le tecnologie LTE
+- Utilizzo della modulazione OFDM (QPSK, 16QAM, 64QAM) per il downlink e
+Single-Carrier FDMA per l'uplink (al posto del W-CDMA dell'UMTS);
+- utilizzo di un minimo di 1,25 MHz ed un massimo di 20 MHz per ciascun utente
