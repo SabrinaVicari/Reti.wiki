@@ -163,6 +163,12 @@ sincronismo. Generalmente questo e' possibile solo per connessioni a breve dista
 * **NRZ-I**: cambia il simbolo di codifica in corrispondenza del bit 1
 * **Manchester**: codifica i bit con le transizioni, ideale per la gestione del sincronismo (nel protocollo Ethernet 10baseT)
 * **Manchester differenziale**: combina la codifica Manchester con NRZ-I (1 cambia il simbolo di codifica, 0 lo mantiene invariato).
+#### Codifiche di linea multi-livello
+Se il canale ha un buon rapporto SNR(rapporto segnale/rumore) è possibile aumentare la velocità dei dati utilizzando schemi multi-livello.
+* **2B1Q**: utilizza 4 livelli di tensione per codificare 2 bit
+* **8B6T**: sequenze di 8 bit sono codificate con sequenze di 6 simboli a 3 stati
+* **PAM5**: utilizza 5 livelli di tensione (0V serve per rilevare errori) GigaBit Ethernet 1000baseT utilizza le 4 coppie del cavo UTP cat.5 e invia 125Mbaud (250Mbps)
+su ogni coppia.
 #### Codifiche a blocchi
 Trasforma una parola sorgente di m bit in una parola codice di n bit. 
 ## Strato 2: collegamento (Link)
