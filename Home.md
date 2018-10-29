@@ -148,7 +148,14 @@ Le codifiche in linea sono adatte prevalentemente per Reti Locali, poichè le on
 comunicazione seriale-->si utilizza un solo canale, due per una connessione duplex.
 I simboli vengono codificati all'interno di intervalli a tempo costante (Clock) che rappresentano il sincronismo condiviso tra trasmettitore e ricevitore.
 
-**Modalità asincrona**: 
+* **Modalità asincrona**: ogni gruppo di bit e' inviato in modo asincrono (e' possibile l'assenza di segnale tra un gruppo e il successivo); ogni gruppo e' preceduto da una sequenza di bit aggiuntivi
+che consentono al destinatario di ricostruire il sincronismo. **Questa e' la modalità utilizzata nelle reti calcolatori**.
+
+* **Modalità sincrona**: Non sono previsti bit di sincronismo. Il segnale di Clock viene inviato parallelamente al canale dei dati, oppure il flusso non viene mai interrotto per non perdere il
+sincronismo. Generalmente questo e' possibile solo per connessioni a breve distanza e alta velocità.
+
+#### Schemi di codifica di linea
+* **NRZ**: dati passati direttamente in uscita, robusto a errori, ma lunghe file di 0 o 1 potrebbero causare perdita di sincronismo.
 ## Strato 2: collegamento (Link)
 Lo strato di linea deve  
 - attivare, mantenere e disattivare la connessione fisica su una linea (link) per conto dello strato 3 
