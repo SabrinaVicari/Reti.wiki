@@ -138,13 +138,30 @@ Il trasferimento dei bit avviene codificando sul canale due o più simboli. Il n
 
 Tecniche di codifica:
 * Codifica di linea-->trasmissione in banda base
+#### Schemi di codifica di linea
+1. **NRZ**: dati passati direttamente in uscita, robusto a errori, ma lunghe file di 0 o 1 potrebbero causare perdita di sincronismo.
+2. **RZ**: più soggetto ad errori, non perde il sincronismo perchè lo stato cambia ad ogni bit.
+
+**RZ E NRZ SONO UTILIZZATE NELLA PCM-->TRASMISSIONE TELEFONICA DIGITALE**
+
+3. **NRZ-I**: cambia il simbolo di codifica in corrispondenza del bit 1
+4. **Manchester**: codifica i bit con le transizioni, ideale per la gestione del sincronismo (nel protocollo Ethernet 10baseT)
+5. **Manchester differenziale**: combina la codifica Manchester con NRZ-I (1 cambia il simbolo di codifica, 0 lo mantiene invariato).
+#### Codifiche di linea multi-livello
+Se il canale ha un buon rapporto SNR(rapporto segnale/rumore) è possibile aumentare la velocità dei dati utilizzando schemi multi-livello.
+1. **2B1Q**: utilizza 4 livelli di tensione per codificare 2 bit
+2. **8B6T**: sequenze di 8 bit sono codificate con sequenze di 6 simboli a 3 stati
+3. **PAM5**: utilizza 5 livelli di tensione (0V serve per rilevare errori) GigaBit Ethernet 1000baseT utilizza le 4 coppie del cavo UTP cat.5 e invia 125Mbaud (250Mbps)
+su ogni coppia.
+#### Codifiche a blocchi
+Trasforma una parola sorgente di m bit in una parola codice di n bit. 
 
   Processo di conversione dei dati digitali in segnali digitali
 * Trasmissione in banda passante-->modulazione di una frequenza portante, diffusione di spettro
 
 Le codifiche in linea sono adatte prevalentemente per Reti Locali, poichè le onde quadre si deformano rapidamente al crescere della distanza, per le lunghe distanze si utilizza la modulazione di un'onda sinusoidale detta portante.
 
-####Trasmissione dei dati
+#### Trasmissione dei dati
 comunicazione seriale-->si utilizza un solo canale, due per una connessione duplex.
 I simboli vengono codificati all'interno di intervalli a tempo costante (Clock) che rappresentano il sincronismo condiviso tra trasmettitore e ricevitore.
 
@@ -154,23 +171,7 @@ che consentono al destinatario di ricostruire il sincronismo. **Questa e' la mod
 * **Modalità sincrona**: Non sono previsti bit di sincronismo. Il segnale di Clock viene inviato parallelamente al canale dei dati, oppure il flusso non viene mai interrotto per non perdere il
 sincronismo. Generalmente questo e' possibile solo per connessioni a breve distanza e alta velocità.
 
-#### Schemi di codifica di linea
-* **NRZ**: dati passati direttamente in uscita, robusto a errori, ma lunghe file di 0 o 1 potrebbero causare perdita di sincronismo.
-* **RZ**: più soggetto ad errori, non perde il sincronismo perchè lo stato cambia ad ogni bit.
 
-**RZ E NRZ SONO UTILIZZATE NELLA PCM-->TRASMISSIONE TELEFONICA DIGITALE**
-
-* **NRZ-I**: cambia il simbolo di codifica in corrispondenza del bit 1
-* **Manchester**: codifica i bit con le transizioni, ideale per la gestione del sincronismo (nel protocollo Ethernet 10baseT)
-* **Manchester differenziale**: combina la codifica Manchester con NRZ-I (1 cambia il simbolo di codifica, 0 lo mantiene invariato).
-#### Codifiche di linea multi-livello
-Se il canale ha un buon rapporto SNR(rapporto segnale/rumore) è possibile aumentare la velocità dei dati utilizzando schemi multi-livello.
-* **2B1Q**: utilizza 4 livelli di tensione per codificare 2 bit
-* **8B6T**: sequenze di 8 bit sono codificate con sequenze di 6 simboli a 3 stati
-* **PAM5**: utilizza 5 livelli di tensione (0V serve per rilevare errori) GigaBit Ethernet 1000baseT utilizza le 4 coppie del cavo UTP cat.5 e invia 125Mbaud (250Mbps)
-su ogni coppia.
-#### Codifiche a blocchi
-Trasforma una parola sorgente di m bit in una parola codice di n bit. 
 ## Strato 2: collegamento (Link)
 Lo strato di linea deve  
 - attivare, mantenere e disattivare la connessione fisica su una linea (link) per conto dello strato 3 
