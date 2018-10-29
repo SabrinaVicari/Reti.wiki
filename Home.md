@@ -134,8 +134,13 @@ completamento del pacchetto prima di essere inviati.
 * il costo e la maneggevolezza nell'impiego.
 
 ### Codifiche dei bit
+Il trasferimento dei bit avviene codificando sul canale due o più simboli. Il numero di simboli trasmessi in un secondo e’ detto **Baud-rate**. 
 
+Tecniche di codifica:
+* Codifica di linea-->trasmissione in banda base
+* Trasmissione in banda passante-->modulazione di una frequenza portante, diffusione di spettro
 
+Le codifiche in linea sono adatte prevalentemente per Reti Locali, poichè le onde quadre si deformano rapidamente al crescere della distanza, per le lunghe distanze si utilizza la modulazione di un'onda sinusoidale detta portante.
 ## Strato 2: collegamento (Link)
 Lo strato di linea deve  
 - attivare, mantenere e disattivare la connessione fisica su una linea (link) per conto dello strato 3 
