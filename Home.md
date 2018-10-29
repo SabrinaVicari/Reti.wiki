@@ -240,3 +240,7 @@ Calcolo attenuazione:
 
 #Il sistema telefonico
 PSTN è una rete specializzata per la trasmissione di uno specifico tipo di dato: **la voce analogica**.
+Il sistema telefonico è basato su canali con ampiezza di 4kHz, il collegamento tra la casa e la centralina Telecom è detto **ultimo miglio**. Le interconnessioni tra le centrali di commutazione avvengono grazie a multiplexing di più canali con tecniche FDM e TDM.
+
+## PCM
+
