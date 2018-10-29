@@ -289,4 +289,6 @@ banda larga.
 Nel 2010 ITU ha autorizzato l'utilizzo della denominazione 4G per le tecnologie LTE
 - Utilizzo della modulazione OFDM (QPSK, 16QAM, 64QAM) per il downlink e
 Single-Carrier FDMA per l'uplink (al posto del W-CDMA dell'UMTS);
-- utilizzo di un minimo di 1,25 MHz ed un massimo di 20 MHz per ciascun utente
+- utilizzo di un minimo di 1,25 MHz ed un massimo di 20 MHz per ciascun utente.
+
+# Data-link
