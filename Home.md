@@ -136,7 +136,7 @@ completamento del pacchetto prima di essere inviati.
 ### Codifiche dei bit
 Il trasferimento dei bit avviene codificando sul canale due o più simboli. Il numero di simboli trasmessi in un secondo e’ detto **Baud-rate**. 
 
-Tecniche di codifica:
+#### Tecniche di codifica:
 #### 1. Codifica di linea-->trasmissione in banda base
  **Schemi di codifica di linea**
 * **NRZ**: dati passati direttamente in uscita, robusto a errori, ma lunghe file di 0 o 1 potrebbero causare perdita di sincronismo.
