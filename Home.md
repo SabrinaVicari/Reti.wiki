@@ -254,3 +254,16 @@ case è stato introdotta la tecnologia **xDSL**. Sfrutta la banda dei cavi in ca
 Il segnale domestico non viene filtrato a 4 KHz, ma a 1.1MHz.
 
 La banda da 1.1 MHz è utilizzata con tecnica OFDM.
+
+## ADSL
+è un utilizzo specifico di xDSL, pensando per l'home computing.
+* **ADSL2**: migliora le prestazioni attraverso una diversa codifica con una maggiore efficienza.
+* **ADSL2+**: utilizza una banda doppia
+L'ultimo miglio in rame limita le prestazioni ADSL, sta venendo sostituito con le fibre ottiche
+* FttH fiber to home 1 Gb/s
+* FttC fiber to the cabinet 100 Mb/s
+## Sistema telefonico mobile
+### 1G
+I segnali vocali analogici (3kHz) vengono modulati in frequenza e inseriti in canali di 30 kHz gestiti con il metodo FDMA. Ogni area geografica è divisa in celle di 10/20 Km di diametro, le celle sono organizzate in nuclei di 7 con frequenze diverse. Due celle con le stesse frequenze sono distanziate da 2 celle diverse.
+
+### 2G
