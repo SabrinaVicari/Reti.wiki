@@ -145,7 +145,10 @@ Tecniche di codifica:
 Le codifiche in linea sono adatte prevalentemente per Reti Locali, poichè le onde quadre si deformano rapidamente al crescere della distanza, per le lunghe distanze si utilizza la modulazione di un'onda sinusoidale detta portante.
 
 ####Trasmissione dei dati
-comunicazione seriale-->si utilizza un solo canale
+comunicazione seriale-->si utilizza un solo canale, due per una connessione duplex.
+I simboli vengono codificati all'interno di intervalli a tempo costante (Clock) che rappresentano il sincronismo condiviso tra trasmettitore e ricevitore.
+
+**Modalità asincrona**: 
 ## Strato 2: collegamento (Link)
 Lo strato di linea deve  
 - attivare, mantenere e disattivare la connessione fisica su una linea (link) per conto dello strato 3 
