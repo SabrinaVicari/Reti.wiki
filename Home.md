@@ -178,11 +178,17 @@ Lo strato di linea deve
 - attivare, mantenere e disattivare la connessione fisica su una linea (link) per conto dello strato 3 
 - rendere affidabile il collegamento diretto di un canale fisico
 
+La comunicazione è resa affidabile mediante due funzionalità:
+* **Suddivisione del flusso di dati in "frame" con lunghezza massima fissata**, il frame contiene un payload che viene riempito di dati da trasportare provenienti dal livello superiore
+*
+
 Le funzioni tipicamente svolte dallo strato 2 sono le seguenti: 
 - strutturazione del flusso di dati in unità di dialogo, chiamati frames.
 - controllo e gestione degli errori di trasmissione 
 - controllo di flusso (congestione) 
 - controllo di sequenza (ordine)
+
+
 
 ## Strato 3: Rete (Network)
 Scopo dello strato di rete è di far giungere le unità di informazione, dette pacchetti (packets), al destinatario determinando il percorso (path) attraverso la rete. Nelle reti di calcolatori si usa la commutazione di pacchetto e **la funzione svolta dallo strato 3 viene detta routing**. Per individuare i destinatari: è necessario uno schema di indirizzi. Il protocollo IP (v. 4) assegna ad ogni interfaccia di rete un indirizzo a 32 bit (4 byte) chiamato indirizzo logico.
