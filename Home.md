@@ -210,7 +210,7 @@ I modi sono:
 * far precedere ogni frame con il numero di byte del frame, è poco utilizzato poichè un errore di trasmissione da parte del contatore potrebbe mettere fuori sincronismo i frame successivi.
 * delimitare il frame con caratteri speciali (**flag**). Se all'interno del frame è presente la stessa sequenza di FLAG. 
   
-  Per flussi Byte-Oriented è possibile inserire un byte di escape (**ESC**) prima del flag, il destinatario effettuerà poi l'operazione di destuffing. 
+  Per flussi Byte-Oriented è possibile inserire un byte di escape (**ESC**) prima del flag, il destinatario effettuerà poi l'operazione di destuffing. Oppure si può utilizzare il bit-stuffing: ogni frame inizia e termina con la sequenza 01111110, ogni volta che si incontra la sequenza 11111 (5 uno) viene aggiunto uno 0 per non confondere i destinatari.
 
 # Strato 4: Trasporto
 Scopo dello strato di trasporto è **fornire un canale sicuro end-to-end (tra un processo mittente e un processo destinatario)**, svincolando gli strati superiori (applicativo) da tutti i problemi di rete. 
