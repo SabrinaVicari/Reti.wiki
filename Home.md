@@ -240,11 +240,12 @@ Servono un insieme di protocolli per gestire i pacchetti con errore rilevato ma 
 
 I protocolli possono essere:
 1. Per canali senza rumore
-   * Semplice
-   * Stop-and-wait
+   * **Semplice**: il destinatario è sempre pronto a ricevere e gestire i frame ricevuti, i dati arrivano senza errori
+   * **Stop-and-wait**: il destinatario ha bisogno di tempo per elaborare i dati ricevuti, prima di inviare il prossimo dato il mittente deve ricevere una conferma (**Ack**) quindi il destinatario se sovraccarico può moderare il tasso di invio dei dati ritardando l'invio di Ack.
 2. Per canali con rumore (con numerazione)
-   *
-   *
+   * **Stop-and-wait ARQ**: il destinatario ha bisogno di tempo per elaborare i dati ricevuti, i frame possono essere danneggiati o perduti.
+   * Protocolli a finestra scorrevole
+
 # Strato 3: Rete (Network)
 Scopo dello strato di rete è di far giungere le unità di informazione, dette pacchetti (packets), al destinatario determinando il percorso (path) attraverso la rete. Nelle reti di calcolatori si usa la commutazione di pacchetto e **la funzione svolta dallo strato 3 viene detta routing**. Per individuare i destinatari: è necessario uno schema di indirizzi. Il protocollo IP (v. 4) assegna ad ogni interfaccia di rete un indirizzo a 32 bit (4 byte) chiamato indirizzo logico.
 
