@@ -188,15 +188,12 @@ Lo strato di linea deve
 - rendere affidabile il collegamento diretto di un canale fisico
 
 La comunicazione è resa affidabile mediante due funzionalità:
-* **Suddivisione del flusso di dati in "frame" con lunghezza massima fissata**, il frame contiene un payload che viene riempito di dati da trasportare provenienti dal livello superiore. Per ogni frame è applicato un **meccanismo di rilevazione e correzione degli errori**. 
-* Il livello deve gestire il **controllo di flusso**.
-* Nei canali di multi-accesso si occupa anche **dell'accesso al mezzo trasmissivo**.
+1. **Suddivisione del flusso di dati in "frame" con lunghezza massima fissata**, il frame contiene un payload che viene riempito di dati da trasportare provenienti dal livello superiore. 
+2. Per ogni frame è applicato un **meccanismo di rilevazione e correzione degli errori**. 
+3. Il livello deve gestire il **controllo di flusso**.
+4. Nei canali di multi-accesso si occupa anche **dell'accesso al mezzo trasmissivo**.
 
-
-# Strato 3: Rete (Network)
-Scopo dello strato di rete è di far giungere le unità di informazione, dette pacchetti (packets), al destinatario determinando il percorso (path) attraverso la rete. Nelle reti di calcolatori si usa la commutazione di pacchetto e **la funzione svolta dallo strato 3 viene detta routing**. Per individuare i destinatari: è necessario uno schema di indirizzi. Il protocollo IP (v. 4) assegna ad ogni interfaccia di rete un indirizzo a 32 bit (4 byte) chiamato indirizzo logico.
-
-## Servizi offerti
+## 1 Servizi offerti
 * **Senza connessione e senza conferma** 
 * **Senza connessione ma con conferma**-->per ogni frame inviato è inviato un frame di conferma
 * **Con connessione e con conferma**-->ogni frame ha una numerazione, viene ricevuto una sola volta e riordinato.
@@ -211,6 +208,14 @@ I modi sono:
 * delimitare il frame con caratteri speciali (**flag**). Se all'interno del frame è presente la stessa sequenza di FLAG. 
   
   Per flussi Byte-Oriented è possibile inserire un byte di escape (**ESC**) prima del flag, il destinatario effettuerà poi l'operazione di destuffing. Oppure si può utilizzare il bit-stuffing: ogni frame inizia e termina con la sequenza 01111110, ogni volta che si incontra la sequenza 11111 (5 uno) viene aggiunto uno 0 per non confondere i destinatari.
+
+## 2 Rilevazione e correzione degli errori
+Gli errori si presentano spesso su canali wireless, meno sulle linee ottiche. Possono essere:
+* **a bit singolo**
+* **a raffica**
+# Strato 3: Rete (Network)
+Scopo dello strato di rete è di far giungere le unità di informazione, dette pacchetti (packets), al destinatario determinando il percorso (path) attraverso la rete. Nelle reti di calcolatori si usa la commutazione di pacchetto e **la funzione svolta dallo strato 3 viene detta routing**. Per individuare i destinatari: è necessario uno schema di indirizzi. Il protocollo IP (v. 4) assegna ad ogni interfaccia di rete un indirizzo a 32 bit (4 byte) chiamato indirizzo logico.
+
 
 # Strato 4: Trasporto
 Scopo dello strato di trasporto è **fornire un canale sicuro end-to-end (tra un processo mittente e un processo destinatario)**, svincolando gli strati superiori (applicativo) da tutti i problemi di rete. 
