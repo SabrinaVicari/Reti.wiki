@@ -179,7 +179,9 @@ Lo strato di linea deve
 - rendere affidabile il collegamento diretto di un canale fisico
 
 La comunicazione è resa affidabile mediante due funzionalità:
-* **Suddivisione del flusso di dati in "frame" con lunghezza massima fissata**, il frame contiene un payload che viene riempito di dati da trasportare provenienti dal livello superiore. Per ogni frame è applicato un **meccanismo di rilevazione e correzione degli errori**.
+* **Suddivisione del flusso di dati in "frame" con lunghezza massima fissata**, il frame contiene un payload che viene riempito di dati da trasportare provenienti dal livello superiore. Per ogni frame è applicato un **meccanismo di rilevazione e correzione degli errori**. 
+* Il livello deve gestire il **controllo di flusso**.
+* Nei canali di multi-accesso si occupa anche **dell'accesso al mezzo trasmissivo**.
 
 Le funzioni tipicamente svolte dallo strato 2 sono le seguenti: 
 - strutturazione del flusso di dati in unità di dialogo, chiamati frames.
