@@ -97,7 +97,8 @@ Il modello OSI non ha dominato la scena per 4 motivi:
 * Strato5 Sessione
 * Strato6 Presentazione
 * Strato7 Applicazione
-## Strato 1: fisico
+
+# Strato 1: fisico
 Trasmette bit “grezzi” sul canale di comunicazione. Deve attivare, mantenere e disattivare la connessione fisica per conto dello strato 2. 
 
 Interconnette due o più nodi adiacenti, il trasferimento avviene con l'utilizzo di un mezzo trasmissivo, su cui i bit vengono codificati trasformandoli in una forma di energia. L'adattatore si occupa di codificare e decodificare i bit.
@@ -141,11 +142,11 @@ applicazioni multimediali real-time) i primi bit inseriti in un pacchetto devono
 completamento del pacchetto prima di essere inviati.
 * il costo e la maneggevolezza nell'impiego.
 
-### Codifiche dei bit
+## Codifiche dei bit
 Il trasferimento dei bit avviene codificando sul canale due o più simboli. Il numero di simboli trasmessi in un secondo e’ detto **Baud-rate**. 
 
-#### Tecniche di codifica:
-#### 1. Codifica di linea-->trasmissione in banda base
+### Tecniche di codifica:
+### 1. Codifica di linea-->trasmissione in banda base
  **Schemi di codifica di linea**
 * **NRZ**: dati passati direttamente in uscita, robusto a errori, ma lunghe file di 0 o 1 potrebbero causare perdita di sincronismo.
 * **RZ**: più soggetto ad errori, non perde il sincronismo perchè lo stato cambia ad ogni bit.
@@ -155,7 +156,7 @@ Il trasferimento dei bit avviene codificando sul canale due o più simboli. Il n
 * **NRZ-I**: cambia il simbolo di codifica in corrispondenza del bit 1
 * **Manchester**: codifica i bit con le transizioni, ideale per la gestione del sincronismo (nel protocollo Ethernet 10baseT)
 * **Manchester differenziale**: combina la codifica Manchester con NRZ-I (1 cambia il simbolo di codifica, 0 lo mantiene invariato).
-#### Codifiche di linea multi-livello
+### Codifiche di linea multi-livello
 Se il canale ha un buon rapporto SNR(rapporto segnale/rumore) è possibile aumentare la velocità dei dati utilizzando schemi multi-livello.
 * **2B1Q**: utilizza 4 livelli di tensione per codificare 2 bit
 * **8B6T**: sequenze di 8 bit sono codificate con sequenze di 6 simboli a 3 stati
@@ -164,13 +165,13 @@ su ogni coppia.
 **Codifiche a blocchi**
 Trasforma una parola sorgente di m bit in una parola codice di n bit.
 Processo di conversione dei dati digitali in segnali digitali
-#### 2. Trasmissione in banda passante-->
+### 2. Trasmissione in banda passante-->
 * **modulazione di una frequenza portante**: la codifica delle onde elettromagnetiche avviene modulando l'ampiezza,la frequenza, la fase di un'onda portante. La più efficiente usata è la fase di QAM, ogni simbolo è determinato da una coppia fase-ampiezza e rappresentato da un punto nel diagramma delle fasi. L'insieme dei punti formano una costellazione (**diagrammi a costellazione**).
 * **diffusione di spettro**: Lo spettro delle frequenze assegnate viene suddiviso in più portanti per evitare interferenze **FHSS** o **CDMA**.
 
 Le codifiche in linea sono adatte prevalentemente per Reti Locali, poichè le onde quadre si deformano rapidamente al crescere della distanza, per le lunghe distanze si utilizza la modulazione di un'onda sinusoidale detta portante.
 
-#### Trasmissione dei dati
+### Trasmissione dei dati
 comunicazione seriale-->si utilizza un solo canale, due per una connessione duplex.
 I simboli vengono codificati all'interno di intervalli a tempo costante (Clock) che rappresentano il sincronismo condiviso tra trasmettitore e ricevitore.
 
@@ -181,7 +182,7 @@ che consentono al destinatario di ricostruire il sincronismo. **Questa e' la mod
 sincronismo. Generalmente questo e' possibile solo per connessioni a breve distanza e alta velocità.
 
 
-## Strato 2: collegamento (Link)
+# Strato 2: collegamento (Link)
 Lo strato di linea deve  
 - attivare, mantenere e disattivare la connessione fisica su una linea (link) per conto dello strato 3 
 - rendere affidabile il collegamento diretto di un canale fisico
@@ -192,15 +193,15 @@ La comunicazione è resa affidabile mediante due funzionalità:
 * Nei canali di multi-accesso si occupa anche **dell'accesso al mezzo trasmissivo**.
 
 
-## Strato 3: Rete (Network)
+# Strato 3: Rete (Network)
 Scopo dello strato di rete è di far giungere le unità di informazione, dette pacchetti (packets), al destinatario determinando il percorso (path) attraverso la rete. Nelle reti di calcolatori si usa la commutazione di pacchetto e **la funzione svolta dallo strato 3 viene detta routing**. Per individuare i destinatari: è necessario uno schema di indirizzi. Il protocollo IP (v. 4) assegna ad ogni interfaccia di rete un indirizzo a 32 bit (4 byte) chiamato indirizzo logico.
 
-### Servizi offerti
+## Servizi offerti
 * **Senza connessione e senza conferma** 
 * **Senza connessione ma con conferma**-->per ogni frame inviato è inviato un frame di conferma
 * **Con connessione e con conferma**-->ogni frame ha una numerazione, viene ricevuto una sola volta e riordinato.
 
-### Impacchettamento  
+## Impacchettamento  
 Come delimitare inizio e fine di un frame?
 
 Se i frame hanno dimensione fissa non serve delimitare il frame, se la dimensione è variabile invece occorre una strategia che non può essere solo un intervallo temporale.
@@ -211,7 +212,7 @@ I modi sono:
   
   Per flussi Byte-Oriented è possibile inserire un byte di escape (**ESC**) prima del flag, il destinatario effettuerà poi l'operazione di destuffing. 
 
-## Strato 4: Trasporto
+# Strato 4: Trasporto
 Scopo dello strato di trasporto è **fornire un canale sicuro end-to-end (tra un processo mittente e un processo destinatario)**, svincolando gli strati superiori (applicativo) da tutti i problemi di rete. 
 
 Servizi offerti:
@@ -231,13 +232,13 @@ del flusso.
 **API**: Le applicazioni del nodo potranno essere implementate per mezzo di una
 opportuna libreria di API, scegliendo il tipo di servizio piu' adatto alle proprie esigenze.
 
-## Strato 5: Sessione
+# Strato 5: Sessione
 Suddivide il dialogo fra le applicazioni in unità logiche (dette sessioni). Una sessione deve essere individuata, eventualmente interrotta e ripresa per fare fronte a vari eventi catastrofici: perdita di dati, caduta della linea, momentaneo crash di uno dei due interlocutori.
 
-## Strato 6: Presentazione
+# Strato 6: Presentazione
 Adatta il formato dei dati usato dai due interlocutori preservandone il significato. La descrizione del tipo di dati usati per una applicazione e del loro formato si dice una sintassi. Ogni interlocutore ha una sua Sintassi locale per la rappresentazione dei dati e durante il dialogo bisogna **concordare una Sintassi di trasferimento**.
 
-## Strato 7: Applicazione
+# Strato 7: Applicazione
 Lo strato di Applicazione è l’utente della rete di calcolatori e pertanto non deve offrire servizi a nessuno. Rappresenta il **programma applicativo (Applicazione) che per svolgere i suoi compiti ha bisogno di comunicare con altre applicazioni remote**.
 
 # Standardizzazione delle reti
