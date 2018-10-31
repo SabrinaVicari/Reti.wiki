@@ -243,8 +243,8 @@ I protocolli possono essere:
    * **Semplice**: il destinatario è sempre pronto a ricevere e gestire i frame ricevuti, i dati arrivano senza errori
    * **Stop-and-wait**: il destinatario ha bisogno di tempo per elaborare i dati ricevuti, prima di inviare il prossimo dato il mittente deve ricevere una conferma (**Ack**) quindi il destinatario se sovraccarico può moderare il tasso di invio dei dati ritardando l'invio di Ack.
 2. Per canali con rumore (con numerazione)
-   * **Stop-and-wait ARQ**: il destinatario ha bisogno di tempo per elaborare i dati ricevuti, i frame possono essere danneggiati o perduti.
-   * Protocolli a finestra scorrevole
+   * **Stop-and-wait ARQ (Automatic repeat reQuest)**: il destinatario ha bisogno di tempo per elaborare i dati ricevuti, i frame possono essere danneggiati o perduti. Poichè i frame possono andare perduti viene gestita la numerazione dei frame, i frame danneggiati sono scartati, per gestire la perdita di frame il mittente attiva un timer per ogni frame inviato, se il mittente non riceve un Ack in un certo tempo il frame viene rispedito.
+   * **Protocolli a finestra scorrevole**: Il mittente assegna a ogni frame un numero di sequenza, l'indice 
 
 # Strato 3: Rete (Network)
 Scopo dello strato di rete è di far giungere le unità di informazione, dette pacchetti (packets), al destinatario determinando il percorso (path) attraverso la rete. Nelle reti di calcolatori si usa la commutazione di pacchetto e **la funzione svolta dallo strato 3 viene detta routing**. Per individuare i destinatari: è necessario uno schema di indirizzi. Il protocollo IP (v. 4) assegna ad ogni interfaccia di rete un indirizzo a 32 bit (4 byte) chiamato indirizzo logico.
