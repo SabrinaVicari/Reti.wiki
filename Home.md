@@ -213,6 +213,8 @@ I modi sono:
 Gli errori si presentano spesso su canali wireless, meno sulle linee ottiche. Possono essere:
 * **a bit singolo**
 * **a raffica**
+
+Per individuare gli errori si utilizza la **ridondanza**, il mittente attraverso un opportuno algoritmo determina un breve codice (**FCS**), che sarà inviato con il frame. Se il destinatario riapplicando l'algoritmo ottiene una diversa sequenza FCS vuol dire che si è verificato un errore.
 # Strato 3: Rete (Network)
 Scopo dello strato di rete è di far giungere le unità di informazione, dette pacchetti (packets), al destinatario determinando il percorso (path) attraverso la rete. Nelle reti di calcolatori si usa la commutazione di pacchetto e **la funzione svolta dallo strato 3 viene detta routing**. Per individuare i destinatari: è necessario uno schema di indirizzi. Il protocollo IP (v. 4) assegna ad ogni interfaccia di rete un indirizzo a 32 bit (4 byte) chiamato indirizzo logico.
 
