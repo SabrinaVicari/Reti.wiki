@@ -192,7 +192,14 @@ Scopo dello strato di rete è di far giungere le unità di informazione, dette p
 * **Senza connessione ma con conferma**-->per ogni frame inviato è inviato un frame di conferma
 * **Con connessione e con conferma**-->ogni frame ha una numerazione, viene ricevuto una sola volta e riordinato.
 
- 
+### Impacchettamento  
+Come delimitare inizio e fine di un frame?
+
+Se i frame hanno dimensione fissa non serve delimitare il frame, se la dimensione è variabile invece occorre una strategia che non può essere solo un intervallo temporale.
+
+I modi sono:
+* 
+*
 ## Strato 4: Trasporto
 Scopo dello strato di trasporto è **fornire un canale sicuro end-to-end (tra un processo mittente e un processo destinatario)**, svincolando gli strati superiori (applicativo) da tutti i problemi di rete. 
 
