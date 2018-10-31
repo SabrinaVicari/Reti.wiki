@@ -183,17 +183,16 @@ La comunicazione è resa affidabile mediante due funzionalità:
 * Il livello deve gestire il **controllo di flusso**.
 * Nei canali di multi-accesso si occupa anche **dell'accesso al mezzo trasmissivo**.
 
-Le funzioni tipicamente svolte dallo strato 2 sono le seguenti: 
-- strutturazione del flusso di dati in unità di dialogo, chiamati frames.
-- controllo e gestione degli errori di trasmissione 
-- controllo di flusso (congestione) 
-- controllo di sequenza (ordine)
-
-
 
 ## Strato 3: Rete (Network)
 Scopo dello strato di rete è di far giungere le unità di informazione, dette pacchetti (packets), al destinatario determinando il percorso (path) attraverso la rete. Nelle reti di calcolatori si usa la commutazione di pacchetto e **la funzione svolta dallo strato 3 viene detta routing**. Per individuare i destinatari: è necessario uno schema di indirizzi. Il protocollo IP (v. 4) assegna ad ogni interfaccia di rete un indirizzo a 32 bit (4 byte) chiamato indirizzo logico.
 
+### Servizi offerti
+* **Senza connessione e senza conferma** 
+* **Senza connessione ma con conferma**-->per ogni frame inviato è inviato un frame di conferma
+* **Con connessione e con conferma**-->ogni frame ha una numerazione, viene ricevuto una sola volta e riordinato.
+
+ 
 ## Strato 4: Trasporto
 Scopo dello strato di trasporto è **fornire un canale sicuro end-to-end (tra un processo mittente e un processo destinatario)**, svincolando gli strati superiori (applicativo) da tutti i problemi di rete. 
 
