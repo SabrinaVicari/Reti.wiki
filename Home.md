@@ -220,7 +220,7 @@ Ci sono due strategie possibili:
 * **Rilevazione degli errori** (senza correzioni): algoritmi più semplici e FCS più breve, si utilizza su canali affidabili, dove gli errori sono rari ed è conveniente **ritrasmettere **il frame.
 * **Rilevazione e correzione degli errori**: algoritmi complessi e maggiore ridondanza nel FCS. Si utilizza in reti poco affidabili, in cui non è possibile ritrasmettere.
 
-La codifica a blocchi è un esempio di algoritmo di rilevazione e correzione dell'errore.
+La codifica a blocchi è un esempio di algoritmo di rilevazione e correzione dell'errore. Il numero totale di 1 nella sequenza compreso il bit di parità deve essere dispari o pari
 # Strato 3: Rete (Network)
 Scopo dello strato di rete è di far giungere le unità di informazione, dette pacchetti (packets), al destinatario determinando il percorso (path) attraverso la rete. Nelle reti di calcolatori si usa la commutazione di pacchetto e **la funzione svolta dallo strato 3 viene detta routing**. Per individuare i destinatari: è necessario uno schema di indirizzi. Il protocollo IP (v. 4) assegna ad ogni interfaccia di rete un indirizzo a 32 bit (4 byte) chiamato indirizzo logico.
 
