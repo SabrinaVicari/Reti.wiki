@@ -229,6 +229,7 @@ Trasmettitore e ricevitore si mettono d'accordo su un polinomio comune G di r+1 
 Il **trasmettitore** aggiunge r bit al termine della sequenza in modo che il nuovo frame M (r+d+1) sia divisibile per G.
 Il **ricevitore** divide M/G se il resto non è zero si è verificato un errore.
 
+Uno dei vantaggi del CRC è che moduli di codifica e decodifica possono essere facilmente implementati in hardware con componenti poco costosi. **Ethernet **usa CRC-32 riesce a rilevare fino a 32 errori; **HDLC **usa CRC-16; **ATM **usa CRC-8.
 # Strato 3: Rete (Network)
 Scopo dello strato di rete è di far giungere le unità di informazione, dette pacchetti (packets), al destinatario determinando il percorso (path) attraverso la rete. Nelle reti di calcolatori si usa la commutazione di pacchetto e **la funzione svolta dallo strato 3 viene detta routing**. Per individuare i destinatari: è necessario uno schema di indirizzi. Il protocollo IP (v. 4) assegna ad ogni interfaccia di rete un indirizzo a 32 bit (4 byte) chiamato indirizzo logico.
 
