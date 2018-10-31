@@ -198,8 +198,11 @@ Come delimitare inizio e fine di un frame?
 Se i frame hanno dimensione fissa non serve delimitare il frame, se la dimensione è variabile invece occorre una strategia che non può essere solo un intervallo temporale.
 
 I modi sono:
-* 
-*
+* far precedere ogni frame con il numero di byte del frame, è poco utilizzato poichè un errore di trasmissione da parte del contatore potrebbe mettere fuori sincronismo i frame successivi.
+* delimitare il frame con caratteri speciali (**flag**). Se all'interno del frame è presente la stessa sequenza di FLAG. 
+  
+  Per flussi Byte-Oriented è possibile inserire un byte di escape (**ESC**) prima del flag, il destinatario effettuerà poi l'operazione di destuffing. 
+
 ## Strato 4: Trasporto
 Scopo dello strato di trasporto è **fornire un canale sicuro end-to-end (tra un processo mittente e un processo destinatario)**, svincolando gli strati superiori (applicativo) da tutti i problemi di rete. 
 
