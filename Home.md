@@ -89,6 +89,14 @@ Il modello OSI non ha dominato la scena per 4 motivi:
 
 **IL MODELLO ISO OSI RIMANE OGGI UNA TECNICA DI RIFERIMENTO**
 
+è composto da:
+* Strato1 fisico
+* Strato2 collegamento (link)
+* Strato3 Rete
+* Strato4 Trasporto
+* Strato5 Sessione
+* Strato6 Presentazione
+* Strato7 Applicazione
 ## Strato 1: fisico
 Trasmette bit “grezzi” sul canale di comunicazione. Deve attivare, mantenere e disattivare la connessione fisica per conto dello strato 2. 
 
