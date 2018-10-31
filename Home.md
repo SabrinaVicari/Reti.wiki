@@ -162,6 +162,7 @@ Se il canale ha un buon rapporto SNR(rapporto segnale/rumore) è possibile aumen
 * **8B6T**: sequenze di 8 bit sono codificate con sequenze di 6 simboli a 3 stati
 * **PAM5**: utilizza 5 livelli di tensione (0V serve per rilevare errori) GigaBit Ethernet 1000baseT utilizza le 4 coppie del cavo UTP cat.5 e invia 125Mbaud (250Mbps)
 su ogni coppia.
+
 **Codifiche a blocchi**
 Trasforma una parola sorgente di m bit in una parola codice di n bit.
 Processo di conversione dei dati digitali in segnali digitali
@@ -219,6 +220,7 @@ Ci sono due strategie possibili:
 * **Rilevazione degli errori** (senza correzioni): algoritmi più semplici e FCS più breve, si utilizza su canali affidabili, dove gli errori sono rari ed è conveniente **ritrasmettere **il frame.
 * **Rilevazione e correzione degli errori**: algoritmi complessi e maggiore ridondanza nel FCS. Si utilizza in reti poco affidabili, in cui non è possibile ritrasmettere.
 
+La codifica a blocchi è un esempio di algoritmo di rilevazione e correzione dell'errore.
 # Strato 3: Rete (Network)
 Scopo dello strato di rete è di far giungere le unità di informazione, dette pacchetti (packets), al destinatario determinando il percorso (path) attraverso la rete. Nelle reti di calcolatori si usa la commutazione di pacchetto e **la funzione svolta dallo strato 3 viene detta routing**. Per individuare i destinatari: è necessario uno schema di indirizzi. Il protocollo IP (v. 4) assegna ad ogni interfaccia di rete un indirizzo a 32 bit (4 byte) chiamato indirizzo logico.
 
