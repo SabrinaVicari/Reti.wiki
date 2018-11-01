@@ -245,7 +245,7 @@ I protocolli possono essere:
 2. Per canali con rumore (con numerazione)
    * **Stop-and-wait ARQ (Automatic repeat reQuest)**: il destinatario ha bisogno di tempo per elaborare i dati ricevuti, i frame possono essere danneggiati o perduti. Poichè i frame possono andare perduti viene gestita la numerazione dei frame, i frame danneggiati sono scartati, per gestire la perdita di frame il mittente attiva un timer per ogni frame inviato, se il mittente non riceve un Ack in un certo tempo il frame viene rispedito.
    * **Protocolli a finestra scorrevole**: Il mittente assegna a ogni frame un numero di sequenza, l'indice LFS contiene il numero dell'ultimo frame inviato, l'indice LAR contiene l'indice dell'ultimo Ack ricevuto. SWS è la finestra del trasmettitore. La **finestra del destinatario** specifica i frame che il destinatario può ricevere in quel momento corrisponde allo spazio libero nel buffer del ricevente; la **finestra del mittente** specifica i frame che il mittente può spedire in quel momento, non può superare la finestra del destinatario
-  1. **Go-back-N ARQ**: 
+  1. **Go-back-N ARQ**: Potrebbe accadere che un frame risulti errato quando altri sono già stati inviati, se al destinatario arrivano quindi i frame in disordine (quelli dopo a frame non ancora riscontrati) li scarta, **vengono mantenuti i frame arrivati correttamente, quando scade il timer frame errato/perduto il mittente torna indietro e ricomincia a spedire tutti i frame da quello errato**
   2. **ripetizione selettiva ARQ**
 
 # Strato 3: Rete (Network)
