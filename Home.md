@@ -264,6 +264,7 @@ Il canale può essere assegnato agli utenti in modo statico o dinamico.
 Se **statico **si utilizzano le tecniche di FDM e TDM suddividendo la capacità trasmissiva del canale in sotto canali di numero e dimensione prestabilite. Ho uno spreco di banda se il numero degli utenti è inferiore al numero di canali, se invece ci sono più utenti che canali alcuni non possono parlare.
 
 Se **dinamica** un singolo canale è diviso in N stazioni e viene utilizzato solo da chi deve inviare un frame. Tutte le stazioni si contendono il canale. Ci sono due **modalità di trasmissione**: **tempo continuo** dove la trasmissione può cominciare a qualsiasi istante; **Slotted** il tempo è diviso in intervalli. Si potrebbero verificare delle **collisioni**. Le stazioni possono verificare lo stato del canale **CS** prima di decidere se iniziare la trasmissione. Alcuni protocolli verificano lo stato del canale anche durante la trasmissione per individuare eventuali collisioni **CD** .
+Il protocollo che gestisce tempi di trasmissione e collisioni è detto ad **accesso multiplo MA**
 
 L'assegnazione del canale per le principali tecnologie LAN è dinamica. 
 
