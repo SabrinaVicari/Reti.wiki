@@ -253,15 +253,23 @@ I protocolli possono essere:
 ### Protocollo PPP
 Evoluzione di HDLC (protocollo data link bit oriented punto-punto o multi-punto). Il frame PPP aggiunge una intestazione di 6 o 8 byte al payload. I campi **address **e **control **derivano da HDLC e in PPP hanno un valore fisso. Il campo **Protocol **serve per supportare diversi protocolli a livello rete. **FCS** in caso di errori il pacchetto viene scartato senza notifica. In caso di errori viene abbattuta la connessione.
 
-# Strato 3: Rete (Network)
-Scopo dello strato di rete è di far giungere le unità di informazione, dette pacchetti (packets), al destinatario determinando il percorso (path) attraverso la rete. Nelle reti di calcolatori si usa la commutazione di pacchetto e **la funzione svolta dallo strato 3 viene detta routing**. Per individuare i destinatari: è necessario uno schema di indirizzi. Il protocollo IP (v. 4) assegna ad ogni interfaccia di rete un indirizzo a 32 bit (4 byte) chiamato indirizzo logico.
-
-## Reti a circuito virtuale: ATM
+### Reti a circuito virtuale: ATM
 Tecnologia che realizza una infrastruttura di rete per trasmissione di dati basata sul mondo della telefonia. I principi base dell'architettura sono adattati a tipi di esigenza:
 * **commutazione di pacchetto a circuito virtuale**
 * **qualità di servizio**
 * **pacchetti di lunghezza fissa di 53 byte**
-## Local Area Network
+### Canali broadcast
+Il canale può essere assegnato agli utenti in modo statico o dinamico. 
+
+Se **statico **si utilizzano le tecniche di FDM e TDM suddividendo la capacità trasmissiva del canale in sotto canali di numero e dimensione prestabilite. Ho uno spreco di banda se il numero degli utenti è inferiore al numero di canali, se invece ci sono più utenti che canali alcuni non possono parlare.
+
+Se **dinamica** un singolo canale è diviso in N stazioni e viene utilizzato solo da chi deve inviare un frame. Tutte le stazioni si contendono il canale. Ci sono due **modalità di trasmissione**: **tempo continuo** dove la trasmissione può cominciare a qualsiasi istante; **Slotted** il tempo è diviso in intervalli. Si potrebbero verificare delle **collisioni**. Le stazioni possono verificare lo stato del canale **CS** prima di decidere se iniziare la trasmissione. Alcuni protocolli verificano lo stato del canale anche durante la trasmissione per individuare eventuali collisioni **CD** .
+
+L'assegnazione del canale per le principali tecnologie LAN è dinamica. 
+
+# Strato 3: Rete (Network)
+Scopo dello strato di rete è di far giungere le unità di informazione, dette pacchetti (packets), al destinatario determinando il percorso (path) attraverso la rete. Nelle reti di calcolatori si usa la commutazione di pacchetto e **la funzione svolta dallo strato 3 viene detta routing**. Per individuare i destinatari: è necessario uno schema di indirizzi. Il protocollo IP (v. 4) assegna ad ogni interfaccia di rete un indirizzo a 32 bit (4 byte) chiamato indirizzo logico.
+
 
 # Strato 4: Trasporto
 Scopo dello strato di trasporto è **fornire un canale sicuro end-to-end (tra un processo mittente e un processo destinatario)**, svincolando gli strati superiori (applicativo) da tutti i problemi di rete. 
