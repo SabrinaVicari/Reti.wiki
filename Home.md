@@ -251,7 +251,8 @@ I protocolli possono essere:
       **B**. **ripetizione selettiva ARQ**: i pacchetti successivi a quello errato sono bufferizzati dal ricevente che invia una Nack (non ack). il mittente rispedisce il frame errato, poi il ricevente riscontra il frame errato e tutti i successivi (il ricevente deve mantenere una copia in un buffer dei frame ricevuti fuori ordine).
 
 ### Protocollo PPP
-Evoluzione di HDLC 
+Evoluzione di HDLC (protocollo data link bit oriented punto-punto o multi-punto). Il frame PPP aggiunge una intestazione di 6 o 8 byte al payload. I campi **address **e **control **derivano da HDLC e in PPP hanno un valore fisso. Il campo **Protocol **serve per supportare diversi protocolli a livello rete. **FCS** in caso di errori il pacchetto viene scartato senza notifica. In caso di errori viene abbattuta la connessione.
+
 # Strato 3: Rete (Network)
 Scopo dello strato di rete è di far giungere le unità di informazione, dette pacchetti (packets), al destinatario determinando il percorso (path) attraverso la rete. Nelle reti di calcolatori si usa la commutazione di pacchetto e **la funzione svolta dallo strato 3 viene detta routing**. Per individuare i destinatari: è necessario uno schema di indirizzi. Il protocollo IP (v. 4) assegna ad ogni interfaccia di rete un indirizzo a 32 bit (4 byte) chiamato indirizzo logico.
 
