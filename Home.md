@@ -253,11 +253,15 @@ I protocolli possono essere:
 ### Protocollo PPP
 Evoluzione di HDLC (protocollo data link bit oriented punto-punto o multi-punto). Il frame PPP aggiunge una intestazione di 6 o 8 byte al payload. I campi **address **e **control **derivano da HDLC e in PPP hanno un valore fisso. Il campo **Protocol **serve per supportare diversi protocolli a livello rete. **FCS** in caso di errori il pacchetto viene scartato senza notifica. In caso di errori viene abbattuta la connessione.
 
-### Reti a circuito virtuale: ATM
-
 # Strato 3: Rete (Network)
 Scopo dello strato di rete è di far giungere le unità di informazione, dette pacchetti (packets), al destinatario determinando il percorso (path) attraverso la rete. Nelle reti di calcolatori si usa la commutazione di pacchetto e **la funzione svolta dallo strato 3 viene detta routing**. Per individuare i destinatari: è necessario uno schema di indirizzi. Il protocollo IP (v. 4) assegna ad ogni interfaccia di rete un indirizzo a 32 bit (4 byte) chiamato indirizzo logico.
 
+## Reti a circuito virtuale: ATM
+Tecnologia che realizza una infrastruttura di rete per trasmissione di dati basata sul mondo della telefonia. I principi base dell'architettura sono adattati a tipi di esigenza:
+* **commutazione di pacchetto a circuito virtuale**
+* **qualità di servizio**
+* **pacchetti di lunghezza fissa di 53 byte**
+## Local Area Network
 
 # Strato 4: Trasporto
 Scopo dello strato di trasporto è **fornire un canale sicuro end-to-end (tra un processo mittente e un processo destinatario)**, svincolando gli strati superiori (applicativo) da tutti i problemi di rete. 
