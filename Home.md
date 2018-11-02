@@ -250,15 +250,15 @@ I protocolli possono essere:
 
       **B**. **ripetizione selettiva ARQ**: i pacchetti successivi a quello errato sono bufferizzati dal ricevente che invia una Nack (non ack). il mittente rispedisce il frame errato, poi il ricevente riscontra il frame errato e tutti i successivi (il ricevente deve mantenere una copia in un buffer dei frame ricevuti fuori ordine).
 
-### Protocollo PPP
+## Protocollo PPP
 Evoluzione di HDLC (protocollo data link bit oriented punto-punto o multi-punto). Il frame PPP aggiunge una intestazione di 6 o 8 byte al payload. I campi **address **e **control **derivano da HDLC e in PPP hanno un valore fisso. Il campo **Protocol **serve per supportare diversi protocolli a livello rete. **FCS** in caso di errori il pacchetto viene scartato senza notifica. In caso di errori viene abbattuta la connessione.
 
-### Reti a circuito virtuale: ATM
+## Reti a circuito virtuale: ATM
 Tecnologia che realizza una infrastruttura di rete per trasmissione di dati basata sul mondo della telefonia. I principi base dell'architettura sono adattati a tipi di esigenza:
 * **commutazione di pacchetto a circuito virtuale**
 * **qualità di servizio**
 * **pacchetti di lunghezza fissa di 53 byte**
-### Canali broadcast
+## Canali broadcast
 Il canale può essere assegnato agli utenti in modo statico o dinamico. L'assegnazione del canale per le principali tecnologie LAN è dinamica. 
 
 Se **statico **si utilizzano le tecniche di FDM e TDM suddividendo la capacità trasmissiva del canale in sotto canali di numero e dimensione prestabilite. Ho uno spreco di banda se il numero degli utenti è inferiore al numero di canali, se invece ci sono più utenti che canali alcuni non possono parlare.
@@ -266,14 +266,14 @@ Se **statico **si utilizzano le tecniche di FDM e TDM suddividendo la capacità 
 Se **dinamica** un singolo canale è diviso in N stazioni e viene utilizzato solo da chi deve inviare un frame. Tutte le stazioni si contendono il canale. Ci sono due **modalità di trasmissione**: **tempo continuo** dove la trasmissione può cominciare a qualsiasi istante; **Slotted** il tempo è diviso in intervalli. Si potrebbero verificare delle **collisioni**. Le stazioni possono verificare lo stato del canale **CS** prima di decidere se iniziare la trasmissione. Alcuni protocolli verificano lo stato del canale anche durante la trasmissione per individuare eventuali collisioni **CD** .
 Il protocollo che gestisce tempi di trasmissione e collisioni è detto ad **accesso multiplo MA**
 
-#### ALOHA
+### ALOHA
 Primo protocollo Multiple Access (MA).
 * Aloha puro: Ogni terminale invia frame senza accordo con gli altri MA. L'assenza di conferma è considerata una collisione con gli altri trasmettitori, il frame viene quindi ritrasmesso dopo un intervallo casuale di tempo. Tempo di backoff. In caso di collisione quindi viene utilizzato l'algoritmo di backoff, questo determina un tempo di attesa prima di riprovare. L'algoritmo più utilizzato è **l'esponenziale binario**: dopo n collisioni consecutive si attende un numero di slot random tra 0 e 2^n-1. n è massimo uguale a 10. I frame nell'aloha puro hanno una lunghezza costante. Il tempo di vulnerabilità è 2T essendo T il tempo necessario per trasmettere un frame.
 
 * **Slotted Aloha**: il tempo è diviso in intervalli discreti, le trasmissioni possono iniziare solo all'inizio di un intervallo. Una speciale stazione emette un segnale all'inizio di ogni intervallo per sincronizzare i trasmettitori. Il tempo di vulnerabilità è T.
 
 **Aloha Throughput**: Qualunque siano i pacchetti trasmessi nel tempo T(G), la capacità di trasporto (S) è G volte la probabilità P0 (trasmissione con successo nel tempo di vulnerabilità) S=GP0. 
-#### Throughput
+### Throughput
 * **CSMA**: migliora le prestazioni aggiungendo l’ascolto del canale, se il canale è occupato pospone la trasmissione. Il numero di collisione è molto ridotto.
 
 **CSMA 1 persistente**: se il canale è libero inizia la trasmissione altrimenti attende che si liberi prima di ritentare. E' detto 1-persistente perché trasmette con probabilità 1 quando il canale è libero. Problema: in caso di alto traffico è probabile che 2 nodi in attesa entrino in collisione.
@@ -288,11 +288,17 @@ Primo protocollo Multiple Access (MA).
 
 La stazione che deve trasmettere (A) valuta se il mezzo è libero consultando sia NAV che il mezzo reale. Se il canale è considerato libero emette un **RTS **altrimenti avvia la procedura di** Backoff Esponenziale Binario**. Quando il ricevente (B) riceve l’RTS risponde con un **CTS**. Se A non riceve il CTS di B avvia la procedura di **Backoff con tempo raddoppiato**, altrimenti inizia la trasmissione. Se dopo l'invio del dato A non riceve un ACK entro un tempo stabilito deve ripetere la procedura.
 
-#### Dominio di collisioni e dominio broadcast
+### Dominio di collisioni e dominio broadcast
 Si chiama dominio di collisione l'insieme di nodi che concorrono per accedere allo stesso mezzo trasmissivo. E' detto dominio broadcast l'insieme di nodi che possono comunicare direttamente, senza dover risalire al livello rete. Questi due nodi possono non coincidere a causa dei bridge che separano i domini di collisione ma non quelli broadcast.
 
-#### Protocolli WAN wireless
+### Protocolli WAN wireless
 Dominio di collisione non  è nettamente definito. Problema del nodo nascosto: B trasmette a C ma D non sente il segnale di B e trasmette contemporaneamente a C. Problema del nodo esposto: B trasmette ad A D vuole trasmettere a C ma non lo fa perchè crede erroneamente di creare collisione.
+
+## BACKUP
+### Distanza di Hamming 
+La distanza di hamming tra due parole della stessa lunghezza è il numero minimo di differenza tra bit nella stessa posizione. Dato un insieme di parole la distanza di Hamming minima **dmin **è il più piccolo valore fra le distanze di Hamming tra tutte le possibili coppie.
+### HDLC
+e’ un protocollo Data-Link per connessioni punto-punto o multi-punto. L'indirizzamento degli slaves e' gestito con il campo **address **(non e’ utilizzato per connessioni punto-punto) Il Control può essere di 3 tipi a seconda del tipo di pacchetto (vedi prossima slide) Il campo Data può contenere qualunque tipo di informazione e può avere lunghezza arbitraria, entro un massimo denominato Maximum Transfer Unit (MTU).
 
 # Strato 3: Rete (Network)
 Scopo dello strato di rete è di far giungere le unità di informazione, dette pacchetti (packets), al destinatario determinando il percorso (path) attraverso la rete. Nelle reti di calcolatori si usa la commutazione di pacchetto e **la funzione svolta dallo strato 3 viene detta routing**. Per individuare i destinatari: è necessario uno schema di indirizzi. Il protocollo IP (v. 4) assegna ad ogni interfaccia di rete un indirizzo a 32 bit (4 byte) chiamato indirizzo logico.
