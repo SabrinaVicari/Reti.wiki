@@ -283,7 +283,11 @@ Primo protocollo Multiple Access (MA).
 **CSMA p persistente**: Si applica ai canali divisi in intervalli temporali. Se il canale è libero la trasmissione avviene con probabilità p e viene rimandata nell’intervallo successivo con probabilità 1-p. Se anche questo è libero la trasmissione avviene con probabilità p e così via. Se il canale è occupato si comporta come se ci fosse stata una collisione: parte un algoritmo di Backoff (generalmente l'attesa è proporzionale al numero di collisioni consecutive). Al crescere di p diminuisce il ritardo, ma aumenta la probabilità di collisione.
 
 * **CSMA/CD**: chi spedisce rimane in ascolto del canale anche durante la trasmissione, in caso di collisione la trasmissione viene interrotta, riducendo il tempo di vulnerabilità e il mittente riesce a capire se il frame è stato inviato correttamente. Se T è il tempo di propagazione del cavo, il massimo ritardo nell’individuare una collisione è 2T.
+
 * **CSMA/CA**: 
+
+#### Dominio di collisioni e dominio broadcast
+
 # Strato 3: Rete (Network)
 Scopo dello strato di rete è di far giungere le unità di informazione, dette pacchetti (packets), al destinatario determinando il percorso (path) attraverso la rete. Nelle reti di calcolatori si usa la commutazione di pacchetto e **la funzione svolta dallo strato 3 viene detta routing**. Per individuare i destinatari: è necessario uno schema di indirizzi. Il protocollo IP (v. 4) assegna ad ogni interfaccia di rete un indirizzo a 32 bit (4 byte) chiamato indirizzo logico.
 
