@@ -325,7 +325,16 @@ L'IEEE è un' organizzazione professionale con scopo di ricerche e applicazioni 
 Servizio di invio di frame senza connessione e senza riscontro. servizio inaffidabile: se il ricevente rivela un errore di trasmissione scarta il pacchetto. Eventuali servizi di connessione e ritrasmissione sono demandati a livelli superiori, questo rende Ethernet più veloce.
 
 #### Il protocollo
-CSMA/CD 1-persistente con algoritmo di Backoff esponenziale binario. Se il canale è libero trasmette il frame, mentre lo fa ascolta il canale
+CSMA/CD 1-persistente con algoritmo di Backoff esponenziale binario. 
+
+* Se il canale è libero trasmette il frame, mentre lo fa **ascolta il canale**, se non ci sono segnali diversi il frame viene **spedito**, altrimenti **arresta **immediatamente la trasmissione, **invia un segnale di disturbo**, poi entra nella **fase di attesa esponenziale** prima di riprovare.
+
+* Se il canale è occupato aspetta.
+
+### Ethernet: codifica Manchester
+Opera in banda base del livello fisico, occupa una banda doppia rispetto alla codifica binaria. La **codifica Manchester Differenziale** è più complessa ma offre una maggiore immunità ai rumori.
+
+### Ethernet: Formato del Frame
 
 # Strato 3: Rete (Network)
 Scopo dello strato di rete è di far giungere le unità di informazione, dette pacchetti (packets), al destinatario determinando il percorso (path) attraverso la rete. Nelle reti di calcolatori si usa la commutazione di pacchetto e **la funzione svolta dallo strato 3 viene detta routing**. Per individuare i destinatari: è necessario uno schema di indirizzi. Il protocollo IP (v. 4) assegna ad ogni interfaccia di rete un indirizzo a 32 bit (4 byte) chiamato indirizzo logico.
