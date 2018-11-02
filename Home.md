@@ -284,10 +284,14 @@ Primo protocollo Multiple Access (MA).
 
 * **CSMA/CD**: chi spedisce rimane in ascolto del canale anche durante la trasmissione, in caso di collisione la trasmissione viene interrotta, riducendo il tempo di vulnerabilità e il mittente riesce a capire se il frame è stato inviato correttamente. Se T è il tempo di propagazione del cavo, il massimo ritardo nell’individuare una collisione è 2T.
 
-* **CSMA/CA**: 
+* **CSMA/CA**: Il trasmettitore incita il ricevitore(con frame RTS) a trasmettere un piccolo frame CTS, in modo che le stazioni che si trovano alla sua portata evitino di inviare dati. Le stazioni che ricevono RTS e CTS attivano un Carrier Sense Virtuale detto NAV (Network Allocation Vector), questo è un contatore che viene decrementato e rappresenta il tempo in cui il trasmettitore è abilitato ad inviare dati. Il ricevitore invia un pacchetto ACK dopo ogni Frame ricevuto con successo. Eventuali collisioni di pacchetti RTS sono comunque possibili e sono gestite con il protocollo CSMA. 
 
 #### Dominio di collisioni e dominio broadcast
-Si chiama dominio di collisione l'insieme di nodi che concorrono per accedere allo stesso mezzo trasmissivo. E' detto dominio broadcast l'insieme di nodi che possono comunicare direttamente, senza dover risalire al livello rete. Questi due nodi possono non coincidere
+Si chiama dominio di collisione l'insieme di nodi che concorrono per accedere allo stesso mezzo trasmissivo. E' detto dominio broadcast l'insieme di nodi che possono comunicare direttamente, senza dover risalire al livello rete. Questi due nodi possono non coincidere a causa dei bridge che separano i domini di collisione ma non quelli broadcast.
+
+#### Protocolli WAN wireless
+Dominio di collisione non  è nettamente definito. Problema del nodo nascosto: B trasmette a C ma D non sente il segnale di B e trasmette contemporaneamente a C. Problema del nodo esposto: B trasmette ad A D vuole trasmettere a C ma non lo fa perchè crede erroneamente di creare collisione.
+
 # Strato 3: Rete (Network)
 Scopo dello strato di rete è di far giungere le unità di informazione, dette pacchetti (packets), al destinatario determinando il percorso (path) attraverso la rete. Nelle reti di calcolatori si usa la commutazione di pacchetto e **la funzione svolta dallo strato 3 viene detta routing**. Per individuare i destinatari: è necessario uno schema di indirizzi. Il protocollo IP (v. 4) assegna ad ogni interfaccia di rete un indirizzo a 32 bit (4 byte) chiamato indirizzo logico.
 
