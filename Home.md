@@ -276,9 +276,11 @@ Primo protocollo Multiple Access (MA).
 #### Throughput
 * **CSMA**: migliora le prestazioni aggiungendo l’ascolto del canale, se il canale è occupato pospone la trasmissione. Il numero di collisione è molto ridotto.
 
-**CSMA persistente**: 
+**CSMA 1 persistente**: se il canale è libero inizia la trasmissione altrimenti attende che si liberi prima di ritentare. E' detto 1-persistente perché trasmette con probabilità 1 quando il canale è libero. Problema: in caso di alto traffico è probabile che 2 nodi in attesa entrino in collisione.
 
-**CSMA non persistente**: 
+**CSMA non persistente**: se il canale è libero inizia la trasmissione altrimenti attende un tempo casuale prima di ritentare (anche in assenza di collisioni). Diminuisce la probabilità di collisione poiché è improbabile che 2 stazioni aspettino lo stesso tempo, ma aumenta il ritardo di trasmissione.
+
+**CSMA p persistente**: Si applica ai canali divisi in intervalli temporali. Se il canale è libero la trasmissione avviene con probabilità p e viene rimandata all’intervallo successivo con probabilità 1-p. Se anche questo è libero la trasmissione avviene con probabilità p e così via. Se il canale è occupato si comporta come se ci fosse stata una collisione: parte un algoritmo di Backoff (generalmente l'attesa è proporzionale al numero di collisioni consecutive). Al crescere di p diminuisce il ritardo, ma aumenta la probabilità di collisione.
 
 # Strato 3: Rete (Network)
 Scopo dello strato di rete è di far giungere le unità di informazione, dette pacchetti (packets), al destinatario determinando il percorso (path) attraverso la rete. Nelle reti di calcolatori si usa la commutazione di pacchetto e **la funzione svolta dallo strato 3 viene detta routing**. Per individuare i destinatari: è necessario uno schema di indirizzi. Il protocollo IP (v. 4) assegna ad ogni interfaccia di rete un indirizzo a 32 bit (4 byte) chiamato indirizzo logico.
