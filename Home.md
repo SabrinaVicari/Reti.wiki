@@ -297,8 +297,20 @@ Dominio di collisione non  è nettamente definito. Problema del nodo nascosto: B
 ## BACKUP
 ### Distanza di Hamming 
 La distanza di hamming tra due parole della stessa lunghezza è il numero minimo di differenza tra bit nella stessa posizione. Dato un insieme di parole la distanza di Hamming minima **dmin **è il più piccolo valore fra le distanze di Hamming tra tutte le possibili coppie.
+
 ### HDLC
-e’ un protocollo Data-Link per connessioni punto-punto o multi-punto. L'indirizzamento degli slaves e' gestito con il campo **address **(non e’ utilizzato per connessioni punto-punto) Il Control può essere di 3 tipi a seconda del tipo di pacchetto (vedi prossima slide) Il campo Data può contenere qualunque tipo di informazione e può avere lunghezza arbitraria, entro un massimo denominato Maximum Transfer Unit (MTU).
+e’ un protocollo Data-Link per connessioni punto-punto o multi-punto. L'indirizzamento degli slaves e' gestito con il campo **address **(non e’ utilizzato per connessioni punto-punto). Il **Control **può essere di 3 tipi a seconda del tipo di pacchetto. Il campo Data può contenere qualunque tipo di informazione e può avere lunghezza arbitraria, entro un massimo denominato Maximum Transfer Unit (**MTU**).
+
+#### Il campo Control
+Il formato **Information** è usato per la modalità connessa; Il formato **Supervisor** è utilizzato in associazione alla modalità connessa per trasportare informazioni di controllo; Il formato **UnNumbered** è utilizzato per modalità non connessa o messaggi di servizio.
+
+### PPPoE
+Consente di incapsulare PPP in frame Ethernet, questi protocolli consentono di creare una concatenazione PPP tra PC e provider che consente le negoziazioni NCP. Sono fornite le funzionalità di autenticazione, cifratura e compressione.
+
+### Protocolli senza collisione
+**A prenotazione**: prima di spedire la stazione prenota il canale, il tempo è diviso in intervalliognuno preceduto da un frame di prenotazione.
+**A token**: le stazioni sono organizzate in circolo e si fa circolare un Token, chi ha il token è abilitato alla trasmissione.
+**Polling**: una stazione denominata Master coordina l'utilizzo abilitando a turno le stazioni.
 
 # Strato 3: Rete (Network)
 Scopo dello strato di rete è di far giungere le unità di informazione, dette pacchetti (packets), al destinatario determinando il percorso (path) attraverso la rete. Nelle reti di calcolatori si usa la commutazione di pacchetto e **la funzione svolta dallo strato 3 viene detta routing**. Per individuare i destinatari: è necessario uno schema di indirizzi. Il protocollo IP (v. 4) assegna ad ogni interfaccia di rete un indirizzo a 32 bit (4 byte) chiamato indirizzo logico.
