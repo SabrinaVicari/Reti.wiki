@@ -317,8 +317,16 @@ Consente di incapsulare PPP in frame Ethernet, questi protocolli consentono di c
 L'IEEE è un' organizzazione professionale con scopo di ricerche e applicazioni in elettronica e informatica e altri campi ingegneristici. Separa le funzionalità del livello Data-link in 2 sottolivelli distinti: 
 * **MAC**: gestisce l'accesso al mezzo mediante protocolli ad Accesso Multiplo.
 * **LLC**: aggiunge un'intestazione contenente la codifica del protocollo che ha generato il frame a cui è destinato, numero di sequenza e Acknowledge, operando in 3 modalità: datagramma inaffidabile, datagramma con Ack, servizio affidabile orientato alle connessioni.
+
 ### Media Access Control MAC 
-è la tecnologia dominante per le LAN,
+è la tecnologia dominante per le LAN, i terminatori connessi alla fine del segmento assorbono il segnale e impediscono che rimbalzi e interferisca con altri segnali.
+
+### Ethernet/IEEE802.3
+Servizio di invio di frame senza connessione e senza riscontro. servizio inaffidabile: se il ricevente rivela un errore di trasmissione scarta il pacchetto. Eventuali servizi di connessione e ritrasmissione sono demandati a livelli superiori, questo rende Ethernet più veloce.
+
+#### Il protocollo
+CSMA/CD 1-persistente con algoritmo di Backoff esponenziale binario. Se il canale è libero trasmette il frame, mentre lo fa ascolta il canale
+
 # Strato 3: Rete (Network)
 Scopo dello strato di rete è di far giungere le unità di informazione, dette pacchetti (packets), al destinatario determinando il percorso (path) attraverso la rete. Nelle reti di calcolatori si usa la commutazione di pacchetto e **la funzione svolta dallo strato 3 viene detta routing**. Per individuare i destinatari: è necessario uno schema di indirizzi. Il protocollo IP (v. 4) assegna ad ogni interfaccia di rete un indirizzo a 32 bit (4 byte) chiamato indirizzo logico.
 
