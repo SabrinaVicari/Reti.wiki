@@ -335,7 +335,7 @@ CSMA/CD 1-persistente con algoritmo di Backoff esponenziale binario.
 Opera in banda base del livello fisico, occupa una banda doppia rispetto alla codifica binaria. La **codifica Manchester Differenziale** è più complessa ma offre una maggiore immunità ai rumori.
 
 ### Ethernet: Formato del Frame
-
+* Il campo **Preambolo** contiene 7 o 8 sequenze, un'onda quadra che consente al ricevitore di sincronizzarsi.
 # Strato 3: Rete (Network)
 Scopo dello strato di rete è di far giungere le unità di informazione, dette pacchetti (packets), al destinatario determinando il percorso (path) attraverso la rete. Nelle reti di calcolatori si usa la commutazione di pacchetto e **la funzione svolta dallo strato 3 viene detta routing**. Per individuare i destinatari: è necessario uno schema di indirizzi. Il protocollo IP (v. 4) assegna ad ogni interfaccia di rete un indirizzo a 32 bit (4 byte) chiamato indirizzo logico.
 
