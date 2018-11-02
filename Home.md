@@ -286,6 +286,8 @@ Primo protocollo Multiple Access (MA).
 
 * **CSMA/CA**: Il trasmettitore incita il ricevitore(con frame RTS) a trasmettere un piccolo frame CTS, in modo che le stazioni che si trovano alla sua portata evitino di inviare dati. Le stazioni che ricevono RTS e CTS attivano un Carrier Sense Virtuale detto NAV (Network Allocation Vector), questo è un contatore che viene decrementato e rappresenta il tempo in cui il trasmettitore è abilitato ad inviare dati. Il ricevitore invia un pacchetto ACK dopo ogni Frame ricevuto con successo. Eventuali collisioni di pacchetti RTS sono comunque possibili e sono gestite con il protocollo CSMA. 
 
+La stazione che deve trasmettere (A) valuta se il mezzo è libero consultando sia NAV che il mezzo reale. Se il canale è considerato libero emette un **RTS **altrimenti avvia la procedura di** Backoff Esponenziale Binario**. Quando il ricevente (B) riceve l’RTS risponde con un **CTS**. Se A non riceve il CTS di B avvia la procedura di **Backoff con tempo raddoppiato**, altrimenti inizia la trasmissione. Se dopo l'invio del dato A non riceve un ACK entro un tempo stabilito deve ripetere la procedura.
+
 #### Dominio di collisioni e dominio broadcast
 Si chiama dominio di collisione l'insieme di nodi che concorrono per accedere allo stesso mezzo trasmissivo. E' detto dominio broadcast l'insieme di nodi che possono comunicare direttamente, senza dover risalire al livello rete. Questi due nodi possono non coincidere a causa dei bridge che separano i domini di collisione ma non quelli broadcast.
 
