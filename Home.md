@@ -312,6 +312,13 @@ Consente di incapsulare PPP in frame Ethernet, questi protocolli consentono di c
 **A token**: le stazioni sono organizzate in circolo e si fa circolare un Token, chi ha il token è abilitato alla trasmissione.
 **Polling**: una stazione denominata Master coordina l'utilizzo abilitando a turno le stazioni.
 
+## Ethernet
+### Standard IEEE 802
+L'IEEE è un' organizzazione professionale con scopo di ricerche e applicazioni in elettronica e informatica e altri campi ingegneristici. Separa le funzionalità del livello Data-link in 2 sottolivelli distinti: 
+* **MAC**: gestisce l'accesso al mezzo mediante protocolli ad Accesso Multiplo.
+* **LLC**: aggiunge un'intestazione contenente la codifica del protocollo che ha generato il frame a cui è destinato, numero di sequenza e Acknowledge, operando in 3 modalità: datagramma inaffidabile, datagramma con Ack, servizio affidabile orientato alle connessioni.
+### Media Access Control MAC 
+è la tecnologia dominante per le LAN,
 # Strato 3: Rete (Network)
 Scopo dello strato di rete è di far giungere le unità di informazione, dette pacchetti (packets), al destinatario determinando il percorso (path) attraverso la rete. Nelle reti di calcolatori si usa la commutazione di pacchetto e **la funzione svolta dallo strato 3 viene detta routing**. Per individuare i destinatari: è necessario uno schema di indirizzi. Il protocollo IP (v. 4) assegna ad ogni interfaccia di rete un indirizzo a 32 bit (4 byte) chiamato indirizzo logico.
 
