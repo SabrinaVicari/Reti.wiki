@@ -267,6 +267,8 @@ Se **dinamica** un singolo canale è diviso in N stazioni e viene utilizzato sol
 Il protocollo che gestisce tempi di trasmissione e collisioni è detto ad **accesso multiplo MA**
 
 #### ALOHA
+Primo protocollo Multiple Access (MA).
+* Aloha puro: Ogni terminale invia frame senza accordo con gli altri MA. L'assenza di conferma è considerata una collisione con gli altri trasmettitori, il frame viene quindi ritrasmesso dopo un intervallo casuale di tempo. Tempo di backoff. In caso di collisione quindi viene utilizzato l'algoritmo di backoff, questo determina un tempo di attesa prima di riprovare. L'algoritmo più utilizzato è **l'esponenziale binario**: dopo n collisioni consecutive si attende un numero di slot random tra 0 e 2^n-1. n è massimo uguale a 10. 
 ####
 
 # Strato 3: Rete (Network)
