@@ -268,8 +268,17 @@ Il protocollo che gestisce tempi di trasmissione e collisioni è detto ad **acce
 
 #### ALOHA
 Primo protocollo Multiple Access (MA).
-* Aloha puro: Ogni terminale invia frame senza accordo con gli altri MA. L'assenza di conferma è considerata una collisione con gli altri trasmettitori, il frame viene quindi ritrasmesso dopo un intervallo casuale di tempo. Tempo di backoff. In caso di collisione quindi viene utilizzato l'algoritmo di backoff, questo determina un tempo di attesa prima di riprovare. L'algoritmo più utilizzato è **l'esponenziale binario**: dopo n collisioni consecutive si attende un numero di slot random tra 0 e 2^n-1. n è massimo uguale a 10. 
-####
+* Aloha puro: Ogni terminale invia frame senza accordo con gli altri MA. L'assenza di conferma è considerata una collisione con gli altri trasmettitori, il frame viene quindi ritrasmesso dopo un intervallo casuale di tempo. Tempo di backoff. In caso di collisione quindi viene utilizzato l'algoritmo di backoff, questo determina un tempo di attesa prima di riprovare. L'algoritmo più utilizzato è **l'esponenziale binario**: dopo n collisioni consecutive si attende un numero di slot random tra 0 e 2^n-1. n è massimo uguale a 10. I frame nell'aloha puro hanno una lunghezza costante. Il tempo di vulnerabilità è 2T essendo T il tempo necessario per trasmettere un frame.
+
+* **Slotted Aloha**: il tempo è diviso in intervalli discreti, le trasmissioni possono iniziare solo all'inizio di un intervallo. Una speciale stazione emette un segnale all'inizio di ogni intervallo per sincronizzare i trasmettitori. Il tempo di vulnerabilità è T.
+
+**Aloha Throughput**: Qualunque siano i pacchetti trasmessi nel tempo T(G), la capacità di trasporto (S) è G volte la probabilità P0 (trasmissione con successo nel tempo di vulnerabilità) S=GP0. 
+#### Throughput
+* **CSMA**: migliora le prestazioni aggiungendo l’ascolto del canale, se il canale è occupato pospone la trasmissione. Il numero di collisione è molto ridotto.
+
+**CSMA persistente**: 
+
+**CSMA non persistente**: 
 
 # Strato 3: Rete (Network)
 Scopo dello strato di rete è di far giungere le unità di informazione, dette pacchetti (packets), al destinatario determinando il percorso (path) attraverso la rete. Nelle reti di calcolatori si usa la commutazione di pacchetto e **la funzione svolta dallo strato 3 viene detta routing**. Per individuare i destinatari: è necessario uno schema di indirizzi. Il protocollo IP (v. 4) assegna ad ogni interfaccia di rete un indirizzo a 32 bit (4 byte) chiamato indirizzo logico.
