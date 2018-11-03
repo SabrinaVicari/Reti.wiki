@@ -340,6 +340,13 @@ Opera in banda base del livello fisico, occupa una banda doppia rispetto alla co
 * Il campo **Type/Length** contiene il codice del protocollo di livello superiore che ha generato il frame, nello standard IEEE802.3 il campo Type è sostituito dal campo Length.
 * Il campo **DATA** contiene il PDU dei livelli superiori
 * Il campo FCS contiene il valore di CRC-32
+
+### Indirizzi Ethernet
+Gli indirizzi ethernet sono di 6 byte, l'indirizzo è scritto nel firmware del controller di rete dal produttore è unico, i primi 3 byte identificano il Vendor. Negli indirizzi Unicast il primo byte è pari=0, negli indirizzi Multicast il primo byte è dispari=1.
+
+Un adattatore Ethernet accetta i pacchetti nei seguenti casi: tutti i frame se sono broadcast oppure se l'interfaccia è configurata in modo promiscuo, i frame Unicast indirizzati all'interfaccia o di un particolare indirizzo multicast se l'interfaccia è stata configurata opportunamente. 
+
+**Dimensione ** 
 # Strato 3: Rete (Network)
 Scopo dello strato di rete è di far giungere le unità di informazione, dette pacchetti (packets), al destinatario determinando il percorso (path) attraverso la rete. Nelle reti di calcolatori si usa la commutazione di pacchetto e **la funzione svolta dallo strato 3 viene detta routing**. Per individuare i destinatari: è necessario uno schema di indirizzi. Il protocollo IP (v. 4) assegna ad ogni interfaccia di rete un indirizzo a 32 bit (4 byte) chiamato indirizzo logico.
 
