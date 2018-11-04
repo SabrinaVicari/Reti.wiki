@@ -348,6 +348,8 @@ Opera in banda base del livello fisico, occupa una banda doppia rispetto alla co
 
 * **IEEE802.3u**: Stesso formato di pacchetto, interfacce e regole di 10baseT, ma 10 volte più veloce.
 
+* **IEEE802.3z**: 1000baseCX Poiché il frame minimo (di 64 byte) può essere trasmesso 100 volte più velocemente rispetto a Ethernet standard la massima distanza con CSMA/CD diventerebbe 25 metri (praticamente inutilizzato). 
+
 ### Indirizzi Ethernet
 Gli indirizzi ethernet sono di 6 byte, l'indirizzo è scritto nel firmware del controller di rete dal produttore è unico, i primi 3 byte identificano il Vendor. Negli indirizzi Unicast il primo byte è pari=0, negli indirizzi Multicast il primo byte è dispari=1.
 
@@ -355,7 +357,10 @@ Un adattatore Ethernet accetta i pacchetti nei seguenti casi: tutti i frame se s
 
 La **massima dimensione** di dati trasportabili da un servizio Data-link è detta MTU, l'MTU di ethernet è di 1500 Byte; la **minima dimensione** di un frame è di 64 byte; la **durata minima** di un frame è 51,2 us e rappresenta lo **Slot time**.
 
-**Dimensione ** 
+### Gigabit Ethernet full duplex e half duplex
+#### Modalità FullDuplex
+
+#### Modalità HalfDuplex
 # Strato 3: Rete (Network)
 Scopo dello strato di rete è di far giungere le unità di informazione, dette pacchetti (packets), al destinatario determinando il percorso (path) attraverso la rete. Nelle reti di calcolatori si usa la commutazione di pacchetto e **la funzione svolta dallo strato 3 viene detta routing**. Per individuare i destinatari: è necessario uno schema di indirizzi. Il protocollo IP (v. 4) assegna ad ogni interfaccia di rete un indirizzo a 32 bit (4 byte) chiamato indirizzo logico.
 
