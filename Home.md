@@ -341,10 +341,19 @@ Opera in banda base del livello fisico, occupa una banda doppia rispetto alla co
 * Il campo **DATA** contiene il PDU dei livelli superiori
 * Il campo FCS contiene il valore di CRC-32
 
+### Evoluzione dello standard
+* **Ethernet**: Digital Intel e Xerox rilasciano le specifiche di Ethernet 2.0 che rappresenta lo standard “De Facto” per le reti locali. Topologia a Bus su cavo coassiale a 10Mb/s. Non ha bisogno di apparati di rete, ma e' impossibile la gestione centralizzata.
+
+* **IEEE802.3**: Ethernet diventa un standard “Ufficiale” con il nome di IEEE802.3 10Base-T utilizza la codifica Manchester con un clock a 20MHz su doppino (cat 3 o 5). Si usano 2 doppini per per avere una connessione full duplex. La connessione full-duplex raddoppia la capacità trasmissiva (20Mbps). Il doppino è un canale punto-punto, quindi è necessaria una topologia a stella con un apparato concentratore (HUB).
+
+* **IEEE802.3u**: Stesso formato di pacchetto, interfacce e regole di 10baseT, ma 10 volte più veloce.
+
 ### Indirizzi Ethernet
 Gli indirizzi ethernet sono di 6 byte, l'indirizzo è scritto nel firmware del controller di rete dal produttore è unico, i primi 3 byte identificano il Vendor. Negli indirizzi Unicast il primo byte è pari=0, negli indirizzi Multicast il primo byte è dispari=1.
 
 Un adattatore Ethernet accetta i pacchetti nei seguenti casi: tutti i frame se sono broadcast oppure se l'interfaccia è configurata in modo promiscuo, i frame Unicast indirizzati all'interfaccia o di un particolare indirizzo multicast se l'interfaccia è stata configurata opportunamente. 
+
+La **massima dimensione** di dati trasportabili da un servizio Data-link è detta MTU, l'MTU di ethernet è di 1500 Byte; la **minima dimensione** di un frame è di 64 byte; la **durata minima** di un frame è 51,2 us e rappresenta lo **Slot time**.
 
 **Dimensione ** 
 # Strato 3: Rete (Network)
