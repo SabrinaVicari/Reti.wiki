@@ -363,7 +363,10 @@ Utilizza Ethernet switch che bufferizza i frame in modo da eliminare le collisio
 #### Modalità HalfDuplex
 Usata per mantenere la compatibilità con il protocollo CSMA/CD delle versioni precedenti; per risolvere il problema del rilevamento della collisione sono introdotte 2 estensioni:
 * **carrier extension**: per aumentare il padding portando il frame minimo a 512 byte
-* **frame bursting**
+* **frame bursting**: per aggregare più frame di spedizione e raggiungere 512 byte
+
+### Evoluzione dello standard 10GbE
+è solo switched full duplex, CDMA/CD non è utilizzato
 # Strato 3: Rete (Network)
 Scopo dello strato di rete è di far giungere le unità di informazione, dette pacchetti (packets), al destinatario determinando il percorso (path) attraverso la rete. Nelle reti di calcolatori si usa la commutazione di pacchetto e **la funzione svolta dallo strato 3 viene detta routing**. Per individuare i destinatari: è necessario uno schema di indirizzi. Il protocollo IP (v. 4) assegna ad ogni interfaccia di rete un indirizzo a 32 bit (4 byte) chiamato indirizzo logico.
 
