@@ -367,6 +367,40 @@ Usata per mantenere la compatibilità con il protocollo CSMA/CD delle versioni p
 
 ### Evoluzione dello standard 10GbE
 è solo switched full duplex, CDMA/CD non è utilizzato
+
+### Ethernet Repeater
+il repeater è un nodo di transito che agisce a livello fisico connettendo 2 o più segmenti ethernet, i bit ricevuti da un'interfaccia sono generati e replicati sulle altre. Ethernet stabilisce un massimo  di 4 repeater in una rete con massimo 2.5 km.
+
+### Ethernet Hub
+è un repeater con 2 o più interfacce ethernet, consente di utilizzare canali punto-punto, estende sia il dominio di collisione che il dominio broadcast.
+
+### Il bridge
+lavora nel livello data-link
+* **filtering**: a differenza dell'HUB ritrasmette solo i pacchetti che devono transitare da una LAN a un altra e i broadcast. In questo modo sono separati i domini di collisione (non i domini broadcast).
+
+* **l'instradamento (forwarding)**: avviene in base alla tabella bridge in cui sono indicati gli indirizzi MAC dietro ad ogni interfaccia.
+
+#### Autoapprendimento
+All'accensione la tabella bridge è vuota, all'arrivo di un frame l'indirizzo del mittente è scritto nella tabella (associato a provenienza e tempo attuale). Se l'indirizzo di destinazione non è presente in tabella il frame è inoltrato su tutte le interfacce tranne quella di provenienza (**flooding**) altrimenti è inoltrata all'interfaccia indicata in tabella. Il bridge si occupa anche di cancellare un indirizzo della tabella se non riceve alcun frame con quell'indirizzo di provenienza per un certo tempo (**tempo di invecchiamento**).
+#### Bridge remoti
+Sono utilizzati per collegare 2 o più LAN, se le LAN sono remote i bridge sono collegati mediante linee punto punto, sono utilizzati quindi protocolli punto punto, al suo interno è incapsulato il frame MAC o viene usata la linea punto-punto direttamente con protocollo MAC. Il bridge non cambia gli indirizzi fisici del frame.
+Se l'MTU è troppo piccolo i bridge devono eliminare il frame
+
+Sicurezza: Se la LAN di sicurezza è cifrata il bridge deve decifrare prima di inoltrare.
+
+### Ethernet commutata gli switch
+è un commutatore di frame a livello 2, i frame che riceve sono smistati solo sull'interfaccia dove è attestato il destinatario, sono come dei bridge, ma ad alte prestazioni e con interfacce multiple. I suoi vantaggi sono: 
+* aumento del throughput sotto carico
+* ogni connessione può essere full duplex
+* security: sull'interfaccia di un terminale non transitano frame di altre connessioni
+* i segmenti diventano domini di collisione separati o privi di collisioni.
+
+#### Tecnologie switch
+Gli switch hanno una tabella con associazioni MAC-interfaccia. La tabella è costruita leggendo gli indirizzi del frame che la attraversano. Se il mittente di un frame non è in tabella viene inserito. se il destinatario non è in tabella o è broadcast il frame è inviato a tutti.
+
+Esistono 2 tipi di switch
+* **Store-and-forward**: il frame è ricevuto interamente e poi ritrasmesso. consente l'utilizzo di velocità eterogenee, non ci sono collisioni.
+* **Cut-Through**: l'indirizzo di destinazione è analizzato quando il frame sta entrando nello switch. Se il link di uscita è libero il frame è instradato sull'interfaccia di uscita senza bufferizzazione. Tempi di latenza bassi ma vengono inoltrati anche frame corrotti e si estende il dominio di collisione.
 # Strato 3: Rete (Network)
 Scopo dello strato di rete è di far giungere le unità di informazione, dette pacchetti (packets), al destinatario determinando il percorso (path) attraverso la rete. Nelle reti di calcolatori si usa la commutazione di pacchetto e **la funzione svolta dallo strato 3 viene detta routing**. Per individuare i destinatari: è necessario uno schema di indirizzi. Il protocollo IP (v. 4) assegna ad ogni interfaccia di rete un indirizzo a 32 bit (4 byte) chiamato indirizzo logico.
 
