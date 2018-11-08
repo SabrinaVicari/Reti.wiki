@@ -419,6 +419,11 @@ Ci sono 3 tipi di BPDU:
 * **Topology Change Notification** usato per annunciare un cambiamento della topologia
 * **Topology Change Notification Ack** usato per annunciare un cambiamento della topologia
 
+#### Algoritmo di spanning tree protocol
+Passi:
+* selezione del **Root-Bridge**: ogni bridge ha un proprio identificativo ID che spedisce in multicast in modo che tutti i bridge appiano chi è il bridge con ID più piccolo, il quale diventa la radice dell'albero.
+* selezione della **Root-Port**: per ogni bridge si seleziona la porta più conveniente per interconnetterlo al root
+* selezione del **Designated-bridge**: per ogni LAN si sceglie quale bridge è designato ad interconnetterla con il root, si usa la Designated port come porta, al termine di queste azioni lo spanning procede alla messa in **stato di blocking** per tutte le porte non Root-port o designated-port.
 # Strato 3: Rete (Network)
 Scopo dello strato di rete è di far giungere le unità di informazione, dette pacchetti (packets), al destinatario determinando il percorso (path) attraverso la rete. Nelle reti di calcolatori si usa la commutazione di pacchetto e **la funzione svolta dallo strato 3 viene detta routing**. Per individuare i destinatari: è necessario uno schema di indirizzi. Il protocollo IP (v. 4) assegna ad ogni interfaccia di rete un indirizzo a 32 bit (4 byte) chiamato indirizzo logico.
 
