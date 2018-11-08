@@ -622,3 +622,8 @@ opera solo a 5 GHz con canali più larghi ( 80 o 160 MHz), più antenne Mimo (fi
 800 Mbps.
 ## Il protocollo MAC di 802.11
 Le sue funzioni principali sono di consentire la consegna affidabile dei frame, controllare l'accesso e la Sicurezza. Ha due modalità di funzionamento: A contesa DCF e senza contesa PCF.
+### Intervalli tra frame
+* DCF e PCF convivono nella stessa cella grazie ad una assegnazione dei tempi di attesa. 
+* SIFS (Short Inter Frame Space): Per separare i Frame di una singola trasmissione
+* PIFS (PCF IFS): Un eventuale AP può inviare i suoi Frame di controllo.
+* DIFS (DCF IFS). Se l’AP tace le stazioni possono tentare di acquisire il canale
