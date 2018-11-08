@@ -424,6 +424,7 @@ Passi:
 * selezione del **Root-Bridge**: ogni bridge ha un proprio identificativo ID che spedisce in multicast in modo che tutti i bridge appiano chi è il bridge con ID più piccolo, il quale diventa la radice dell'albero.
 * selezione della **Root-Port**: per ogni bridge si seleziona la porta più conveniente per interconnetterlo al root
 * selezione del **Designated-bridge**: per ogni LAN si sceglie quale bridge è designato ad interconnetterla con il root, si usa la Designated port come porta, al termine di queste azioni lo spanning procede alla messa in **stato di blocking** per tutte le porte non Root-port o designated-port.
+
 # Strato 3: Rete (Network)
 Scopo dello strato di rete è di far giungere le unità di informazione, dette pacchetti (packets), al destinatario determinando il percorso (path) attraverso la rete. Nelle reti di calcolatori si usa la commutazione di pacchetto e **la funzione svolta dallo strato 3 viene detta routing**. Per individuare i destinatari: è necessario uno schema di indirizzi. Il protocollo IP (v. 4) assegna ad ogni interfaccia di rete un indirizzo a 32 bit (4 byte) chiamato indirizzo logico.
 
@@ -532,4 +533,16 @@ Nel 2010 ITU ha autorizzato l'utilizzo della denominazione 4G per le tecnologie 
 Single-Carrier FDMA per l'uplink (al posto del W-CDMA dell'UMTS);
 - utilizzo di un minimo di 1,25 MHz ed un massimo di 20 MHz per ciascun utente.
 
-# Data-link
+# LAN virtuali VLAN
+Sfruttano la capacità di inoltro intelligente degli switch e permettono di costruire su un'unica infrastruttura fisica più LAN logicamente separate.
+I suoi vantaggi sono i seguenti:
+* Limitano il traffico broadcast nella singola VLAN
+* permettono la progettazione logica della rete indipendentemente dalla posizione delle stazioni
+* aumentano la sicurezza della rete, confinando il traffico interno di ogni VLAN alle sole stazioni appartenenti a essa.
+
+## Criteri di appartenenza delle VLAN
+I VLAN-Switch sono Switch che supportano la gestione VLAN mediante opportune tabelle di configurazione in cui sono elencate le VLAN disponibili e le porte associate. 
+
+Ad una porta possono essere associate piu’ VLAN (se dietro la porta c’è un HUB o uno Switch). Le trame che attraversano diversi Switch devono essere etichettate per una corretta gestione. Occorre quindi una modifica dell’header del Frame per far posto all’etichetta VLAN. 
+Il primo Switch che tocca il Frame aggiunge l’etichetta e l’ultimo sul percorso la rimuove.
+802.1Q è lo standard proposto nel 1998 da IEEE per la modifica del Frame Ethernet.
