@@ -570,3 +570,25 @@ Le porte possono essere attive o passive, se attive possono essere in uno di que
 ## STP modifica della topologia
 durante una sua attività il bridge può accorgersi che una topologia è stata modificata, senza che altri bridge se ne accorgano. Questo causa la presenza di loop nella topologia dell'albero con duplicazione di pacchetti. In questo caso il bridge trasmette sulla root port una **topology change notification** per avvertire il root bridge. Il root risponderà con una BPDU in cui il flag TC è a 1. La TCN verrà ritrasmessa fino a quando il designated bridge della LAN non porrà a 1 il flag TCA nella configuration BPDU.
 ### Parametri del protocollo STP
+il gestore della LAN può controllare la formazione delle topologie attive intervenendo su parametri Bridge ID, Port Priority e Path Cost.
+* **Bridge ID**: Si assegna ai bridge/switch a livello di management un valore di priorità di 2 byte che aggiunto all'indirizzo MAC di 6 byte compone un identificativo univoco il bridge ID.
+* **path cost**: a ogni porta è assegnato un path cost che può essere configurato da management e **indica il costo di attraversamento di quella porta**.
+* **Port priority**: per ogni bridge e per ogni porta del bridge è definito il **root path cost** (è il costo totale di percorso per raggiungere il root bridge). con questo parametro si sceglie quale sia il **root port**, e tra le root port del bridge che si collegano su una LAN la **designated port**.
+### Avvio STP
+I bridge al momento dell'accensione cominciano a trasmettere le **Configuration BPDU**, quando ne ricevono una confrontano i bridge ID con il proprio, nel caso sia maggiore smettono di trasmettere. In questo modo si elegge il **root bridge** quello con identificativo minore. Un bridge in questo stadio riceve i pacchetti di configurazione del root bridge da tutte le porte ed eleggerà la sua root port confrontando i valori del root path cost.
+
+Le altre porte sono ancora in stato di listening. Quando da una porta riceve una BPDU maggiore , con parametri quali: root path cost, bridge identifier, port identifier maggiori rispetto a BPDU ricevuta in precedenza il bridge metterà in stato di blocking tale porta. Infine le porte prescelte sono messe in stato di forwarding.
+
+* Le BPDU sono pacchetti aventi come DSAP l'indirizzo di Bridge Group Access (indirizzo multicast per tutti i bridge presenti sulla LAN). La trama contenente l'SSAP è riservata al Configuration Message. 
+* **Root Identifier** identificatore del root bridge
+* **Root path cost** costo totale per raggiungere il root
+* **bridge identifier** identificatore del bridge che ha trasmesso BPDU
+* **port identifier** identificatore della port da cui è stata trasmessa la BPDU
+
+### Formato dei pacchetti
+* **Message Age**: tempo trascorso dalla generazione della BPDU
+* **Max Age**: se message age supera questo limite la BPDU viene scartata.
+* **Hello Time**: tempo che intercorre fra la generazione di due BPDU
+* **Forward Delay**: tempo di permanenza nello stato di listening prima di passare allo stato di learning e nello stato di learning prima di passare allo stato forwarding.
+* **Topology Change (TC)**: flag impostato dal root bridge in tutte le BPDU generate in seguito a ricezione di un Topology Change Notification BPDU o in seguito a un cambiamento di topologia.
+* **Topology Change Acknowledgment (TCA)**: flag messo a uno dal designated bridge della LAN in seguito a ricezione di una TCN BPDU.
