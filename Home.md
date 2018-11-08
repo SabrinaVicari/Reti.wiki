@@ -623,7 +623,21 @@ opera solo a 5 GHz con canali più larghi ( 80 o 160 MHz), più antenne Mimo (fi
 ## Il protocollo MAC di 802.11
 Le sue funzioni principali sono di consentire la consegna affidabile dei frame, controllare l'accesso e la Sicurezza. Ha due modalità di funzionamento: A contesa DCF e senza contesa PCF.
 ### Intervalli tra frame
-* DCF e PCF convivono nella stessa cella grazie ad una assegnazione dei tempi di attesa. 
-* SIFS (Short Inter Frame Space): Per separare i Frame di una singola trasmissione
-* PIFS (PCF IFS): Un eventuale AP può inviare i suoi Frame di controllo.
-* DIFS (DCF IFS). Se l’AP tace le stazioni possono tentare di acquisire il canale
+#### DCF e PCF convivono nella stessa cella grazie ad una assegnazione dei tempi di attesa. 
+* **DCF**: gestione distribuita con CSMA/CA. Quando la stazione deve trasmettere manda un RTS, quindi attende il CTS dal destinatario ed invia i Frame. 
+
+Per ogni frame inviato attiva un Timer e attende un ACK. Se non arriva l'ACK (CRC errato, ..) il protocollo si ripete. 
+
+Al contrario delle reti wired, le reti wireless sono soggette a rumore e quindi inaffidabili. Se i frame sono troppo lunghi hanno poche probabilità di arrivare intatti a destinazione. Per questo 802.11 ammette frammentazione in parti piccole.
+
+Una volta acquisito il canale (con RTS e CTS) più frammenti possono essere inviati in
+sequenza (Fragment Burst); il NAV copre solo il primo frammento, mentre i frammenti
+successivi sono garantiti dal tempo di SIFS.
+* PCF: L'AP gestisce tutte le stazioni della sua cella. Un broadcast (Beacon Frame) viene inviato da 10 a 100 volte al secondo per sincronizzare le stazioni e rappresenta l'invito ad associarsi da parte di nuove stazioni, che rispondono con le caratteristiche della stazione. Le stazioni associate vengono abilitate a comunicare in un periodo senza contesa con un meccanismo di polling . Al termine l'AP invia un frame di fine del periodo di Nessuna
+Contesa e possono riprendere le contese (vedi figura).
+Tutte le implementazioni
+supportano DCF, mentre
+PCF e' opzionale.
+#### SIFS (Short Inter Frame Space): Per separare i Frame di una singola trasmissione
+#### PIFS (PCF IFS): Un eventuale AP può inviare i suoi Frame di controllo.
+#### DIFS (DCF IFS). Se l’AP tace le stazioni possono tentare di acquisire il canale
