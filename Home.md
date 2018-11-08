@@ -633,11 +633,7 @@ Al contrario delle reti wired, le reti wireless sono soggette a rumore e quindi 
 Una volta acquisito il canale (con RTS e CTS) più frammenti possono essere inviati in
 sequenza (Fragment Burst); il NAV copre solo il primo frammento, mentre i frammenti
 successivi sono garantiti dal tempo di SIFS.
-* PCF: L'AP gestisce tutte le stazioni della sua cella. Un broadcast (Beacon Frame) viene inviato da 10 a 100 volte al secondo per sincronizzare le stazioni e rappresenta l'invito ad associarsi da parte di nuove stazioni, che rispondono con le caratteristiche della stazione. Le stazioni associate vengono abilitate a comunicare in un periodo senza contesa con un meccanismo di polling . Al termine l'AP invia un frame di fine del periodo di Nessuna
-Contesa e possono riprendere le contese (vedi figura).
-Tutte le implementazioni
-supportano DCF, mentre
-PCF e' opzionale.
+* PCF: L'AP gestisce tutte le stazioni della sua cella. Un broadcast (Beacon Frame) viene inviato da 10 a 100 volte al secondo per sincronizzare le stazioni e rappresenta l'invito ad associarsi da parte di nuove stazioni, che rispondono con le caratteristiche della stazione. Le stazioni associate vengono abilitate a comunicare in un periodo senza contesa con un meccanismo di polling . Al termine l'AP invia un frame di fine del periodo di Nessuna Contesa e possono riprendere le contese (vedi figura). Tutte le implementazioni supportano DCF, mentre PCF e' opzionale.
 #### SIFS (Short Inter Frame Space): Per separare i Frame di una singola trasmissione
 #### PIFS (PCF IFS): Un eventuale AP può inviare i suoi Frame di controllo.
 #### DIFS (DCF IFS). Se l’AP tace le stazioni possono tentare di acquisire il canale
