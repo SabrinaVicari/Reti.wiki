@@ -592,3 +592,15 @@ Le altre porte sono ancora in stato di listening. Quando da una porta riceve una
 * **Forward Delay**: tempo di permanenza nello stato di listening prima di passare allo stato di learning e nello stato di learning prima di passare allo stato forwarding.
 * **Topology Change (TC)**: flag impostato dal root bridge in tutte le BPDU generate in seguito a ricezione di un Topology Change Notification BPDU o in seguito a un cambiamento di topologia.
 * **Topology Change Acknowledgment (TCA)**: flag messo a uno dal designated bridge della LAN in seguito a ricezione di una TCN BPDU.
+
+# Wireless
+* LAN (Local Area Network) wifi
+* MAN (Metropolitan Area Network) entro i limiti urbani
+* PAN (Personal area network) entro i 10 metri
+
+Due modalità di utilizzo:
+* Ogni client è associato a una stazione base(Bridge)-->Infrastruttura
+* rete di computers associati tra loro-->reti ad hoc
+
+## Wireless LAN
+
