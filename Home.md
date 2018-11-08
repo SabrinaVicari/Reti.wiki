@@ -401,6 +401,24 @@ Gli switch hanno una tabella con associazioni MAC-interfaccia. La tabella è cos
 Esistono 2 tipi di switch
 * **Store-and-forward**: il frame è ricevuto interamente e poi ritrasmesso. consente l'utilizzo di velocità eterogenee, non ci sono collisioni.
 * **Cut-Through**: l'indirizzo di destinazione è analizzato quando il frame sta entrando nello switch. Se il link di uscita è libero il frame è instradato sull'interfaccia di uscita senza bufferizzazione. Tempi di latenza bassi ma vengono inoltrati anche frame corrotti e si estende il dominio di collisione.
+
+### Spanning tree
+In una LAN composta da Bridge e Switch possiamo avere una topologia magliata per 2 motivi:
+* progetto di ridondanza per garantire percorsi alternativi in caso di guasti
+* errore di configurazione
+Un grafo connesso con archi pesati non orientati viene reso aciclico, isolando in modo opportuno alcuni archi. Viene determinato un albero ricoprente **spanning tree** sopra il grafo. L'algoritmo che determina l'albero isola poi gli archi eccedenti nelle LAN **spanning tree protocol SPT**
+
+#### Spanning tree protocol
+Funzionalità:
+* deve avvenire nel più breve tempo possibile
+* deve introdurre un overhead limitato
+* deve essere flessibile, deve poter ammettere che un bridge venga aggiunto successivamente a una rete configurata senza che sia indispensabile riconfigurare tutta la rete. Il protocollo si basa su uno scambio di frame **BPDU** tra i bridge del dominio di broadcast.
+
+Ci sono 3 tipi di BPDU:
+* **Configuration BPDU** usati per il calcolo della configurazione del protocollo
+* **Topology Change Notification** usato per annunciare un cambiamento della topologia
+* **Topology Change Notification Ack** usato per annunciare un cambiamento della topologia
+
 # Strato 3: Rete (Network)
 Scopo dello strato di rete è di far giungere le unità di informazione, dette pacchetti (packets), al destinatario determinando il percorso (path) attraverso la rete. Nelle reti di calcolatori si usa la commutazione di pacchetto e **la funzione svolta dallo strato 3 viene detta routing**. Per individuare i destinatari: è necessario uno schema di indirizzi. Il protocollo IP (v. 4) assegna ad ogni interfaccia di rete un indirizzo a 32 bit (4 byte) chiamato indirizzo logico.
 
