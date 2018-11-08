@@ -554,3 +554,16 @@ L'appartenenza a un host ad una VLAN è definita secondo i seguenti criteri:
 * **Autenticazione**: diversi apparati possono essere assegnati automaticamente ad una VLAN sulla base di criteri di autenticazione
 * **Protocollo**: I pacchetti IP possono appartenere ad una VLAN diversa da quella usata dai pacchetti IPX.
 
+# Backup
+## Sottolivello LLC
+è una versione semplificata di HDLC, il livello è opzionale e serve a fornire alcuni servizi a livello di rete:
+* consente di inserire a livello 2 il tipo di protocollo di rete per agevolare il demultiplexing.
+* fornisce a livello 3 alcuni servizi: LLC type1 senza connessione e senza riscontro; LLC type2 con connessione; LLC type3 senza connessione ma con riscontro.
+### Servizi LLC
+I SAP (Service Access point) di LLc sono grandi un byte e sono previste 63 codifiche utili per indicare quale protocollo di livello superiore ha originato il pacchetto.
+## Stato delle porte Bridge
+Le porte possono essere attive o passive, se attive possono essere in uno di questi stati:
+* **Listening**: La porta si prepara a partecipare alla ritrasmissione dei pacchetti, il processo di **forwarding **scarta tutti i pacchetti ricevuti. Il processo di **learning **non aggiunge nuove informazioni alla tabella di instradamento. La porta abbandona questo stato allo scadere del forward delay time per passare allo stato di **learning**.
+* **Learning**:La porta si prepara a partecipare alla ritrasmissione dei pacchetti. Il processo di **forwarding **scarta tutti i pacchetti ricevuti ma il processo di **learning **aggiunge le informazioni ricevute alla tabella di instradamento. La porta abbandona questo stato allo scadere del forward delay time per passare allo stato di **forwarding**.
+* **Forwarding**: La porta partecipa alla ritrasmissione dei pacchetti. Il processo di **forwarding** può inoltrare i pacchetti ricevuti ed il processo di **learning ** aggiunge le informazioni ricevute alla tabella di instradamento.
+* **Blocking**: La porta NON partecipa alla ritrasmissione dei pacchetti. Il processo di **forwarding ** scarta tutti i pacchetti ricevuti. **Una porta entra in questo stato quando riceve l'informazione che un'altra porta è la designated port per la LAN a cui è connessa**.
