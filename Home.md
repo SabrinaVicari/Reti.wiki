@@ -569,3 +569,4 @@ Le porte possono essere attive o passive, se attive possono essere in uno di que
 * **Blocking**: La porta NON partecipa alla ritrasmissione dei pacchetti. Il processo di **forwarding ** scarta tutti i pacchetti ricevuti. **Una porta entra in questo stato quando riceve l'informazione che un'altra porta è la designated port per la LAN a cui è connessa**.
 ## STP modifica della topologia
 durante una sua attività il bridge può accorgersi che una topologia è stata modificata, senza che altri bridge se ne accorgano. Questo causa la presenza di loop nella topologia dell'albero con duplicazione di pacchetti. In questo caso il bridge trasmette sulla root port una **topology change notification** per avvertire il root bridge. Il root risponderà con una BPDU in cui il flag TC è a 1. La TCN verrà ritrasmessa fino a quando il designated bridge della LAN non porrà a 1 il flag TCA nella configuration BPDU.
+### Parametri del protocollo STP
