@@ -603,4 +603,22 @@ Due modalità di utilizzo:
 * rete di computers associati tra loro-->reti ad hoc
 
 ## Wireless LAN
-
+Le LAN wireless hanno prestazioni minori rispetto alle LAN wired, non sono quindi alternative ma coprono nuove esigenze. Il throughput è condiviso siccome il canale è multi-accesso
+### Lo strato fisico di 802.11
+Con velocità limitata, 3 tecniche:
+* Infrarosso
+* Frequency Hopping Spread Spectrum (FHSS)
+* Direct Sequence Spred Spectrum (DSSS)
+### Lo strato fisico 802.11b
+Usa la tecnica di modulazione HighRate-DSSS con schema di modulazione Completary Code Keying CCK. La velocità di 11Mb/s dichiarata è dimezzata dall'overhead introdotto dal protocollo MAC CSMA/CA. Lo spettro è suddiviso in 14 canali parzialmente sovrapposti, per evitare interferenze sono utilizzati 2 gruppi di canali.
+### Lo strato fisico 802.11a
+Per la codifica si utilizza la tecnica OFDM (Orthogonal Frequency-Division Multiplexing). Ogni canale da 20MHz è suddiviso in 52 portanti da 300KHz. La trasmissione ortogonale consente di ridurre l'interferenza tra canali adiacenti parzialmente sovrapposti. Utilizza 8 canali da 20MHz attorno a 5.2GHz raggiungendo una velocità di 54Mb/s.
+### Lo strato fisico 802.11g
+utilizza la frequenza di 802.11b, con cui è backward-compatible, e la modulazione OFDM su 52 portanti come 802.11a, ma utilizza i 14 canali da 22MHz attorno a 2.4GHz di 802.11b.
+### Lo strato fisico 802.11n
+Opera a 2.4 e 5.4 Ghz con canali raddoppiati utilizza OFDM con modulazione 64QAM. Miglioramenti grazie alla tecnologia MIMO (Multiple Input Multiple Output) 4 antenne. Utilizzando canali da 40GHz e 2 antenne MIMO si raggiunge una velocità attorno ai 300Mb/s.
+### Lo strato fisico 802.11ac
+opera solo a 5 GHz con canali più larghi ( 80 o 160 MHz), più antenne Mimo (fino a 8) e una modulazione fino a 256-QAM. La velocità massima per flusso (banda 160Mhz , 256 QAM, 1 antenna Mimo) è di circa
+800 Mbps.
+## Il protocollo MAC di 802.11
+Le sue funzioni principali sono di consentire la consegna affidabile dei frame, controllare l'accesso e la Sicurezza. Ha due modalità di funzionamento: A contesa DCF e senza contesa PCF.
