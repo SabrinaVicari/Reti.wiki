@@ -312,118 +312,6 @@ Consente di incapsulare PPP in frame Ethernet, questi protocolli consentono di c
 **A token**: le stazioni sono organizzate in circolo e si fa circolare un Token, chi ha il token è abilitato alla trasmissione.
 **Polling**: una stazione denominata Master coordina l'utilizzo abilitando a turno le stazioni.
 
-## Ethernet
-### Standard IEEE 802
-L'IEEE è un' organizzazione professionale con scopo di ricerche e applicazioni in elettronica e informatica e altri campi ingegneristici. Separa le funzionalità del livello Data-link in 2 sottolivelli distinti: 
-* **MAC**: gestisce l'accesso al mezzo mediante protocolli ad Accesso Multiplo.
-* **LLC**: aggiunge un'intestazione contenente la codifica del protocollo che ha generato il frame a cui è destinato, numero di sequenza e Acknowledge, operando in 3 modalità: datagramma inaffidabile, datagramma con Ack, servizio affidabile orientato alle connessioni.
-
-### Media Access Control MAC 
-è la tecnologia dominante per le LAN, i terminatori connessi alla fine del segmento assorbono il segnale e impediscono che rimbalzi e interferisca con altri segnali.
-
-### Ethernet/IEEE802.3
-Servizio di invio di frame senza connessione e senza riscontro. servizio inaffidabile: se il ricevente rivela un errore di trasmissione scarta il pacchetto. Eventuali servizi di connessione e ritrasmissione sono demandati a livelli superiori, questo rende Ethernet più veloce.
-
-#### Il protocollo
-CSMA/CD 1-persistente con algoritmo di Backoff esponenziale binario. 
-
-* Se il canale è libero trasmette il frame, mentre lo fa **ascolta il canale**, se non ci sono segnali diversi il frame viene **spedito**, altrimenti **arresta **immediatamente la trasmissione, **invia un segnale di disturbo**, poi entra nella **fase di attesa esponenziale** prima di riprovare.
-
-* Se il canale è occupato aspetta.
-
-### Ethernet: codifica Manchester
-Opera in banda base del livello fisico, occupa una banda doppia rispetto alla codifica binaria. La **codifica Manchester Differenziale** è più complessa ma offre una maggiore immunità ai rumori.
-
-### Ethernet: Formato del Frame
-* Il campo **Preambolo** contiene 7 o 8 sequenze, un'onda quadra che consente al ricevitore di sincronizzarsi.  
-* **SoF** indica l'inizio di un frame gli ultimi due bit a 1 indicano che il prossimo bit sarà il primo frame.
-* Il campo **Type/Length** contiene il codice del protocollo di livello superiore che ha generato il frame, nello standard IEEE802.3 il campo Type è sostituito dal campo Length.
-* Il campo **DATA** contiene il PDU dei livelli superiori
-* Il campo FCS contiene il valore di CRC-32
-
-### Evoluzione dello standard
-* **Ethernet**: Digital Intel e Xerox rilasciano le specifiche di Ethernet 2.0 che rappresenta lo standard “De Facto” per le reti locali. Topologia a Bus su cavo coassiale a 10Mb/s. Non ha bisogno di apparati di rete, ma e' impossibile la gestione centralizzata.
-
-* **IEEE802.3**: Ethernet diventa un standard “Ufficiale” con il nome di IEEE802.3 10Base-T utilizza la codifica Manchester con un clock a 20MHz su doppino (cat 3 o 5). Si usano 2 doppini per per avere una connessione full duplex. La connessione full-duplex raddoppia la capacità trasmissiva (20Mbps). Il doppino è un canale punto-punto, quindi è necessaria una topologia a stella con un apparato concentratore (HUB).
-
-* **IEEE802.3u**: Stesso formato di pacchetto, interfacce e regole di 10baseT, ma 10 volte più veloce.
-
-* **IEEE802.3z**: 1000baseCX Poiché il frame minimo (di 64 byte) può essere trasmesso 100 volte più velocemente rispetto a Ethernet standard la massima distanza con CSMA/CD diventerebbe 25 metri (praticamente inutilizzato). 
-
-### Indirizzi Ethernet
-Gli indirizzi ethernet sono di 6 byte, l'indirizzo è scritto nel firmware del controller di rete dal produttore è unico, i primi 3 byte identificano il Vendor. Negli indirizzi Unicast il primo byte è pari=0, negli indirizzi Multicast il primo byte è dispari=1.
-
-Un adattatore Ethernet accetta i pacchetti nei seguenti casi: tutti i frame se sono broadcast oppure se l'interfaccia è configurata in modo promiscuo, i frame Unicast indirizzati all'interfaccia o di un particolare indirizzo multicast se l'interfaccia è stata configurata opportunamente. 
-
-La **massima dimensione** di dati trasportabili da un servizio Data-link è detta MTU, l'MTU di ethernet è di 1500 Byte; la **minima dimensione** di un frame è di 64 byte; la **durata minima** di un frame è 51,2 us e rappresenta lo **Slot time**.
-
-### Gigabit Ethernet full duplex e half duplex
-#### Modalità FullDuplex
-Utilizza Ethernet switch che bufferizza i frame in modo da eliminare le collisioni e il limite sulla durata minima del pacchetto, la lunghezza massima del cavo è determinata dall'attenuazione del segnale
-#### Modalità HalfDuplex
-Usata per mantenere la compatibilità con il protocollo CSMA/CD delle versioni precedenti; per risolvere il problema del rilevamento della collisione sono introdotte 2 estensioni:
-* **carrier extension**: per aumentare il padding portando il frame minimo a 512 byte
-* **frame bursting**: per aggregare più frame di spedizione e raggiungere 512 byte
-
-### Evoluzione dello standard 10GbE
-è solo switched full duplex, CDMA/CD non è utilizzato
-
-### Ethernet Repeater
-il repeater è un nodo di transito che agisce a livello fisico connettendo 2 o più segmenti ethernet, i bit ricevuti da un'interfaccia sono generati e replicati sulle altre. Ethernet stabilisce un massimo  di 4 repeater in una rete con massimo 2.5 km.
-
-### Ethernet Hub
-è un repeater con 2 o più interfacce ethernet, consente di utilizzare canali punto-punto, estende sia il dominio di collisione che il dominio broadcast.
-
-### Il bridge
-lavora nel livello data-link
-* **filtering**: a differenza dell'HUB ritrasmette solo i pacchetti che devono transitare da una LAN a un altra e i broadcast. In questo modo sono separati i domini di collisione (non i domini broadcast).
-
-* **l'instradamento (forwarding)**: avviene in base alla tabella bridge in cui sono indicati gli indirizzi MAC dietro ad ogni interfaccia.
-
-#### Autoapprendimento
-All'accensione la tabella bridge è vuota, all'arrivo di un frame l'indirizzo del mittente è scritto nella tabella (associato a provenienza e tempo attuale). Se l'indirizzo di destinazione non è presente in tabella il frame è inoltrato su tutte le interfacce tranne quella di provenienza (**flooding**) altrimenti è inoltrata all'interfaccia indicata in tabella. Il bridge si occupa anche di cancellare un indirizzo della tabella se non riceve alcun frame con quell'indirizzo di provenienza per un certo tempo (**tempo di invecchiamento**).
-#### Bridge remoti
-Sono utilizzati per collegare 2 o più LAN, se le LAN sono remote i bridge sono collegati mediante linee punto punto, sono utilizzati quindi protocolli punto punto, al suo interno è incapsulato il frame MAC o viene usata la linea punto-punto direttamente con protocollo MAC. Il bridge non cambia gli indirizzi fisici del frame.
-Se l'MTU è troppo piccolo i bridge devono eliminare il frame
-
-Sicurezza: Se la LAN di sicurezza è cifrata il bridge deve decifrare prima di inoltrare.
-
-### Ethernet commutata gli switch
-è un commutatore di frame a livello 2, i frame che riceve sono smistati solo sull'interfaccia dove è attestato il destinatario, sono come dei bridge, ma ad alte prestazioni e con interfacce multiple. I suoi vantaggi sono: 
-* aumento del throughput sotto carico
-* ogni connessione può essere full duplex
-* security: sull'interfaccia di un terminale non transitano frame di altre connessioni
-* i segmenti diventano domini di collisione separati o privi di collisioni.
-
-#### Tecnologie switch
-Gli switch hanno una tabella con associazioni MAC-interfaccia. La tabella è costruita leggendo gli indirizzi del frame che la attraversano. Se il mittente di un frame non è in tabella viene inserito. se il destinatario non è in tabella o è broadcast il frame è inviato a tutti.
-
-Esistono 2 tipi di switch
-* **Store-and-forward**: il frame è ricevuto interamente e poi ritrasmesso. consente l'utilizzo di velocità eterogenee, non ci sono collisioni.
-* **Cut-Through**: l'indirizzo di destinazione è analizzato quando il frame sta entrando nello switch. Se il link di uscita è libero il frame è instradato sull'interfaccia di uscita senza bufferizzazione. Tempi di latenza bassi ma vengono inoltrati anche frame corrotti e si estende il dominio di collisione.
-
-### Spanning tree
-In una LAN composta da Bridge e Switch possiamo avere una topologia magliata per 2 motivi:
-* progetto di ridondanza per garantire percorsi alternativi in caso di guasti
-* errore di configurazione
-Un grafo connesso con archi pesati non orientati viene reso aciclico, isolando in modo opportuno alcuni archi. Viene determinato un albero ricoprente **spanning tree** sopra il grafo. L'algoritmo che determina l'albero isola poi gli archi eccedenti nelle LAN **spanning tree protocol SPT**
-
-#### Spanning tree protocol
-Funzionalità:
-* deve avvenire nel più breve tempo possibile
-* deve introdurre un overhead limitato
-* deve essere flessibile, deve poter ammettere che un bridge venga aggiunto successivamente a una rete configurata senza che sia indispensabile riconfigurare tutta la rete. Il protocollo si basa su uno scambio di frame **BPDU** tra i bridge del dominio di broadcast.
-
-Ci sono 3 tipi di BPDU:
-* **Configuration BPDU** usati per il calcolo della configurazione del protocollo
-* **Topology Change Notification** usato per annunciare un cambiamento della topologia
-* **Topology Change Notification Ack** usato per annunciare un cambiamento della topologia
-
-#### Algoritmo di spanning tree protocol
-Passi:
-* selezione del **Root-Bridge**: ogni bridge ha un proprio identificativo ID che spedisce in multicast in modo che tutti i bridge appiano chi è il bridge con ID più piccolo, il quale diventa la radice dell'albero.
-* selezione della **Root-Port**: per ogni bridge si seleziona la porta più conveniente per interconnetterlo al root
-* selezione del **Designated-bridge**: per ogni LAN si sceglie quale bridge è designato ad interconnetterla con il root, si usa la Designated port come porta, al termine di queste azioni lo spanning procede alla messa in **stato di blocking** per tutte le porte non Root-port o designated-port.
 
 # Strato 3: Rete (Network)
 Scopo dello strato di rete è di far giungere le unità di informazione, dette pacchetti (packets), al destinatario determinando il percorso (path) attraverso la rete. Nelle reti di calcolatori si usa la commutazione di pacchetto e **la funzione svolta dallo strato 3 viene detta routing**. Per individuare i destinatari: è necessario uno schema di indirizzi. Il protocollo IP (v. 4) assegna ad ogni interfaccia di rete un indirizzo a 32 bit (4 byte) chiamato indirizzo logico.
@@ -533,6 +421,120 @@ Nel 2010 ITU ha autorizzato l'utilizzo della denominazione 4G per le tecnologie 
 Single-Carrier FDMA per l'uplink (al posto del W-CDMA dell'UMTS);
 - utilizzo di un minimo di 1,25 MHz ed un massimo di 20 MHz per ciascun utente.
 
+
+# Ethernet
+## Standard IEEE 802
+L'IEEE è un' organizzazione professionale con scopo di ricerche e applicazioni in elettronica e informatica e altri campi ingegneristici. Separa le funzionalità del livello Data-link in 2 sottolivelli distinti: 
+* **MAC**: gestisce l'accesso al mezzo mediante protocolli ad Accesso Multiplo.
+* **LLC**: aggiunge un'intestazione contenente la codifica del protocollo che ha generato il frame a cui è destinato, numero di sequenza e Acknowledge, operando in 3 modalità: datagramma inaffidabile, datagramma con Ack, servizio affidabile orientato alle connessioni.
+
+## Media Access Control MAC 
+è la tecnologia dominante per le LAN, i terminatori connessi alla fine del segmento assorbono il segnale e impediscono che rimbalzi e interferisca con altri segnali.
+
+## Ethernet/IEEE802.3
+Servizio di invio di frame senza connessione e senza riscontro. servizio inaffidabile: se il ricevente rivela un errore di trasmissione scarta il pacchetto. Eventuali servizi di connessione e ritrasmissione sono demandati a livelli superiori, questo rende Ethernet più veloce.
+
+## Il protocollo
+CSMA/CD 1-persistente con algoritmo di Backoff esponenziale binario. 
+
+* Se il canale è libero trasmette il frame, mentre lo fa **ascolta il canale**, se non ci sono segnali diversi il frame viene **spedito**, altrimenti **arresta **immediatamente la trasmissione, **invia un segnale di disturbo**, poi entra nella **fase di attesa esponenziale** prima di riprovare.
+
+* Se il canale è occupato aspetta.
+
+## Ethernet: codifica Manchester
+Opera in banda base del livello fisico, occupa una banda doppia rispetto alla codifica binaria. La **codifica Manchester Differenziale** è più complessa ma offre una maggiore immunità ai rumori.
+
+## Ethernet: Formato del Frame
+* Il campo **Preambolo** contiene 7 o 8 sequenze, un'onda quadra che consente al ricevitore di sincronizzarsi.  
+* **SoF** indica l'inizio di un frame gli ultimi due bit a 1 indicano che il prossimo bit sarà il primo frame.
+* Il campo **Type/Length** contiene il codice del protocollo di livello superiore che ha generato il frame, nello standard IEEE802.3 il campo Type è sostituito dal campo Length.
+* Il campo **DATA** contiene il PDU dei livelli superiori
+* Il campo FCS contiene il valore di CRC-32
+
+## Evoluzione dello standard
+* **Ethernet**: Digital Intel e Xerox rilasciano le specifiche di Ethernet 2.0 che rappresenta lo standard “De Facto” per le reti locali. Topologia a Bus su cavo coassiale a 10Mb/s. Non ha bisogno di apparati di rete, ma e' impossibile la gestione centralizzata.
+
+* **IEEE802.3**: Ethernet diventa un standard “Ufficiale” con il nome di IEEE802.3 10Base-T utilizza la codifica Manchester con un clock a 20MHz su doppino (cat 3 o 5). Si usano 2 doppini per per avere una connessione full duplex. La connessione full-duplex raddoppia la capacità trasmissiva (20Mbps). Il doppino è un canale punto-punto, quindi è necessaria una topologia a stella con un apparato concentratore (HUB).
+
+* **IEEE802.3u**: Stesso formato di pacchetto, interfacce e regole di 10baseT, ma 10 volte più veloce.
+
+* **IEEE802.3z**: 1000baseCX Poiché il frame minimo (di 64 byte) può essere trasmesso 100 volte più velocemente rispetto a Ethernet standard la massima distanza con CSMA/CD diventerebbe 25 metri (praticamente inutilizzato). 
+
+### Indirizzi Ethernet
+Gli indirizzi ethernet sono di 6 byte, l'indirizzo è scritto nel firmware del controller di rete dal produttore è unico, i primi 3 byte identificano il Vendor. Negli indirizzi Unicast il primo byte è pari=0, negli indirizzi Multicast il primo byte è dispari=1.
+
+Un adattatore Ethernet accetta i pacchetti nei seguenti casi: tutti i frame se sono broadcast oppure se l'interfaccia è configurata in modo promiscuo, i frame Unicast indirizzati all'interfaccia o di un particolare indirizzo multicast se l'interfaccia è stata configurata opportunamente. 
+
+La **massima dimensione** di dati trasportabili da un servizio Data-link è detta MTU, l'MTU di ethernet è di 1500 Byte; la **minima dimensione** di un frame è di 64 byte; la **durata minima** di un frame è 51,2 us e rappresenta lo **Slot time**.
+
+## Gigabit Ethernet full duplex e half duplex
+### Modalità FullDuplex
+Utilizza Ethernet switch che bufferizza i frame in modo da eliminare le collisioni e il limite sulla durata minima del pacchetto, la lunghezza massima del cavo è determinata dall'attenuazione del segnale
+### Modalità HalfDuplex
+Usata per mantenere la compatibilità con il protocollo CSMA/CD delle versioni precedenti; per risolvere il problema del rilevamento della collisione sono introdotte 2 estensioni:
+* **carrier extension**: per aumentare il padding portando il frame minimo a 512 byte
+* **frame bursting**: per aggregare più frame di spedizione e raggiungere 512 byte
+
+## Evoluzione dello standard 10GbE
+è solo switched full duplex, CDMA/CD non è utilizzato
+
+## Ethernet Repeater
+il repeater è un nodo di transito che agisce a livello fisico connettendo 2 o più segmenti ethernet, i bit ricevuti da un'interfaccia sono generati e replicati sulle altre. Ethernet stabilisce un massimo  di 4 repeater in una rete con massimo 2.5 km.
+
+## Ethernet Hub
+è un repeater con 2 o più interfacce ethernet, consente di utilizzare canali punto-punto, estende sia il dominio di collisione che il dominio broadcast.
+
+## Il bridge
+lavora nel livello data-link
+* **filtering**: a differenza dell'HUB ritrasmette solo i pacchetti che devono transitare da una LAN a un altra e i broadcast. In questo modo sono separati i domini di collisione (non i domini broadcast).
+
+* **l'instradamento (forwarding)**: avviene in base alla tabella bridge in cui sono indicati gli indirizzi MAC dietro ad ogni interfaccia.
+
+### Autoapprendimento
+All'accensione la tabella bridge è vuota, all'arrivo di un frame l'indirizzo del mittente è scritto nella tabella (associato a provenienza e tempo attuale). Se l'indirizzo di destinazione non è presente in tabella il frame è inoltrato su tutte le interfacce tranne quella di provenienza (**flooding**) altrimenti è inoltrata all'interfaccia indicata in tabella. Il bridge si occupa anche di cancellare un indirizzo della tabella se non riceve alcun frame con quell'indirizzo di provenienza per un certo tempo (**tempo di invecchiamento**).
+### Bridge remoti
+Sono utilizzati per collegare 2 o più LAN, se le LAN sono remote i bridge sono collegati mediante linee punto punto, sono utilizzati quindi protocolli punto punto, al suo interno è incapsulato il frame MAC o viene usata la linea punto-punto direttamente con protocollo MAC. Il bridge non cambia gli indirizzi fisici del frame.
+Se l'MTU è troppo piccolo i bridge devono eliminare il frame
+
+Sicurezza: Se la LAN di sicurezza è cifrata il bridge deve decifrare prima di inoltrare.
+
+## Ethernet commutata gli switch
+è un commutatore di frame a livello 2, i frame che riceve sono smistati solo sull'interfaccia dove è attestato il destinatario, sono come dei bridge, ma ad alte prestazioni e con interfacce multiple. I suoi vantaggi sono: 
+* aumento del throughput sotto carico
+* ogni connessione può essere full duplex
+* security: sull'interfaccia di un terminale non transitano frame di altre connessioni
+* i segmenti diventano domini di collisione separati o privi di collisioni.
+
+### Tecnologie switch
+Gli switch hanno una tabella con associazioni MAC-interfaccia. La tabella è costruita leggendo gli indirizzi del frame che la attraversano. Se il mittente di un frame non è in tabella viene inserito. se il destinatario non è in tabella o è broadcast il frame è inviato a tutti.
+
+Esistono 2 tipi di switch
+* **Store-and-forward**: il frame è ricevuto interamente e poi ritrasmesso. consente l'utilizzo di velocità eterogenee, non ci sono collisioni.
+* **Cut-Through**: l'indirizzo di destinazione è analizzato quando il frame sta entrando nello switch. Se il link di uscita è libero il frame è instradato sull'interfaccia di uscita senza bufferizzazione. Tempi di latenza bassi ma vengono inoltrati anche frame corrotti e si estende il dominio di collisione.
+
+## Spanning tree
+In una LAN composta da Bridge e Switch possiamo avere una topologia magliata per 2 motivi:
+* progetto di ridondanza per garantire percorsi alternativi in caso di guasti
+* errore di configurazione
+Un grafo connesso con archi pesati non orientati viene reso aciclico, isolando in modo opportuno alcuni archi. Viene determinato un albero ricoprente **spanning tree** sopra il grafo. L'algoritmo che determina l'albero isola poi gli archi eccedenti nelle LAN **spanning tree protocol SPT**
+
+### Spanning tree protocol
+Funzionalità:
+* deve avvenire nel più breve tempo possibile
+* deve introdurre un overhead limitato
+* deve essere flessibile, deve poter ammettere che un bridge venga aggiunto successivamente a una rete configurata senza che sia indispensabile riconfigurare tutta la rete. Il protocollo si basa su uno scambio di frame **BPDU** tra i bridge del dominio di broadcast.
+
+Ci sono 3 tipi di BPDU:
+* **Configuration BPDU** usati per il calcolo della configurazione del protocollo
+* **Topology Change Notification** usato per annunciare un cambiamento della topologia
+* **Topology Change Notification Ack** usato per annunciare un cambiamento della topologia
+
+### Algoritmo di spanning tree protocol
+Passi:
+* selezione del **Root-Bridge**: ogni bridge ha un proprio identificativo ID che spedisce in multicast in modo che tutti i bridge appiano chi è il bridge con ID più piccolo, il quale diventa la radice dell'albero.
+* selezione della **Root-Port**: per ogni bridge si seleziona la porta più conveniente per interconnetterlo al root
+* selezione del **Designated-bridge**: per ogni LAN si sceglie quale bridge è designato ad interconnetterla con il root, si usa la Designated port come porta, al termine di queste azioni lo spanning procede alla messa in **stato di blocking** per tutte le porte non Root-port o designated-port.
+
 # LAN virtuali VLAN
 Sfruttano la capacità di inoltro intelligente degli switch e permettono di costruire su un'unica infrastruttura fisica più LAN logicamente separate.
 I suoi vantaggi sono i seguenti:
@@ -546,3 +548,9 @@ I VLAN-Switch sono Switch che supportano la gestione VLAN mediante opportune tab
 Ad una porta possono essere associate piu’ VLAN (se dietro la porta c’è un HUB o uno Switch). Le trame che attraversano diversi Switch devono essere etichettate per una corretta gestione. Occorre quindi una modifica dell’header del Frame per far posto all’etichetta VLAN. 
 Il primo Switch che tocca il Frame aggiunge l’etichetta e l’ultimo sul percorso la rimuove.
 802.1Q è lo standard proposto nel 1998 da IEEE per la modifica del Frame Ethernet.
+
+L'appartenenza a un host ad una VLAN è definita secondo i seguenti criteri:
+* **Porte**: ciascuna porta di uno switch è configurata per appartenere a una VLAN
+* **Autenticazione**: diversi apparati possono essere assegnati automaticamente ad una VLAN sulla base di criteri di autenticazione
+* **Protocollo**: I pacchetti IP possono appartenere ad una VLAN diversa da quella usata dai pacchetti IPX.
+
