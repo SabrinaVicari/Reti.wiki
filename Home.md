@@ -668,7 +668,14 @@ I servizi sono gestiti ,mediante lo scambio di frame management. Un importante f
 Dopo aver completato d'associazione sono utilizzati i seguenti servizi:
 * **Autenticazione**:  Per evitare che i frame arrivino a stazioni non autorizzate la stazione deve identificarsi, dopo la base invia un frame challenge a cui una stazione deve rispondere con un frame di autenticazione. **A sistema aperto**  senza sicurezza o **A chiave condivisa** l'AP condivide con tutte le stazioni la chiave segreta. L'AP invia una stringa di prova (Challenge), la stazione codifica il challenge con la chiave e la invia all'AP.
 * **Deautenticazione**: Quando una stazione vuole abbandonare la rete deve deautenticarsi
-* **Riservatezza**: I dati trasmessivia radio possono essere ascoltati da chiunque all'interno dell'area di diffusione. Questo servizio gestisce la crettografia WEP dei frame attraverso l'algoritmo RC4 con chiavi a 64 o 128 bit.
+* **Riservatezza**: I dati trasmessivia radio possono essere ascoltati da chiunque all'interno dell'area di diffusione. Questo servizio gestisce la crittografia WEP dei frame attraverso l'algoritmo RC4 con chiavi a 64 o 128 bit.
 * **Trasmissione**: Scambio di frame tra due stazioni a livello MAC sublayer.
 
 ## MAN wireless
+velocità di trasmissione 70 Mbps, a un raggio fino a 50 Km. Utilizza frequenze non ISM.
+
+La tecnologia e la sua evoluzione sono controllati da **WiMax Forum**.
+### Lo strato finisco 802.16
+Le onde viaggiano in linea retta e l'intensità diminuisce bruscamente la distanza. Abbiamo infatti 3 diversi schemi di modulazione: QPSK, QAM-16 e QAM-64 con tecnica di trasmissione OFDM
+#### Il protocollo MAC di 802.16
+Il livello data-link è suddiviso
