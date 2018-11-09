@@ -710,3 +710,19 @@ Due piconet possono essere collegate tra loro mediante un nodo condiviso, forman
 può avvenire in TDD o FDD
 * **TDD**: la tratta di down link e quella di up link operano nella stessa banda di frequenze in differenti tempi di connessione alternando la trasmissione del frame di down link e up link. questa alternanza è molto rapida. Il TDD è indicato per i servizi con traffico di tipo asimmetrico, come l'accesso a internet.
 * **FDD**: I segnali di down link e up link sono trasmessi simultaneamente su due canali di frequenze diverse, questo determina un uso inefficiente delle risorse se il traffico fosse asimmetrico.
+
+# Scopi e servizi del livello Network
+Estende i servizi che il livello data-link offre a macchine connesse a macchine che non hanno una connessione diretta. Ha il compito di trasportare i pacchetti lungo tutto il percorso dal mittente al destinatario, attraversando i nodi di transito dove sono possibili scelte alternative per le linee di uscita. La funzione di collegamento di una linea di ingresso con una di uscita opportunamente scelta e svolta dai nodi è detta **Commutazione**. Le tecniche di commutazione più usate sono **Commutazione di circuito** e **Commutazione di pacchetto**.
+## Commutazione di circuito (utilizzata dal provider di telefonia)
+I nodi di transito sono i centralini di commutazione. All'apertura del canale fisico interviene l'algoritmo per la commutazione. Nella fase  di connessione vengono allocate le risorse necessarie.
+* Il Ritardo è minimo nel trasferimento dati, ma elevato durante apertura e chiusura della connessione.
+* Efficienza: le risorse allocate sono riservate anche se la connessione è inutilizzata questo avviene durante il trasferimento dati.
+## Commutazione di pacchetto (utilizzata nelle reti di calcolatori)
+La commutazione è frazionata in pacchetti, l'algoritmo interviene sui pacchetti. I nodi di transito esistenti sono: Hub, Bridge, Switch, Router e Gateway. Ci sono due tipi di commutazioni di pacchetto: a circuito vitale e a datagramma.
+### A Circuito Virtuale
+L'algoritmo interviene solo all'inizio per l'apertura del canale virtuale VC. Ogni router è marcato con l'etichetta del VC, i pacchetti seguono il percorso individuato. Implementazioni:
+* ATM, la rete a pacchetto per la telefonia
+* In internet è possibile creare isole a circuito virtuale con protocollo MPLS
+* La versione 6 di IP supporta reti a circuito virtuale
+### A datagramma
+I pacchetti sono instradati in modo indipendente in base all'indirizzo di destinazione, questo instradamento è determinato dai router attraversati in base a tabelle di instradamento che ogni router costruisce dinamicamente tramite algoritmi di routing. Pacchetti della stessa connessione possono seguire strade diverse. Implementazioni principali: IPv4 e IPv6
