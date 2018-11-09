@@ -675,7 +675,38 @@ Dopo aver completato d'associazione sono utilizzati i seguenti servizi:
 velocità di trasmissione 70 Mbps, a un raggio fino a 50 Km. Utilizza frequenze non ISM.
 
 La tecnologia e la sua evoluzione sono controllati da **WiMax Forum**.
-### Lo strato finisco 802.16
+### Lo strato fisico 802.16
 Le onde viaggiano in linea retta e l'intensità diminuisce bruscamente la distanza. Abbiamo infatti 3 diversi schemi di modulazione: QPSK, QAM-16 e QAM-64 con tecnica di trasmissione OFDM
 #### Il protocollo MAC di 802.16
-Il livello data-link è suddiviso
+Il livello data-link è suddiviso in 3 sotto-strati
+* Il **livello più basso** (security) si occupa della cifratura dei payload
+* Il **MAC common part** garantisce l'accesso al sistema, l'allocazione di banda, l'instaurazione e la manutenzione della connessione. Usa un algoritmo di sheduling. Una stazione deve competere una sola volta per entrare nella rete, gli viene poi allocato uno slot che può crescere o diminuire ma rimane sempre allocato alla stazione
+* Il **MAC service specific** comunica con i livelli superiori fornendo diversi servizi: bit-rate costante, bit-rate variabile in tempo reale, bit-rate variabile in tempo non reale e best effort.
+
+#### Formato dei frame 802.16
+* **EC** indica che il payload è cifrato
+* **Type** è il tipo di frame
+* **CI** indica se esiste un CRC finale
+* **EK** indica le chiavi di codifica utilizzate
+* **Length** è la lunghezza complessiva dei frame
+* **ConnID** indica la connessione di appartenenza al frame
+* **Header CRC** è il CRC solo per l'header
+* **Payload**
+* **CRC** 
+
+Providers WiMAX: Aria linkem WiMore
+
+## Bluetooth e 802.15
+Sistema senza fili a bassa potenza, raggio di 10 m, banda ISM a 2.4 Ghz. La banda è suddivisa in 79 canali e utilizza FHSS.
+
+Un dispositivo bluetooth master può gestire simultaneamente la comunicazione fino a 7 nodi slave realizzando una Piconet. (2 nodi slave non possono comunicare tra loro).
+
+Due piconet possono essere collegate tra loro mediante un nodo condiviso, formando una rete allargata chiamata ScatterNet.
+
+802.15 è definita come WPAN ed è basata su Bluetooth v1.1. L'utilizzo di IPv4 su WPAN è scarso
+
+# Backup
+## WiMAX duplexing
+può avvenire in TDD o FDD
+* **TDD**: la tratta di down link e quella di up link operano nella stessa banda di frequenze in differenti tempi di connessione alternando la trasmissione del frame di down link e up link. questa alternanza è molto rapida. Il TDD è indicato per i servizi con traffico di tipo asimmetrico, come l'accesso a internet.
+* **FDD**: I segnali di down link e up link sono trasmessi simultaneamente su due canali di frequenze diverse, questo determina un uso inefficiente delle risorse se il traffico fosse asimmetrico.
