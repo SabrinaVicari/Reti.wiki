@@ -637,3 +637,17 @@ successivi sono garantiti dal tempo di SIFS.
 #### SIFS (Short Inter Frame Space): Per separare i Frame di una singola trasmissione
 #### PIFS (PCF IFS): Un eventuale AP può inviare i suoi Frame di controllo.
 #### DIFS (DCF IFS). Se l’AP tace le stazioni possono tentare di acquisire il canale
+### Il frame di 802.11
+3 tipi di frame: Dati, Controllo(RTS, CTS, ACK), Management
+
+Campi di un frame:
+* **Frame control**: primo ottetto suddiviso in: **versione**; **tipo**(2 bit) specifica il tipo di frame (management00, controllo01, Dati10); **Sottotipo**(4 bit). Seguono 8 flag che se impostati a 1 hanno il seguente risultato: **Al DS** il frame è diretto al sistema di Distribuzione; **Dal DS** il frame proviene dal sistema di distribuzione; **Altri frammenti** seguono altri frammenti appartenenti allo stesso frame; **Ripetizione** questo frammento è la ripetizione di un frammento precedente; **risparmio energia** la stazione base mette una stazione in sleep; **Altri frame** il trasmettitore ha altri frame per il ricevitore; **WEP** il campo dati è crittografato con algoritmo WEP; **Ordinati** frammento appartenente alla classe di servizio StrictlyOrdered.
+* **Duration**: consente di prevedere per quando tempo il mezzo resterà occupato
+* **Address**: il frame contiene 4 indirizzi (MAC di origine e destinazione, AP di entrata e uscita)
+* **Sequence**: consente di numerare i frammenti
+* **Data**: è il payload lungo fino a 2312 byte
+* **Checksum**: CRC-32
+
+## MTU e frammentazione
+Il payload può arrivare fino a 2313 byte è possibile definire una soglia di frammentazione tra  400 e 2313 byte. Questo valore è controllabile dall'utente (da 1500 quando wifi associato a ethernet), la frammentazione migliora le prestazioni perchè riduce la probabilità di errore.
+##
