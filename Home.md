@@ -650,4 +650,25 @@ Campi di un frame:
 
 ## MTU e frammentazione
 Il payload può arrivare fino a 2313 byte è possibile definire una soglia di frammentazione tra  400 e 2313 byte. Questo valore è controllabile dall'utente (da 1500 quando wifi associato a ethernet), la frammentazione migliora le prestazioni perchè riduce la probabilità di errore.
-##
+## Servizi
+Ogni LAN fornisce servizi classificabili in due categorie:
+* **Servizi di distribuzione**: forniti dall'AP
+* **Servizi di stazione**: devono essere assoluti da tutte le stazioni
+
+I servizi sono gestiti ,mediante lo scambio di frame management. Un importante frame management è il Beacon inviato dall'access point a intervalli regolari contiene l'identificatore della cella Service Set IDentifier (SSID). In questo modo le stazioni sono a conoscenza degli access point attivi e possono inviare frame management per richiedere servizi.
+
+### Servizi di distribuzione
+* **Associazione**: quando una stazione entra nel raggio di azione di un AP invoca questo servizio per informare la stazione base della sua presenza e delle sue necessità.
+* **Dissociazione**: Le stazioni e gli AP possono terminare una precedente associazione. Una stazione mobile dovrebbe utilizzare questo servizio prima di spegnersi o lasciare la cella.
+* **Riassociazione**: Una stazione in moto può trasferire il controllo da un AP ad altro
+* **Distribuzione**: L'AP smista i frame che lo raggiungono verso le stazioni della propria cella o verso altri AP, attraverso sistema di distribuzione
+* **Integrazione**: gestisce traduzione dei frame 802.11 verso altri frame.
+
+### Servizi di stazione
+Dopo aver completato d'associazione sono utilizzati i seguenti servizi:
+* **Autenticazione**:  Per evitare che i frame arrivino a stazioni non autorizzate la stazione deve identificarsi, dopo la base invia un frame challenge a cui una stazione deve rispondere con un frame di autenticazione. **A sistema aperto**  senza sicurezza o **A chiave condivisa** l'AP condivide con tutte le stazioni la chiave segreta. L'AP invia una stringa di prova (Challenge), la stazione codifica il challenge con la chiave e la invia all'AP.
+* **Deautenticazione**: Quando una stazione vuole abbandonare la rete deve deautenticarsi
+* **Riservatezza**: I dati trasmessivia radio possono essere ascoltati da chiunque all'interno dell'area di diffusione. Questo servizio gestisce la crettografia WEP dei frame attraverso l'algoritmo RC4 con chiavi a 64 o 128 bit.
+* **Trasmissione**: Scambio di frame tra due stazioni a livello MAC sublayer.
+
+## MAN wireless
