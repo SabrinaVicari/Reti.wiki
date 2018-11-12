@@ -730,4 +730,15 @@ I pacchetti sono instradati in modo indipendente in base all'indirizzo di destin
 ## Routing
 Si occupa dell'instradamento dei pacchetti in transito
 
-Se la rete è **a datagramma** il routing è determinato per ogni pacchetto, il percorso migliore può cambiare nel tempo; se la rete è **a circuito virtuale** il routing viene determinato al momento del''attivazione del circuito
+Se la rete è **a datagramma** il routing è determinato per ogni pacchetto, il percorso migliore può cambiare nel tempo; se la rete è **a circuito virtuale** il routing viene determinato al momento del''attivazione del circuito, da quel momento tutti pacchetti seguono il percorso stabilito.
+
+## Reti a circuito virtuale MPLS
+MPLS consente di creare in Internet aree a commutazione di Label. Strato sotto il livello di rete che aggiunge il proprio header di 4 byte tra l'header di livello rete IP e quello di livello dati ppp o Ethernet. E' considerato protocollo di livello 2.5. I suoi canali principali sono: Label, Qos e TTL.
+
+Richiede router specifici che supportano il protocollo. Il router di frontiera Edge determina il percorso aggiungendo l'header MPLS al pacchetto. Attraverso le etichette il primo pacchetto definisce un tunnel nella rete MPLS. I pacchetti successivi della stessa connessione seguono il percorso del primo.
+
+##La famiglia dei protocolli TCP/IP
+* IP svolge funzioni di rete e instradamento dei pacchetti.
+* TCP (o UDP) svolge le funzioni di trasporto e di controllo della connessione end-to-end
+
+## Gli standard di Internet: Internet Society e RFC
