@@ -874,4 +874,15 @@ Aggiunge nuovi servizi.
 E' un protocollo applicativo: utilizza la porta 67/UDP per il server e la 68/UDP per il client.
 
 ### Funzionamento del DHCP
+* Il client DHCP invia in modalità broadcast un pacchetto **DHCP Discover**
+* Il server risponde con un pacchetto **DHCP Offer** che contiene l'indirizzo richiesto più eventuali altre informazioni
+* Il client accetta la prima risposta che ottiene e invia in broadcast un **DHCP Request** in cui dice da quale server ha ricevuto l'indirizzo.
+* Infine il server manda un **DHCP ACK** al client x conferma.
 
+#### Rinnovo
+Il server gestisce una tabella in cui gli indirizzi IP possono essere associati staticamente a indirizzi MAC oppure possono essere “affittati” dinamicamente al momento della richiesta. Il “leasing” ha un termine, il client deve chiederne un eventuale rinnovo, altrimenti l’indirizzo viene ritirato ed assegnato ad un altro client.
+
+## Protocollo ICMP
+è un protocollo di servizio IP per lo scambio di messaggi di errore o di controllo che consentono agli host e ai router di accorgersi di eventuali malfunzionamenti della rete. Spedisce i messaggi di notifica dell'errore al mittente del datagramma per il quale si è verificato l'errore.
+### Formato del frame ICMP
+è costituito da un'intestazione e da un'area dati. La prima è composta da tre campi: TIPO, CODICE, CHECKSUM.
