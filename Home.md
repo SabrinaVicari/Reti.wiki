@@ -742,3 +742,25 @@ Richiede router specifici che supportano il protocollo. Il router di frontiera E
 * TCP (o UDP) svolge le funzioni di trasporto e di controllo della connessione end-to-end
 
 ## Gli standard di Internet: Internet Society e RFC
+Dalla Internet Society dipende **l'internet Advisory Board** IAB, e si compone in due sottogruppi:
+* Internet Research Task Force (IRTF): coordina le attività di ricerca
+* Internet Engineering Task Force (IETF): coordina le attività di ingegnerizzazione e implementazione
+### Tipi di RFC
+* Informational (FYI)
+* Best Current Practice (BCP)
+* Standard (STD) 3 stati: Proposed Standard, Draft Standard, Standard
+
+## ICANN e IANA
+ICANN è l'ente no-profit che assegna gli indirizzi IP, l'identificatore di protocollo e gestisce il DNS di primo livello. IANA è una sua emanazione. La gestione è molto complessa sono state quindi individuate 5 organizzazioni denominate RIR che gestiscono le allocazioni a livello continentali (ARIN, APNIC, RIPE, LACNIC, AFRINIC).
+
+## Principi culturali di Internet
+* Assicurarsi che funzioni
+* Mantenerlo semplice (nel dubbio, la soluzione più semplice)
+* Fare scelte chiare (se si può fare in diversi modi sceglierne uno)
+* Sfruttare la modularità
+* Aspettarsi l'eterogeneità
+* Evitare opzioni e parametri statici
+* Mirare ad un buon progetto (non necessariamente perfetto)
+* Essere rigorosi nell'invio e tolleranti nella ricezione
+* Pensare alla scalabilità (IPv4 e IPv6..)
+* Considerare le prestazioni e i costi
