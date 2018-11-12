@@ -764,3 +764,13 @@ ICANN è l'ente no-profit che assegna gli indirizzi IP, l'identificatore di prot
 * Essere rigorosi nell'invio e tolleranti nella ricezione
 * Pensare alla scalabilità (IPv4 e IPv6..)
 * Considerare le prestazioni e i costi
+
+## IP
+Interconnette più livelli di livello Data-link, fornisce un servizio per il trasporto di datagrammi tra mittente e destinatario, indipendentemente dalla loro rete di appartenenza.
+
+Operazioni svolte:
+* Lo stato di trasporto prende il flusso di dati e li **divide in datagrammi** che passa allo stato IP. La dimensione massima è di 64KB, ma generalmente vengono scelti datagrammi non superiori a 1500 Byte (per compatibilità con Ethernet).
+* Il **datagramma di trasporto **(detto Segmento) **viene incorporato nella Trama IP e trasferito da un router all’altro fino a destinazione**.
+* Il datagramma può subire una **frammentazione **nel caso di passaggio attraverso un livello data-link con dimensione massima (MTU) inferiore. I frammenti vengono riassemblati a destinazione. Alcuni MTU (byte): 802.3=1500, 802.11=2312, PPP=576(tipico), FibreChannel=2112
+* Il **datagramma **(eventualmente riassemblato) **viene estratto dalla trama IP e passato al livello di trasporto**, che ricostruisce il flusso.
+* QoS: La consegna e’ di tipo “Best Effort”.
