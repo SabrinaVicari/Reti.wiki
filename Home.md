@@ -774,3 +774,23 @@ Operazioni svolte:
 * Il datagramma può subire una **frammentazione **nel caso di passaggio attraverso un livello data-link con dimensione massima (MTU) inferiore. I frammenti vengono riassemblati a destinazione. Alcuni MTU (byte): 802.3=1500, 802.11=2312, PPP=576(tipico), FibreChannel=2112
 * Il **datagramma **(eventualmente riassemblato) **viene estratto dalla trama IP e passato al livello di trasporto**, che ricostruisce il flusso.
 * QoS: La consegna e’ di tipo “Best Effort”.
+
+### La trama IP
+Il datagramma IP è costituito dall'intestazione IP seguita dal segmento del livello di trasporto. L'header ha una parte fissa e una opzionale variabile trasmessa in ordine big endian.
+
+* **Version **(4 bit): i primi 4 bit di ogni pacchetto IP contengono il numero di versione.
+* **HLEN **(4 bit) : dimensione dell’header espressa in parole di 4 byte (da 5 a 15)
+* **Type of Service**(6 bit): Inizialmente per controllo della rete (priorità e segnalazioni); Con l'RFC 2474 diventa Servizi Differenziati per la codifica delle Classi di Servizio; In realtà Internet è “best effort”: questo campo è quasi sempre inutilizzato.
+* **Total Lenght** (16 bit): Numero di byte totali header+dati (fino a 64K)
+* **Identification** (16 bit): Tutti i frammenti di datagramma hanno lo stesso valore
+* **DF **(1 bit): Don’t Fragment → ordina ai router di non frammentare
+* **MF **(1 bit): More Fragments → 1 per tutti i frammenti tranne l’ultimo
+* **Fragment Offset** (13 bit): Indica la posizione del frammento nel datagramma corrente, espressa in blocchi di 8 byte (max. 8192 frammenti).
+* **TTL** (8 bit): Numero max di salti; si decrementa ad ogni passaggio. Quando arriva a 0 il pacchetto viene eliminato.
+
+* **Protocol **(8 bit): Protocollo di livello superiore (ICMP=1,TCP=6, UDP=17, ..)
+* **Header Checksum** (16 bit): Checksum dell’header viene ricalcolato da ogni router , perché il TTL cambia ad ogni salto; Aiuta a rilevare errori generati da locazioni di memoria difettose nei router; Somma tutte le sequenze di 16 bit (con l’aritmetica del complemento a 1) e poi prende il complemento a 1 del risultato.
+* **Source e Destination Address** (32+32 bit): Indirizzi di sorgente e destinazione
+* **Options**: Pensato per poter aggiungere estensioni non previste. Formato: Opt. code (1 byte) - Opt. Length (1byte) - Opt. Data (n Byte); 0 - End of Option List; 130 - Security: lista di reti vietate, non usato; 7 - Route record: ogni router aggiunge il proprio indirizzo; 68 - Time Stamp: ogni router aggiunge il proprio indirizzo e data/ora; 137 - Source routing: lista dei router da percorrere
+* **Padding**: bit aggiunti per rendere il campo Options multiplo di 32 bit.
+
