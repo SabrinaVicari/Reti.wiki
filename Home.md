@@ -801,6 +801,39 @@ Indirizzi IP sono a 32 bit con notazione **dotted decimal** (4 decimali separati
 IANA si occupa della numerazione in modo gerarchico.
 
 ### Indirizzi IP per uso privato
-Alcune reti son riservate da ICANN per uso privato
+Alcune reti sono riservate da ICANN per uso privato.
+### IP subnetting
+Consente un ulteriore livello di gerarchia per gli indirizzi IP: NET, SUBNET, HOST
+
+Il NETMASK è un parametro di 32 bit, stabilisce la suddivisione:
+* Bit a 1 in corrispondenza del campo NET o SUBNET
+* Bit a 0 in corrispondenza del campo HOST
+
+## CIDR
+Soluzione temporanea in attesa di IPv6; assegna agli indirizzi IPv4 rimanenti in blocchi di dimensione variabile nella forma **netaddress/NetMaskBit**, il routing è più complicato.
+## Supernetting (route aggregation)
+consente di accorpare più reti contigue come se fossero un'unica rete, per ottimizzare i tempi di routing.
+## Instradamento dei Datagrammi
+La rete di appartenenza di un Host è fondamentale per determinare la modalità di consegna che può essere 
+diretta o indiretta.
+### Direct delivery
+host sorgente e destinatario condividono la stessa rete. Trova l'indirizzo fisico del destinatario che associa all'IP del destinatario, inoltra poi il pacchetto al livello link indirizzando il destinatario
+### Indirect delivery
+Sorgente e destinatario appartengono a reti IP diverse. Individua il router da contattare consultando la propria **tabella di routing**, trova l'indirizzo fisico del router che associa all'IP del destinatario, poi inoltra il pacchetto al livello link indirizzando il router.
+
+## Tabella di routing
+è una tabella che contiene le destinazioni e i percorsi per raggiungerle.
+
+Per effettuare delle ricerche nella tabella si utilizzano: l'IP di destinazione (IPdest), la rete di destinazione e Netmask di ciascuna riga della tabella.
+
+### Procedura: IPdest AND MASK
+Se il risultato coincide con la rete presa in esame la riga è quella corretta, una volta trovato il risultato il lookup si ferma e il datagramma viene instradato, se nessuna riga corrisponde si usa il router di default.
+
+## NAT (Network Address Translation)
+Dispositivo che consente agli host di una LAN di comunicare in Internet utilizzando un solo indirizzo pubblico. La linea verso internet possiede un indirizzo IP pubblico che viene visto dagli host della LAN come Default Router.
+
+Le operazioni del NAT sono distinte in base alla direzione:
+* **SNAT**: è la funzionalità che consente di manipolare l'indirizzo sorgente, utilizzato per consentire agli host di una LAN privata
+* **DNAT**:
 
 
