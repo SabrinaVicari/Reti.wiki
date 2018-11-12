@@ -794,3 +794,13 @@ Il datagramma IP è costituito dall'intestazione IP seguita dal segmento del liv
 * **Options**: Pensato per poter aggiungere estensioni non previste. Formato: Opt. code (1 byte) - Opt. Length (1byte) - Opt. Data (n Byte); 0 - End of Option List; 130 - Security: lista di reti vietate, non usato; 7 - Route record: ogni router aggiunge il proprio indirizzo; 68 - Time Stamp: ogni router aggiunge il proprio indirizzo e data/ora; 137 - Source routing: lista dei router da percorrere
 * **Padding**: bit aggiunti per rendere il campo Options multiplo di 32 bit.
 
+Indirizzi IP sono a 32 bit con notazione **dotted decimal** (4 decimali separati da punto). La sequenza è suddivisa in due parti per motivi di routing:
+* **NETid**: identifica una rete liv 2. Utilizzata dai router per l'instradamento dei pacchetti
+* **HOSTid**: distingue gli host della stessa rete
+
+IANA si occupa della numerazione in modo gerarchico.
+
+### Indirizzi IP per uso privato
+Alcune reti son riservate da ICANN per uso privato
+
+
