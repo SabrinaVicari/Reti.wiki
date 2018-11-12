@@ -833,7 +833,22 @@ Se il risultato coincide con la rete presa in esame la riga è quella corretta, 
 Dispositivo che consente agli host di una LAN di comunicare in Internet utilizzando un solo indirizzo pubblico. La linea verso internet possiede un indirizzo IP pubblico che viene visto dagli host della LAN come Default Router.
 
 Le operazioni del NAT sono distinte in base alla direzione:
-* **SNAT**: è la funzionalità che consente di manipolare l'indirizzo sorgente, utilizzato per consentire agli host di una LAN privata
-* **DNAT**:
+* **SNAT**: è la funzionalità che consente di manipolare l'indirizzo sorgente, utilizzato per consentire agli host di una LAN privata di uscire in internet. Quando un Host della LAN si rivolge al NAT per uscire in Internet il NAT trasforma l’indirizzo del mittente IP nell'indirizzo IP pubblico del NAT, quindi contatta il destinatario.
+* **DNAT**:è utilizzata per manipolare l'indirizzo di destinazione. E' usata tipicamente per dirottare verso un host interno le richieste provenienti da Internet.
 
+### Tabelle NAT
+Possono essere statiche o dinamiche.
+* **NAT Dinamico**:Quando un client della LAN si rivolge al NAT per contattare un server esterno, il NAT genera una entry dinamica associando IP/porta del client con la IP/porta del server quindi applica SNAT.
+L'entry viene utilizzata per il DNAT sulla risposta del server
+* **NAT Statico**: Se vogliamo avere un server interno che deve essere contattato da un client esterno dobbiamo istruire il NAT mediante una entry statica che associa una porta del NAT con IP/porta del server interno. Quando un client esterno contatta il NAT sulla porta viene consultata la entry statica e applicato DNAT. Viene inoltre creata una entry dinamica che verrà utilizzata per applicare SNAT sulla risposta.
 
+### Problemi dell'architettura NAT
+* Violazione dell'univocità degli indirizzi: migliaia di Host usano gli stessi indirizzi privati.
+* IP non e’ più connection-less
+* IP non e’ più stratificato: Il Layer IP non dovrebbe entrare nei layer superiori
+* Un guasto al NAT pregiudica tutte le connessioni che lo attraversano.
+
+NAT ha avuto una grande diffusione e ha ridotto la spinta verso IPv6
+
+## Protocollo ARP
+Ogni interfaccia di rete di un nodo possiede un indirizzo fisico
