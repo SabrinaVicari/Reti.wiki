@@ -851,4 +851,27 @@ L'entry viene utilizzata per il DNAT sulla risposta del server
 NAT ha avuto una grande diffusione e ha ridotto la spinta verso IPv6
 
 ## Protocollo ARP
-Ogni interfaccia di rete di un nodo possiede un indirizzo fisico
+Ogni interfaccia di rete di un nodo possiede un indirizzo fisico, se utilizzata in internet almeno un indirizzo IP. Il protocollo **ARP **(Address Resolution Protocol) ha il compito di determinare l'indirizzo fisico di un nodo IP. Quando un nodo mittente deve contattare un destinatario in **Direct Delivery** di cui conosce solo l'indirizzo IP, utilizzerà il protocollo ARP.
+* Il nodo sorgente invia un pacchetto con destinazione Broadcast sulla LAN contenente indirizzo IP del destinatario
+* I terminali con indirizzo IP diverso ignoreranno il pacchetto, mentre il nodo in oggetto risponderà con un unicast inviando il proprio indirizzo fisico
+* Ogni host mantiene la tabella (**ARP Cache**) con le corrispondenze ottenute. Ogni entry ha un tempo di vita di 20 minuti circa.
+
+Il frame contiene:
+* un campo codice 
+* un indirizzo IP e indirizzo HW di partenza e destinazione
+
+## Protocollo RARP
+In alcune situazioni alcuni nodi IP al momento dell'attivazione della rete non conoscono il loro indirizzo IP. Esistono diverse soluzioni tra cui RARP, un protocollo ideato da SUN per risolvere il problema. Il client invia in modalità broadcast una richiesta in cui indica il suo indirizzo MAC e chiede se qualcuno conosce il suo IP. Un server RARP con tabella MAC-IP risponderà con l'informazione richiesta.
+
+Gli svantaggi sono che: la richiesta Broadcast non passa i router, le associazioni MAC-IP sono statiche e non sono previste altre informazioni. RARP è reso obsoleto dal suo successore DHCP.
+
+## Protocollo DHCP
+Aggiunge nuovi servizi.
+* Il server DHCP può fornire più informazioni al client: indirizzo IP, NetMask, Default Router, DNS server, NTP server...
+* L'indirizzo IP può essere statico o dinamico
+* Il server può risiedere in una LAN diversa dalla LAN del client
+
+E' un protocollo applicativo: utilizza la porta 67/UDP per il server e la 68/UDP per il client.
+
+### Funzionamento del DHCP
+
