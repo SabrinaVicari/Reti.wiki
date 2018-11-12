@@ -726,3 +726,8 @@ L'algoritmo interviene solo all'inizio per l'apertura del canale virtuale VC. Og
 * La versione 6 di IP supporta reti a circuito virtuale
 ### A datagramma
 I pacchetti sono instradati in modo indipendente in base all'indirizzo di destinazione, questo instradamento è determinato dai router attraversati in base a tabelle di instradamento che ogni router costruisce dinamicamente tramite algoritmi di routing. Pacchetti della stessa connessione possono seguire strade diverse. Implementazioni principali: IPv4 e IPv6
+
+## Routing
+Si occupa dell'instradamento dei pacchetti in transito
+
+Se la rete è **a datagramma** il routing è determinato per ogni pacchetto, il percorso migliore può cambiare nel tempo; se la rete è **a circuito virtuale** il routing viene determinato al momento del''attivazione del circuito
