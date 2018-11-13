@@ -886,3 +886,25 @@ Il server gestisce una tabella in cui gli indirizzi IP possono essere associati 
 è un protocollo di servizio IP per lo scambio di messaggi di errore o di controllo che consentono agli host e ai router di accorgersi di eventuali malfunzionamenti della rete. Spedisce i messaggi di notifica dell'errore al mittente del datagramma per il quale si è verificato l'errore.
 ### Formato del frame ICMP
 è costituito da un'intestazione e da un'area dati. La prima è composta da tre campi: TIPO, CODICE, CHECKSUM.
+
+# IPv6
+Necessità di un nuovo layer IP:
+* Supportare molti miliardi di host
+* Semplificare il routing per avere backbone veloci
+* Offrire meccanismi di sicurezza
+* Offrire qualità di servizio (multimedialità)
+* Gestire bene multicast e broadcast
+* Consentire la mobilità
+* Consentire future evoluzioni e garantire compatibilità col passato
+
+Viene scelta SIPP che prende il nome di IPv6
+
+## Indirizzi IPv6
+Lo spazio degli indirizzi (16 byte)
+* Notazione: 8 quaterne di numeri esadecimali separati da ":".
+* Notazione compatta:
+*
+*
+*
+*
+*
