@@ -908,4 +908,24 @@ Lo spazio degli indirizzi (16 byte)
 * **indirizzi multicasting**: indirizzi assegnati a più interfacce
 * **indirizzi anycast**: indirizzi assegnati a più interfacce, il pacchetto anycast viene consegnato solo all'interfaccia più vicina
 * **indirizzi IPv6 in URL**: devono essere scritti tra parentesi quadre
-*
+
+## indirizzi Global Unicast
+* **IANA 2000::/3**: Gli indirizzi Unicast globali di IPv6 hanno prefisso 001 (2000::/3) e sono gestiti da IANA. IANA ha frammentato questo spazio in diverse reti piu' piccole che ha poi assegnato in gestione alle RIR continentali (APNIC, ARIN, RIPE, LACNIC e AFRINIC)
+* **RIPE 2001:600::/23**: La rete 2001:0600::/23 (2001:06xx: e 2001:07xx:) e' stata assegnata a RIPE, che ha suddiviso in reti piu' piccole (tipicamente /32).
+* **GARR 2001:760::/32**: La rete 2001:760::/32 e' stata assegna da RIPE a GARR, che ha suddiviso in reti piu' piccole (/48).
+* **UNIPR 2001:760:2E04::/48**: Il GARR ha assegnato la rete 2001:760:2E04::/48 a UNIPR e la rete 2001:760:4207::/48 a INFN-Parma.
+
+## InterfaceID
+Le reti assegnate alle strutture per le reti locali sono a 64 bit, gli ultimi 64 bit dell'indirizzo IPv6 possono essere assegnati in vari modi:
+* Autoconfigurati partendo dai 48 bit del MAC address
+* Assegnati via DHCPv6
+* Configurati manualmente
+* Autogenerati con numeri pseudo-random
+
+### Interface ID da MAC-48
+* Gli indirizzi MAC 48 bit utilizzati da Ethernet (MAC-48) sono gestiti da IEEE e non si esauriranno prima del 2100.
+* IEEE gestisce anche una numerazione a 64 bit, EUI-64 (Extended Unique Identifier) che viene utilizzata in IPv6 come IntefaceID.
+* La numerazione MAC-48 e' integrata in EUI-64 inserendo 16 bit (FFFE) al centro.
+* Ind-ID pone ad 1 il bit 7 di EUI-64.
+
+### Indirizzi Link-Local
