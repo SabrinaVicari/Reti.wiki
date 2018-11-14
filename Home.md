@@ -1059,3 +1059,5 @@ Nel grafo ogni coppia di nodi ha una distanza che dipende dalla metrica utilizza
 **Nel protocollo Distance Vector (DV) ogni nodo invia ai primi vicini l'elenco delle distanze (a lui note) con tutti gli altri nodi (invia il DV), periodicamente e ogni volta che c'è un cambiamento**
 
 Le distanze con i primi vicini sono misurate, mentre tutte le altre distanze sono derivate dalle informazioni ricevute. Ogni volta che un router calcola una nuova tabella di instradamento la invia agli IS adiacenti sotto forma di DV. La tabella contiene una entry per ogni nodo presente in rete. Ogni entry è composta da quattro parametri: Indirizzo, hops, Costo, linea. Il DV inviato contiene Indirizzo, hopd, costo di ogni entry.
+
+Il router che riceve il DV prima di tutto verifica se ci sono delle modifiche dal precedente e in caso affermativo aggiorna i campi hops e costo sommando 1 a tutti gli hops e sommando il costo della li
