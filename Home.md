@@ -941,3 +941,9 @@ Sono degli indirizzi con le caratteristiche di quelli unicast che, in base al co
 ### Altri indirizzi IP
 * **Loopback**: 0:0:0:0:0:0:0:1 (oppure ::1) identifica lo stesso nodo, come 127.0.0.1 in IPv4. Per controllare se lo stack IPv6 funziona: ping6 ::1
 * **IPv4 compatibile**: Permettono di inserire indirizzi IPv4 in indirizzi IPv6 anteponendo 96 zeri: Esempio: 10.0.0.1 -> ::A001, vale anche la notazione ::10.0.0.1
+
+## La trama IPv6
+Differenze con Ipv4:
+* La frammentazione e' stata rimossa perché IPv6 determina dinamicamente la dimensione del datagramma.
+* Il campo Checksum è stato eliminatoperché la sua elaborazione riduce le prestazioni.
+* Il campo Protocol e' stato rimosso perché questa info è contenuta nel Next Header.
