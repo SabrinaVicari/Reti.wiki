@@ -1060,4 +1060,10 @@ Nel grafo ogni coppia di nodi ha una distanza che dipende dalla metrica utilizza
 
 Le distanze con i primi vicini sono misurate, mentre tutte le altre distanze sono derivate dalle informazioni ricevute. Ogni volta che un router calcola una nuova tabella di instradamento la invia agli IS adiacenti sotto forma di DV. La tabella contiene una entry per ogni nodo presente in rete. Ogni entry è composta da quattro parametri: Indirizzo, hops, Costo, linea. Il DV inviato contiene Indirizzo, hopd, costo di ogni entry.
 
-Il router che riceve il DV prima di tutto verifica se ci sono delle modifiche dal precedente e in caso affermativo aggiorna i campi hops e costo sommando 1 a tutti gli hops e sommando il costo della li
+Il router che riceve il DV prima di tutto verifica se ci sono delle modifiche dal precedente e in caso affermativo aggiorna i campi hops e costo sommando 1 a tutti gli hops e sommando il costo della linea da cui è arrivato il messaggio al campo costo. Il passo successivo è l'aggiornamento della propria tabella tramite un processo di **fusione** di tutti i Distance Vector a lui pervenuti da ogni linea attiva. Durante questa fase sono esaminate le entry con lo stesso indirizzo di destinazione e scartate quelle con costo maggiore. A parità di costo si seleziona quella che ha il **minor numero di hops**. Il protocollo è semplice ma a lenta convergenza: l'informazione della topologia si propaga lentamente.
+
+## RIP protocol
+è la prima implementaione di un protocollo DV. Ne esistono 3 versioni: RIPv1 che usa il routing classful; RIPng un estensione del protocollo RIPv1 per supportare IPv6; RIPv2 che usa il routing classless. Le sue caratteristiche sono:
+* Metrica basata sulla minimizzazione degli hops 
+* Nodi RIP attivi annunciano i loro percorsi ogni 30 secondi e quando si verificano cambiamenti di topologia
+* Noti RIP passivi che aggiornano senza annunciare
