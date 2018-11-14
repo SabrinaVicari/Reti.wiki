@@ -949,3 +949,84 @@ Differenze con Ipv4:
 * Il campo Protocol e' stato rimosso perché questa info è contenuta nel Next Header.
 
 ## Header fields
+* **Version**: 0110
+* **Traffic class**: è un nuovo campo utilizzato per sopportare la QoS basata sulle classi. Corrisponde al type service di IPv4 utilizzato solo sperimentalmente.
+* **Flow Label**: label switching basata sui flussi
+* **Payload Length**: lunghezza payload senza intestazione
+* **Next header**: per snellire l'intestazione molti campi sono resi opzionali mediante header
+* **Hop Limit**: Era il TTL
+* **Source address**
+* **Destination address**
+
+### Header Type
+* Code (0)--> **Hop-By-Hop options** – Informazioni per i router attraversati
+* Code (43)--> **Routing Header** – Lista di router da visitare nell'ordine indicato
+* Code (44)--> **Fragmentation Header** – In alcuni casi la frammentazione e' necessaria
+* Code (50)--> **Encapsulating Security Payload (ESP – IPsec)** – Cifratura del datagramma
+* Code (51)--> **Authentication Header (AH – IPsec)** – Integrita' del datagramma
+* Code (60)--> **Destination Options** – Informazioni per il destinatario
+* Code (1)--> **ICMPv4**
+* Code (58)--> **ICMPv6**
+* Code (6)--> **TDP**
+* Code (17)--> **UCP**
+
+### ICMPv6
+Formato del pacchetto:
+* **Type**: indica il tipo 
+* **Code**: specifica meglio il tipo  
+* **Checksum**: dell'intero pacchetto
+
+Equivale a ICMP per IPv4 con altre funzionalità:
+#### Path MTU discovery
+è un protocollo basato su ICMPv6 che consente di determinare l'MTU ottimale per connessioni TCP.
+* Il nodo manda il primo pacchetto con una dimensione pari all'MTU del proprio link
+* Se riceve un messaggio ICMPv6 “Packet too big” (tipo 2) manda un nuovo pacchetto
+con le dimensioni indicate nel messaggio
+* Ripete finché non trova più errori
+#### Neighbor discovery (equivalente in IPv6 di ARP)
+Sostituisce ARP per determinare l'indirizzo LAN. 
+* Usa pacchetti ICMPv6 anziché ARP, multicast anziché broadcast
+* Per ottenere un indirizzo fisico di un altro nodo:
+
+1. Calcola l'indirizzo **Solicited-Node (multicast)** corrispondente all'indirizzo IPv6 del
+destinatario, formato aggiungendo gli ultimi 24 bit dell'indirizzo IP (ultime 6 cifre
+esadecimali del dest) al prefisso ff02::1:ff00:/104
+
+2.  **Invia **all'indirizzo multicast un pacchetto ICMPv6 “**Neighbor Solicitation**” (125)
+
+3.  Il destinatario **risponde **con un pacchetto ICMPv6 “**Neighbor Advertisement**” (136)
+
+4.  Il nodo **memorizza **l'indirizzo della **Neighbor Cache**
+#### Router Discovery
+In IPv4 il default router deve essere configurato manualmente o via DHCP. Con IPv6 gli host possono individuare automaticamente i router in un link. Questo avviene attraverso 2 messaggi ICMPv6: **Router Solicitation (RS, type 133) e Router Advertisement (RA, type 124)**
+
+Quando un host entra in Link manda un Router Solicitation in multicast all'indirizzo
+[FF02::2] e ogni router risponde con un Router Advertisement contenente il suo indirizzo e
+altre informazioni necessarie per il routing.
+
+### DHCPv6 (statefull anticonfiguration)
+Questo protocollo consiste nello scambio dei seguenti segmenti UDP:
+* Il client manda un **Solicit** dalla porta 546 a 547.
+* Il server risponde con un **Advertise** unicast dalla porta 547 a 546
+* Il client risponde con un **Request** dalla porta 546 a 547
+* Il server completa il protocollo con un **Reply** unicast dalla porta 547 verso 546.
+
+### Stateless autoconfiguration (RFC 2462)
+Combinando il protocollo di router discovery con l'autoconfigurazione degli indirizzi Linklocal (FE80:0000:0000:0000:EUI64address) e' possibile assegnare un indirizzo Global unicast in modalità plug & play, senza la necessità di avere un servizio DHCP. Al momento del boot l'host ottiene dalla rete il default router ed il prefisso IPv6, quindi genera il Global address combinando LinkPrefix:EUI64address
+* Adatto per i client (i server devono essere configurati manualmente)
+* Il nome del DNS deve essere ottenuto in altro modo (esempio DHPCv6)
+* L'indirizzo non viene automaticamente registrato nel DNS.
+
+## Backup
+### Mobile IP
+Come mantenere lo stesso Home Address anche quando l'host è fuori sede:
+* Ogni host mobile (HM) deve poter usare il proprio IP ovunque si trovi
+* No modifiche al SW degli host fissi e al SW dei router
+* No deviazioni alla maggior parte dei pacchetti diretti agli HM 
+
+L'HM in sede deve mettere a disposizione un Home Agent (HA) che mantiene l'indirizzo dello stesso IP dell'HM. L'host mobile riceve un IP nella LAN in cui è ospitato, che registra presso l'HA. Quando l'HA riceve un pacchetto per l'HM lo invia via tunnel all'indirizzo temporaneo (incapsulamento). L'HM risponde direttamente a mittente indicando l'indirizzo home come mittente (routing triangolare).
+
+### IPv6: Indirizzi Global Unicast
+Gli indirizzi Unicast globali di IPv6 hanno prefisso 001. Ovvero iniziano con 2xxx: o 3xxx: 
+
+Gli indirizzi vengono assegnati con uno schema gerarchico
