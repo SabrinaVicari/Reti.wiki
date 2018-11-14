@@ -1030,3 +1030,10 @@ L'HM in sede deve mettere a disposizione un Home Agent (HA) che mantiene l'indir
 Gli indirizzi Unicast globali di IPv6 hanno prefisso 001. Ovvero iniziano con 2xxx: o 3xxx: 
 
 Gli indirizzi vengono assegnati con uno schema gerarchico
+
+# Router
+Quando mittente e destinatario appartengono a 2 reti diverse la consegna è indiretta e la commutazione dei pacchetti è eseguita da nodi di transito denominati Router. I router sono dotati di:
+* 2 o più linee di collegamento
+* una **tabella di routing (RT)** che contiene le informazioni riguardo la porta di uscita per le destinazioni dei frame. 
+* **Protocolli di routing (RP)** utilizzati per lo scambio di informazioni necessarie per determinare la tipologia della rete
+* **Algoritmi di routing (RA)** si preoccupano di scegliere lungo quale linea di uscita vanno instradati i pacchetti in arrivo. Sono usati per il calcolo della tabella di routing in base alla tipologia della rete.
