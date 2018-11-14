@@ -1067,3 +1067,5 @@ Il router che riceve il DV prima di tutto verifica se ci sono delle modifiche da
 * Metrica basata sulla minimizzazione degli hops 
 * Nodi RIP attivi annunciano i loro percorsi ogni 30 secondi e quando si verificano cambiamenti di topologia
 * Noti RIP passivi che aggiornano senza annunciare
+
+## Protocolli Link State
