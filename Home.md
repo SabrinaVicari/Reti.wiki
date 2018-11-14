@@ -1037,3 +1037,15 @@ Quando mittente e destinatario appartengono a 2 reti diverse la consegna è indi
 * una **tabella di routing (RT)** che contiene le informazioni riguardo la porta di uscita per le destinazioni dei frame. 
 * **Protocolli di routing (RP)** utilizzati per lo scambio di informazioni necessarie per determinare la tipologia della rete
 * **Algoritmi di routing (RA)** si preoccupano di scegliere lungo quale linea di uscita vanno instradati i pacchetti in arrivo. Sono usati per il calcolo della tabella di routing in base alla tipologia della rete.
+
+## Algoritmo Shortest Path First
+La topologia della rete può essere rappresentata da un grafo pesato non orientato. Il peso attribuito ad ogni arco viene determinato mediante l’attribuzione di una metrica che tiene conto vari parametri di rete. Per il principio di ottimalità il cammino minimo che un nodo deve percorrere per raggiungere qualsiasi altro nodo del grafo è un albero detto “Sink Tree” (a partire dalla destinazione) o Source Tree (a partire dall'origine). Si conoscono diversi algoritmi per elaborare il percorso più breve tra due nodi. Il più utilizzato è stato ideato da Dijkstra nel 1959 ed è noto con il nome di **Shortest Path First (SPF)**.
+
+## Protocolli di Routing
+I RP stabiliscono le modalità di comunicazione tra i router per la costruzione della topologia di rete. Possono essere statici o dinamici (adattivi).
+### 1. Statico
+La topologia e tabella di routing vengono definite in fase di setup della rete. In caso di variazioni (inserimento o eliminazione di nodi o collegamenti) è necessario l’intervento dell’operatore.
+### 2. Dinamico
+La topologia della rete è costruita dinamicamente in modo automatico. 
+* **Routing Dinamico Centralizzato**: un nodo centrale raccoglie le informazioni sullo stato della rete; calcola (RA) la tabella per ogni nodo e la spedisce; sono tabelle consistenti, ma abbiamo un punto di criticità.
+* **Routing Dinamico Distribuito**: i nodi si scambiano informazioni sullo stato della rete; ogni nodo calcola la propria tabella sulla base delle informazioni ricevute; ci sono tre categorie di protocolli: **Distance Vector, Link State e Gerarchici**.
