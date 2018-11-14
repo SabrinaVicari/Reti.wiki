@@ -1049,3 +1049,13 @@ La topologia e tabella di routing vengono definite in fase di setup della rete. 
 La topologia della rete è costruita dinamicamente in modo automatico. 
 * **Routing Dinamico Centralizzato**: un nodo centrale raccoglie le informazioni sullo stato della rete; calcola (RA) la tabella per ogni nodo e la spedisce; sono tabelle consistenti, ma abbiamo un punto di criticità.
 * **Routing Dinamico Distribuito**: i nodi si scambiano informazioni sullo stato della rete; ogni nodo calcola la propria tabella sulla base delle informazioni ricevute; ci sono tre categorie di protocolli: **Distance Vector, Link State e Gerarchici**.
+
+## Flooding
+è un algoritmo di routing in cui ogni pacchetto entrante è spedito verso tutte le linee di uscita eccetto quella da cui è arrivato. Viene utilizzato nei bridge per l'invio di broadcast, nella fase di autoapprendimento e come parte degli algoritmi di tipo **Distance Vector**. 
+
+### Protocolli Distance Vector
+Nel grafo ogni coppia di nodi ha una distanza che dipende dalla metrica utilizzata. Potrebbe dipendere da  velocità, latenza e Throughput del canale; la distanza di un percorso potrebbe dipendere dalla somma delle singole distanze o dal numero di salti.
+
+**Nel protocollo Distance Vector (DV) ogni nodo invia ai primi vicini l'elenco delle distanze (a lui note) con tutti gli altri nodi (invia il DV), periodicamente e ogni volta che c'è un cambiamento**
+
+Le distanze con i primi vicini sono misurate, mentre tutte le altre distanze sono derivate dalle informazioni ricevute. Ogni volta che un router calcola una nuova tabella di instradamento la invia agli IS adiacenti sotto forma di DV. La tabella contiene una entry per ogni nodo presente in rete. Ogni entry è composta da quattro parametri: Indirizzo, hops, Costo, linea. Il DV inviato contiene Indirizzo, hopd, costo di ogni entry.
