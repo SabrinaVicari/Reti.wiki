@@ -905,6 +905,7 @@ Lo spazio degli indirizzi (16 byte)
 * **Notazione compatta**: è possibile omettere gli zeri iniziali di ogni quaterna. Gruppi di 4 zeri possono essere sostituiti con ::
 * **indirizzi broadcast**: non esistono in IPv6
 * **Indirizzi speciali**: Loopback ::1
-* **indirizzi multicasting**: indirizzi assegnati a più interfacce, il pacchetto anycast viene consegnato solo all'interfaccia più vicina
+* **indirizzi multicasting**: indirizzi assegnati a più interfacce
+* **indirizzi anycast**: indirizzi assegnati a più interfacce, il pacchetto anycast viene consegnato solo all'interfaccia più vicina
 * **indirizzi IPv6 in URL**: devono essere scritti tra parentesi quadre
 *
