@@ -929,3 +929,15 @@ Le reti assegnate alle strutture per le reti locali sono a 64 bit, gli ultimi 64
 * Ind-ID pone ad 1 il bit 7 di EUI-64.
 
 ### Indirizzi Link-Local
+Per link si intende una rete di livello 2. Nodi sullo stesso link sono detti neighbor (vicini). Un indirizzo link locale è destinato ai terminali della stessa rete locale. Hanno come prefisso 1111 1110 10. I pacchetti con questa destinazione non attraverseranno mai un router. E’ un tipo di indirizzo attribuito inizialmente alle interfacce IPv6 con configurazione automatica e viene utilizzato per il processo di Neighbor Discovery.
+
+### Indirizzi Site-local
+Il site è un gruppo di link gestiti da un'unica entità. Gli indirizzi Site-local sono indirizzi per **uso privato** hanno come prefisso 1111 1110 11.Rispetto a un indirizzo Link-local cambia il prefisso di formato, aggiungendo la possibilità e la convenienza di suddividere lo spazio di indirizzi in sotto-reti. A differenza dagli indirizzi Link-local non sono configurati automaticamente.
+
+### Indirizzi Multicast 
+Serve a identificare e a raggiungere un gruppo di nodi simultaneamente. Il prefisso di formato è 1111 1111 (ovvero FF) a cui seguono 4 bit di opzione, 4 bit di ambito e 112 bit per identificare il gruppo.
+### Indirizzi Anycast
+Sono degli indirizzi con le caratteristiche di quelli unicast che, in base al contesto, sono attribuiti a più interfacce di rete differenti, appartenenti ad altrettanti componenti di rete distinti. Anycast deve essere supportato dai router, i quali devono gestire lo stesso range di indirizzi IP annunciati da luoghi differenti.
+### Altri indirizzi IP
+* **Loopback**: 0:0:0:0:0:0:0:1 (oppure ::1) identifica lo stesso nodo, come 127.0.0.1 in IPv4. Per controllare se lo stack IPv6 funziona: ping6 ::1
+* **IPv4 compatibile**: Permettono di inserire indirizzi IPv4 in indirizzi IPv6 anteponendo 96 zeri: Esempio: 10.0.0.1 -> ::A001, vale anche la notazione ::10.0.0.1
