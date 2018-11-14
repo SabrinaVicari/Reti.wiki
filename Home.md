@@ -947,3 +947,5 @@ Differenze con Ipv4:
 * La frammentazione e' stata rimossa perché IPv6 determina dinamicamente la dimensione del datagramma.
 * Il campo Checksum è stato eliminatoperché la sua elaborazione riduce le prestazioni.
 * Il campo Protocol e' stato rimosso perché questa info è contenuta nel Next Header.
+
+## Header fields
