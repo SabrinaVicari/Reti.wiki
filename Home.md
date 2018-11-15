@@ -1088,6 +1088,28 @@ Il router che riceve il DV prima di tutto verifica se ci sono delle modifiche da
 ## Protocolli gerarchici
 Se abbiamo reti di grandi dimensioni non è possibile gestire le tabelle di routing per l'intera rete quindi il routing deve essere gerarchico:
 * La rete è ripartita in aree chiamate Autonomous-system
-* I router all'interno di un area posssono effettuare l'instradamento
-*
-*
+* I router all'interno di un area possono effettuare l'instradamento in una sola area
+* per destinazioni fuori dall'area inviano i pacchetti a dei router che sono a conoscenza della topologia  esterna dell'area, questi router chiamati router "di bordo" si occupano solamente dell'instardamento dei pacchetti fra aree.
+
+## Protocolli di routing in internet
+In TCP/IP sono suddivisi in due classi: **Exterior Router** e **Interior Router**. I primi interconnettono due insiemi di reti distinti. Ogni insieme di reti gestito da una singola autorità amministrativa è un Autonomous System e i router interni ad essi sono gli Interior.
+
+Un sistema è detto **autonomo** poichè libero di scegliere un'architettura di instradamento interna, deve raccogliere informazioni su tutte le sue reti e progettare uno più gateway, gli **Exterior Router** che passino le informazioni di raggiungibilità ad altri sistemi autonomi. Gli Exterior router utilizzano protocolli denominati EGP (Exterior Gateway Protocol) gli interior router scambiano informazioni di instradamento tramite gli IGP (Interior Gateway Protocol).
+
+**I protocolli IGP più usati sono RIP (Distance Vector), OSPF (Link State), BGP (Border Gateway Portocol) utilizza Protocollo Path Vector--> che invece di propagare i costi propaga la sequenza di AS da attraversare per arrivare a destinazione**.
+
+# BACKUP
+
+## Formato del pacchetto RIP
+Intestazione comune:
+* Command 1=Request (chiede informazioni) 2=Response
+* Version RIPv1 o RIPv2
+* ZERO Riservato per usi futuri
+
+Una Request viene normalmente inviata quando un router inizia le operazioni allo
+scopo di ottenere dai suoi vicini il valore iniziale delle tabelle di routing.
+
+I pacchetti di tipo Response contengono fino a 25 entry del tipo:
+* IP Address l'indirizzo di una network di destinazione (fino a 50)
+* Address Family Tipicamente IP
+* Metric Contiene il valore della metrica che nel caso del RIP è l'Hop count
