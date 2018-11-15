@@ -1069,3 +1069,25 @@ Il router che riceve il DV prima di tutto verifica se ci sono delle modifiche da
 * Noti RIP passivi che aggiornano senza annunciare
 
 ## Protocolli Link State
+è un protocollo di routing con cui un nodo determina e mantiene aggiornata la topologia della rete da cui calcola la tabella di routing applicando un RA. Il protocollo si sviluppa nelle seguenti fasi:
+* **Scoperta dei vicini**: invio di un pacchetto hello su tutte le linee.
+* **Misurazione costo linea**: invio di un echo ai router che hanno risposto
+* **Costruzione di un pacchetto**:con le informazioni ricavate nella fase 2 ossia identità del trasmittente, numero di sequenza, età e lista di vicini con relativo ritardo misurato
+* **Distribuzione periodica del LSP a tutti i nodi di rete** con un numero di sequenza, utilizzando il flooding. Se arriva un pacchetto con un numero di sequenza inferiore al numero più alto visto fino a quel momento, il pacchetto viene scartato.
+* **Ogni nodo** dopo aver ricevuto gli LSP da tutti gli altri, costruisce la tipologia della rete e applica un RA per il calcolo della tabella.
+
+## OSPF
+è un protocollo IGP di tipo Link State Packet ed è raccomandato da IEFT per internet.
+* Ciascun router emette periodicamente (default 10 s) dei pacchetti Hello multicast (244.0.0.5) , per valutare possibili modifiche topologiche
+* Ogni Router costruisce un pacchetto con l’elenco delle linee attive e dei loro costi ( 1/ larghezza di banda della linea)
+* Invia in flooding pacchetti Link State Update (LS-Update) multicast 244.0.0.5
+* Questi vengono riscontrati con un Link State Ack (LS-Ack)
+* Se, in base ai pacchetti di update ricevuti, si sono verificate modifiche della topologia ricalcola la tabella di routing con l’algoritmo Shostest Path First (SPF)
+* scalabilità: Il calcolo del SPF ha complessità O(NlogN), dove N è il numero di router e reti; Il problema viene risolto suddividendo un AS in aree.
+
+## Protocolli gerarchici
+Se abbiamo reti di grandi dimensioni non è possibile gestire le tabelle di routing per l'intera rete quindi il routing deve essere gerarchico:
+* La rete è ripartita in aree chiamate Autonomous-system
+* I router all'interno di un area posssono effettuare l'instradamento
+*
+*
